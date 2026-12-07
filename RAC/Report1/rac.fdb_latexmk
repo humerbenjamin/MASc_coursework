@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex rac"] 1796610393.22923 "rac.aux" "rac.bbl" "rac" 1796611002.44286 0
+["bibtex rac"] 1796667866.21622 "rac.aux" "rac.bbl" "rac" 1796672518.09983 0
   "./Ref_RAC1.bib" 1796426759.36357 16175 568f715d0380dbd95ba6d53c70a938ba ""
   "./aiaa.bst" 1795144484.56675 24964 bfa1085089b0bbab9d068ef0e0587d85 ""
   "./journals-full.bib" 1795144484.58711 7675 ec0591ea47f0e01cfa009b75f789ed2e ""
-  "rac.aux" 1796611002.15182 5078 ca35965480ab5d533cea164f7590cb70 "pdflatex"
+  "rac.aux" 1796672517.83336 5078 9bddef472d15ca3b3e7769cc7a23bc55 "pdflatex"
   (generated)
   "rac.bbl"
   "rac.blg"
   (rewritten before read)
-["pdflatex"] 1796611001.85777 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" "rac.pdf" "rac" 1796611002.44298 0
+["pdflatex"] 1796672517.55232 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" "rac.pdf" "rac" 1796672518.09999 0
   "/etc/texmf/web2c/texmf.cnf" 1787685634.36855 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" 1796611001.71181 16722 3d5c0c2f9ca7826d255bdcbf40eb69cc ""
+  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" 1796672517.41868 17903 b213a7104921322bd960a0e9852250e6 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -81,9 +81,9 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1787685883 5541477 3118940318599480888143717dd32d64 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1787685952 3639385 b7fe3544fc85410eebc86917ea32c7e1 ""
   "figs/utias-logo-new.jpg" 1795144484.58711 67933 5ba70d93d779c1d2727b3214d4278e84 ""
-  "rac.aux" 1796611002.15182 5078 ca35965480ab5d533cea164f7590cb70 "pdflatex"
-  "rac.bbl" 1796610393.30939 2270 019b2040196ab89d9eda0b57e9a6cd7f "bibtex rac"
-  "rac.tex" 1796611001.71181 16722 3d5c0c2f9ca7826d255bdcbf40eb69cc ""
+  "rac.aux" 1796672517.83336 5078 9bddef472d15ca3b3e7769cc7a23bc55 "pdflatex"
+  "rac.bbl" 1796667866.30449 2270 019b2040196ab89d9eda0b57e9a6cd7f "bibtex rac"
+  "rac.tex" 1796672517.41868 17903 b213a7104921322bd960a0e9852250e6 ""
   (generated)
   "rac.aux"
   "rac.log"

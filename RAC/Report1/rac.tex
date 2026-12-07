@@ -157,11 +157,13 @@ Write about alternative plasma models
   \item introduce the closure problem as a general problem in both MHD and Moment approaches
 \end{itemize}
 
-Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is now being limited by our ability to simulate plasmas that are not truly in LTE. If quantum mechanical effects are ignored, then knowing the exact state (position and velocity) of every single particle in a plasma would allow for the exact determination of future states of the system. These states are represented by the number density function $\mathcal{F}_s(\vec{x},\vec{v},t)$ for each species in the plasma. This is a time varying quantity in 6 dimensional position-velocity phase space, and it evolves according to the Vlasov equation with a collisional term $\frac{\delta \mathcal{F}_s}{\delta t}$ added for generality,
+Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is now being limited by our ability to simulate plasmas that are not truly in LTE. If quantum mechanical effects are ignored, then knowing the exact state (position and velocity) of every single particle in a plasma would allow for the exact determination of future states of the system. These states can be represented as a statistical distribution by the number density function $\mathcal{F}_s(\vec{x},\vec{v},t)$. This is a time varying quantity in a 6-D position-velocity phase space, and it evolves according to the Vlasov equation with a collisional term $\frac{\delta \mathcal{F}_s}{\delta t}$ added for generality,
 \begin{equation}\label{eq:theory:moment:vlasov}
   \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\frac{\delta \mathcal{F}_s}{\delta t}
 \end{equation}
-for each plasma species $s$.
+for each plasma species $s$. Discretizing and resolving this distribution in 7-D phase space is not computationally tractable for anything larger than specific toy problems, so dimensionality reductions are required.
+
+Moment methods provide a way to formulate this dimensionality reduction while maintaining non-LTE effects. By weighting the number density function $\mathcal{F}_s$ and then integrating over velocity space, specific macroscopic quantities called moments $M$ can be obtained. These moments are time-varying functions in 3-D space. 
 
 
 
@@ -183,6 +185,10 @@ Implement adjoint based DA for parameter estimation
   \item the question can then become: how sparse can the data be while still allowing us to properly tune the parameters, could sat measurements or some real life measurements be dense enough to inform parameters in real time?
   \item is there some set of parameters of a given form that are applicable across a wide variety of cases and problems?
 \end{itemize}
+
+In this MASc research project, an adjoint-based data assimilation (DA) algorithm will be developed for the estimation of parameters in multi-moment multi-fluid plasma models. First, a 1-D model will be developed with Data Assimilation, and after this simplified model has been developed, higher dimensional models will be developed as well. In this thesis, the DA algorithm will utilize information from PIC simulations as the observations. This has the potential to show that properly tuned moment simulations can contain the same physics as PIC simulations, which can lead to moment simulations of phenomena which would not be feasible to model with PIC methods.
+
+
 
 
 
