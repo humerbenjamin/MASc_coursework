@@ -9,6 +9,7 @@
 \usepackage{setspace}
 \usepackage{amsmath,amssymb}
 \usepackage[hang,small,bf]{caption}
+\usepackage{makecell}
 \setlength{\captionmargin}{10pt}
 
 
@@ -54,9 +55,19 @@
 
 
 \onehalfspacing
+
+
+
+
+% #########################################################
+% BEGIN THE DOCUMENT
+% #########################################################
 \begin{document}
 
 
+% #########################################################
+% MAKE TITLE PAGE
+% #########################################################
 \newcommand*{\titleRR}
 {\begingroup
   \centering
@@ -64,9 +75,9 @@
   \vspace*{3.cm}
   {\LARGE Development of an Adjoint-Based Data Assimilation}\\
   \vspace*{0.3cm}
-  {\LARGE Approach for Parameter Estimation in a Multi-Fluid}\\
+  {\LARGE Approach for Parameter Estimation in Multi-Fluid}\\
  \vspace*{0.3cm}
-  {\LARGE Multi-Moment Plasma Model}\\
+  {\LARGE Multi-Moment Plasma Models}\\
   \vspace*{2.0cm}
   {\large Benjamin Humer}\\
   \vspace*{2.cm}
@@ -81,8 +92,7 @@
 \vspace*{0.3cm}
 \begin{figure}[b]
 \begin{center}
-      \includegraphics[width=0.60\textwidth]{./figs/utias-logo-new.jpg}
-\end{center}
+      \includegraphics[width=0.60\textwidth]{./figs/utias-logo-new.jpg}\end{center}
 \end{figure}
   \vfill\null
 \endgroup}
@@ -106,10 +116,19 @@ Write about plasma phenomena that we are interested in capturing
 
 Simulation applications (magnetosphere, etc\ldots)
 
+\vspace{10pt}
+
+Computational simulation has been a key method for the exploration of physical systems involving plasmas since the late 1960s ~\cite{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}. Since then, continuous advances in computing have made it possible to simulate complex physical systems involving plasmas. Plasmas are now simulated both directly, in full kinetic simulations of small systems, and under continuum approximation using fluid descriptions for larger or otherwise more involved systems [\textbf{CITE}].
+
+The models that have been developed to describe plasmas have a wide variety of applications spanning multiple physical scales, and multiple disciplines within science and engineering. Problems with scales as small as a single transistor are resolved with direct kinetic simulations containing complex chemistry in semiconductor manufacturing [\textbf{CITE}]. On the other extreme, scales as large as our galaxy are resolved with continuum approaches, as is done in the case of the solar wind background [\textbf{CITE}]. The difficulty of simulating plasmas comes from the fact that phenomena which are fundamentally kinetic in nature can drive instabilities at much larger lengthscales. This means there is a need for models that can simulate fundamentally kinetic phenomena, such as systems which are not in local thermodynamic equilibrium (LTE).
+
+
+
+
 
 % INTRODUCTION / Background
 % #########################################################
-\subsection{Background}\label{intro:background}
+\subsection{Continuum Models for Plasmas}\label{intro:continuum}
 
 Background about the modeling of plasma, some challenges
 \begin{itemize}
@@ -118,9 +137,17 @@ Background about the modeling of plasma, some challenges
 \end{itemize}
 
 
+As is the case in conventional fluid modeling of gases, the standard approach for simulating plasmas has become continuum models. The most common of these continuum models is ideal MHD, which is derived by assuming continuity, local thermodynamic equilibrium (LTE), infinite conductivity, and isotropic pressure~\cite{brunetti_basics_of_MHD}. In equivalent fluid modeling approaches (such as the Navier Stokes equations), the assumptions made in the derivation of the equations are met in many systems, and the equations are typically applied within the boundaries of these assumptions. In plasma modeling on the other hand, many systems of interest are so called \textit{weakly collisional plasmas}. These plasmas make up most of the plasmas studied in both astrophysical and fusion contexts [\textbf{CITE}], and behavior that violates the assumptions of ideal MHD is central to the evolution of these systems.
+
+The most common modifications to the ideal MHD equations relate to the assumption that the plasma is perfectly conductive. This has led to a number of extended formulations of MHD, the most prevalent of which are resistive MHD and Hall MHD. Resistive MHD allows for magnetic flux to diffuse across magnetic field lines. This allows for certain phenomena such as reconnection to occur, but as the driving kinetics are not included, the timescale of reconnection is much too slow with resistive diffusion alone. By including the Hall effect in the formulation of the MHD equations, the timescales of certain phenomena, most importantly magnetic reconnection can be closer to physical reality \cite{birn_GEM_reconnection_challenge}. However, the underlying physics is still incorrect \cite{birn_GEM_reconnection_challenge}.
+
+
+
+
+
 % INTRODUCTION / Plasma Modeling Beyond MHD
 % #########################################################
-\subsection{Plasma Modeling Beyond MHD}\label{intro:modeling}
+\subsection{Plasma Modeling Beyond the Continuum Limit}\label{intro:kinetic}
 
 Write about alternative plasma models
 \begin{itemize}
@@ -129,6 +156,18 @@ Write about alternative plasma models
   \item introduce moment closures as a concept, and just link to the full moment section
   \item introduce the closure problem as a general problem in both MHD and Moment approaches
 \end{itemize}
+
+Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is now being limited by our ability to simulate plasmas that are not truly in LTE. If quantum mechanical effects are ignored, then knowing the exact state (position and velocity) of every single particle in a plasma would allow for the exact determination of future states of the system. These states are represented by the number density function $\mathcal{F}_s(\vec{x},\vec{v},t)$ for each species in the plasma. This is a time varying quantity in 6 dimensional position-velocity phase space, and it evolves according to the Vlasov equation with a collisional term $\frac{\delta \mathcal{F}_s}{\delta t}$ added for generality,
+\begin{equation}\label{eq:theory:moment:vlasov}
+  \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\frac{\delta \mathcal{F}_s}{\delta t}
+\end{equation}
+for each plasma species $s$.
+
+
+
+
+
+The assumptions made in the derivation of ideal MHD (listed above) prohibit the resolution of several important physical phenomena such as magnetic reconnection, kinetic-scale plasma turbulence and Landau damping~\cite{landau_fluid_models_of_collisionless_MHD,yamada_reconnection,michael_models_for_magnetic_reconnection,lautenbach_landau_type_closure_parameters}. This limitation led to the development of extended continuum models, such as resistive and Hall MHD. Despite the ability to match the correct timescales for certain phenomena, these methods do not resolve the underlying physics. This impacts macroscopic quantities of interest like the resulting velocity and magnetic fields following these phenomena, drastically reducing the predictive capacity of these methods~\cite{birn_GEM_reconnection_challenge}. 
 
 
 
@@ -175,29 +214,58 @@ write out the full set of moment transport equations for plasmas (5 and 10 momen
 write out vlasov-maxwell or vlasov-fokker-planck equations for reference later on in the 10 moment model
 
 
+
 % The 10 Moment Model
 % ###################
 \subsubsection{The 10 Moment Model}
 
 lay out 10 moment model (which moments are taken, what is the assumed NDF, etc...)
 
+In the 10-moment model, the moments which are taken are
+\begin{equation}\label{eq:theory:moment:10_moment_list}
+  V(v_i) = [m, mv_i, mv_i v_j]\;.
+\end{equation}
+These moments are taken for both the 
 
-% The 5 moment Model
+
+% The 5 Moment Model
 % ##################
 \subsubsection{The 5 Moment Model}
 
 lay out 5 moment model (which moments are taken, how does it simplify from the 10 moment equation)
 
+\begin{equation}\label{eq:theory:moment:5_moment_list}
+  V(v_i) = [m, mv_i, mv^2]
+\end{equation}
+
 
 % PLASMA PHYSICS THEORY / Coupling to E and B fields
 % #########################################################
-\subsection{Coupling of the Moment Equations to $\vec{E}$ and $\vec{B}$}\label{plasma:coupleing_to_E_and_B}
+\subsection{Coupling of the Moment Equations to $\vec{E}$ and $\vec{B}$}\label{plasma:coupling_to_E_and_B}
 
 Explain why it is important that the E and B fields are coupled to the moment equations, and how we plan to do it
 
 outline the quasi-neutral formulation, and mention the darwin approximation as an alternative
 
 little table showing what each is defficient in
+
+
+% Quasi-neutral approximation
+\subsubsection{Quasi-Neutral Approximation}\label{plasma:coupling_to_E_and_B:quasi-neutral}
+
+By assuming that the local charge density of electrons and ions is equal, we can derive the following relationships for the electric and magnetic field
+
+\begin{equation}\label{eq:theory:moment:quasi_neutral_J}
+  J_{s,i} = \frac{1}{\mu_0}(\epsilon_{ijk} \frac{\partial B_k}{\partial x_j}) = \rho v_{s,i}
+\end{equation}
+\begin{equation}\label{eq:theory:moment:quasi_neutral_dBdt}
+  \frac{\partial B_i}{\partial t} = -\epsilon_{ijk}\frac{\partial E_j}{\partial x_i}
+\end{equation}
+Where the electric field is given by the additional momentum equation
+\begin{equation}
+  E_i = -\epsilon_{ijk} u_j B_k - \frac{1}{q_e n_e} \frac{\partial P_{ij}}{\partial x_j}-\frac{m_e}{q_e}\dots
+\end{equation}
+
 
 
 
@@ -292,23 +360,34 @@ talk about jacobian and adjoint variable calculation, and the propogation of sen
 \section{Summary of Progress to Date and Future Work}
 \subsection{Progress to Date}
 
-\begin{tabular}{|l|c|} \hline
-\multicolumn{1}{|c|}{\bf{Task}} & \multicolumn{1}{|c|}{\bf{Date
-    Completed}} \\
+\begin{tabular}{|c|l|}
+  \hline
+  Date & Task Completed\\
+  \hline\hline
+  Dec. 2026 & AER1301: Moment Methods and Kinetic Theory \\
+  \hline
+  Dec. 2026 & PHY2506: Data Assimilation \\
+  \hline
+  Dec. 2026 & \makecell{Implemented and designed an adjoint based parameter optimization \\scheme for a simplified case (viscous Burger's equation).} \\
 
-
-
-
-\hline
+  \hline
 \end{tabular}
 
 \subsection{Future Work}
 
-\begin{tabular}{|l|c|} \hline
-\multicolumn{1}{|c|}{\bf{Task}} & \multicolumn{1}{|c|}{\bf{
-    Date of Completion}} \\
+\begin{tabular}{|c|l|}
+  \hline
+  Date & Task to be Completed\\
+  \hline\hline
+  Jan. 2027 & Software plan for 1-D 10 moment (3 moment) code with DA. \\
+  \hline
+  Feb. 2027 & Implemented 10-moment solver. \\
+  \hline
+  Mar. 2027 & Implemented adjoint calculation for 1-D solver. \\
+  \hline
+  Apr. 2027 & AER1319: Finite Volume Methods for CFD. \\
 
-\hline
+  \hline
 \end{tabular}
 
 \newpage

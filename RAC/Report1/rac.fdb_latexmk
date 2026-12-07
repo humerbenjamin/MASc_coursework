@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex rac"] 1795144613.98461 "rac.aux" "rac.bbl" "rac" 1795144614.61522 0
-  "./Ref_RAC1.bib" 1795144484.56675 9743 2f8803a16d0b667e6da82561eb070b50 ""
+["bibtex rac"] 1796610393.22923 "rac.aux" "rac.bbl" "rac" 1796611002.44286 0
+  "./Ref_RAC1.bib" 1796426759.36357 16175 568f715d0380dbd95ba6d53c70a938ba ""
   "./aiaa.bst" 1795144484.56675 24964 bfa1085089b0bbab9d068ef0e0587d85 ""
   "./journals-full.bib" 1795144484.58711 7675 ec0591ea47f0e01cfa009b75f789ed2e ""
-  "rac.aux" 1795144614.34594 3720 f2ab786087fb979799b5b3a6a14e3eee "pdflatex"
+  "rac.aux" 1796611002.15182 5078 ca35965480ab5d533cea164f7590cb70 "pdflatex"
   (generated)
   "rac.bbl"
   "rac.blg"
   (rewritten before read)
-["pdflatex"] 1795144614.08213 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" "rac.pdf" "rac" 1795144614.61536 0
+["pdflatex"] 1796611001.85777 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" "rac.pdf" "rac" 1796611002.44298 0
   "/etc/texmf/web2c/texmf.cnf" 1787685634.36855 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" 1795144613.3165 9795 ee4bebee0bfe743e3389f9c91c9e9c82 ""
+  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/Report1/rac.tex" 1796611001.71181 16722 3d5c0c2f9ca7826d255bdcbf40eb69cc ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -34,8 +34,13 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti12.tfm" 1136768653 1484 ed72f8f5cf654cda15ecc8e32bfcbee5 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1248133631 32080 340ef9bf63678554ee606688e7b5339d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb" 1248133631 36741 fa121aac0049305630cf160b86157ee4 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1248133631 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1248133631 32722 d7379af29a190c3f453aba36302ff5a9 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb" 1248133631 32362 179c33bbf43f19adbb3825bb4e36e57a ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb" 1248133631 36118 fad905eba93cff5bce1e185fe980a177 ""
   "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty" 1359763108 5949 3f3fd50a8cc94c3d4cbf4fc66cd3df1c ""
@@ -64,9 +69,11 @@
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty" 1748806692 4023 e66acf578d6b564c4670fb57ff336a7a ""
   "/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1761248321 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
   "/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg" 1279039959 678 4792914a8f45be57bb98413425e4c7af ""
+  "/usr/share/texlive/texmf-dist/tex/latex/makecell/makecell.sty" 1249334690 15773 2dd7dde1ec1c2a3d0c85bc3b273e04d8 ""
   "/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty" 1670275497 22490 8cac309b79a4c53a4ffce4b1b07aead0 ""
   "/usr/share/texlive/texmf-dist/tex/latex/subfigure/subfigure.cfg" 1167176009 2062 a0e7d66e09e508f51289a656aec06ed2 ""
   "/usr/share/texlive/texmf-dist/tex/latex/subfigure/subfigure.sty" 1167176009 15188 91281c7ddbccfa54a8e0c3b56ab5aa72 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty" 1761946296 15651 9d7c62df82cb29a555c00550babfe364 ""
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1764096569 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb" 1787685833.06783 136101 f533469f523533d38317ab5729d00c8a ""
@@ -74,9 +81,9 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1787685883 5541477 3118940318599480888143717dd32d64 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1787685952 3639385 b7fe3544fc85410eebc86917ea32c7e1 ""
   "figs/utias-logo-new.jpg" 1795144484.58711 67933 5ba70d93d779c1d2727b3214d4278e84 ""
-  "rac.aux" 1795144614.34594 3720 f2ab786087fb979799b5b3a6a14e3eee "pdflatex"
-  "rac.bbl" 1795144614.07694 82 279e1be0f89e97053c2d51ae1a839f84 "bibtex rac"
-  "rac.tex" 1795144613.3165 9795 ee4bebee0bfe743e3389f9c91c9e9c82 ""
+  "rac.aux" 1796611002.15182 5078 ca35965480ab5d533cea164f7590cb70 "pdflatex"
+  "rac.bbl" 1796610393.30939 2270 019b2040196ab89d9eda0b57e9a6cd7f "bibtex rac"
+  "rac.tex" 1796611001.71181 16722 3d5c0c2f9ca7826d255bdcbf40eb69cc ""
   (generated)
   "rac.aux"
   "rac.log"
