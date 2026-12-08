@@ -88,7 +88,7 @@
   \vspace*{2cm}
   {Research Assessment Committee Report} \\
   \vspace*{1.5cm}
-  {December 1, 2026}
+  {December 22, 2026}
 \vspace*{0.3cm}
 \begin{figure}[b]
 \begin{center}
@@ -108,15 +108,7 @@
 % #########################################################
 % INTRODUCTION
 % #########################################################
-\section{Introduction}\label{intro}
-
-Moment methods (allow for non-LTE behavior)
-
-Write about plasma phenomena that we are interested in capturing
-
-Simulation applications (magnetosphere, etc\ldots)
-
-\vspace{10pt}
+\section{Introduction}\label{sec:intro}
 
 Computational simulation has been a key method for the exploration of physical systems involving plasmas since the late 1960s ~\cite{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}. Since then, continuous advances in computing have made it possible to simulate complex physical systems involving plasmas. Plasmas are now simulated both directly, in full kinetic simulations of small systems, and under continuum approximation using fluid descriptions for larger or otherwise more involved systems [\textbf{CITE}].
 
@@ -128,18 +120,11 @@ The models that have been developed to describe plasmas have a wide variety of a
 
 % INTRODUCTION / Background
 % #########################################################
-\subsection{Continuum Models for Plasmas}\label{intro:continuum}
-
-Background about the modeling of plasma, some challenges
-\begin{itemize}
-  \item MHD as default continuum model for plasmas
-  \item shortcomings of MHD as a method of modeling plasmas
-\end{itemize}
-
+\subsection{Continuum Models for Plasmas}\label{sec:intro:continuum}
 
 As is the case in conventional fluid modeling of gases, the standard approach for simulating plasmas has become continuum models. The most common of these continuum models is ideal MHD, which is derived by assuming continuity, local thermodynamic equilibrium (LTE), infinite conductivity, and isotropic pressure~\cite{brunetti_basics_of_MHD}. In equivalent fluid modeling approaches (such as the Navier Stokes equations), the assumptions made in the derivation of the equations are met in many systems, and the equations are typically applied within the boundaries of these assumptions. In plasma modeling on the other hand, many systems of interest are so called \textit{weakly collisional plasmas}. These plasmas make up most of the plasmas studied in both astrophysical and fusion contexts [\textbf{CITE}], and behavior that violates the assumptions of ideal MHD is central to the evolution of these systems.
 
-The most common modifications to the ideal MHD equations relate to the assumption that the plasma is perfectly conductive. This has led to a number of extended formulations of MHD, the most prevalent of which are resistive MHD and Hall MHD. Resistive MHD allows for magnetic flux to diffuse across magnetic field lines. This allows for certain phenomena such as reconnection to occur, but as the driving kinetics are not included, the timescale of reconnection is much too slow with resistive diffusion alone. By including the Hall effect in the formulation of the MHD equations, the timescales of certain phenomena, most importantly magnetic reconnection can be closer to physical reality \cite{birn_GEM_reconnection_challenge}. However, the underlying physics is still incorrect \cite{birn_GEM_reconnection_challenge}.
+The most common modifications to the ideal MHD equations relate to the assumption that the plasma is perfectly conductive. This has led to a number of extended formulations of MHD, the most prevalent of which are resistive MHD and Hall MHD. Resistive MHD allows for magnetic flux to diffuse across magnetic field lines. This allows for certain phenomena such as reconnection to occur, but as the driving kinetics are not included, the timescale of reconnection is much too slow with resistive diffusion alone. Hall MHD can allow for the right timescales of certain phenomena like magnetic reconnection, but does not resolve the underlying physics correctly~\cite{birn_GEM_reconnection_challenge}. This impacts macroscopic quantities of interest like the resulting velocity and magnetic fields following these phenomena, drastically reducing the predictive capacity of these methods~\cite{birn_GEM_reconnection_challenge}. 
 
 
 
@@ -147,46 +132,49 @@ The most common modifications to the ideal MHD equations relate to the assumptio
 
 % INTRODUCTION / Plasma Modeling Beyond MHD
 % #########################################################
-\subsection{Plasma Modeling Beyond the Continuum Limit}\label{intro:kinetic}
+\subsection{Plasma Modeling Beyond the Continuum Approximation}\label{sec:intro:kinetic}
 
-Write about alternative plasma models
-\begin{itemize}
-  \item introduce vlasov's equation
-  \item talk abotu PIC approaches
-  \item introduce moment closures as a concept, and just link to the full moment section
-  \item introduce the closure problem as a general problem in both MHD and Moment approaches
-\end{itemize}
-
-Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is now being limited by our ability to simulate plasmas that are not truly in LTE. If quantum mechanical effects are ignored, then knowing the exact state (position and velocity) of every single particle in a plasma would allow for the exact determination of future states of the system. These states can be represented as a statistical distribution by the number density function $\mathcal{F}_s(\vec{x},\vec{v},t)$. This is a time varying quantity in a 6-D position-velocity phase space, and it evolves according to the Vlasov equation with a collisional term $\frac{\delta \mathcal{F}_s}{\delta t}$ added for generality,
-\begin{equation}\label{eq:theory:moment:vlasov}
+Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is now being limited by our ability to simulate plasmas that are not truly in LTE. If quantum mechanical effects are ignored, then knowing the exact state (position and velocity) of every single particle in a plasma would allow for the exact determination of future states of the system. These states can be represented as a statistical distribution by the number density function (NDF) $\mathcal{F}_s(\vec{x},\vec{v},t)$. This is a time varying quantity in a 6-D position-velocity phase space, and it evolves according to the Vlasov equation with a collisional term $\frac{\delta \mathcal{F}_s}{\delta t}$ added for generality,
+\begin{equation}\label{eq:intro:kinetic:vlasov}
   \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\frac{\delta \mathcal{F}_s}{\delta t}
 \end{equation}
-for each plasma species $s$. Discretizing and resolving this distribution in 7-D phase space is not computationally tractable for anything larger than specific toy problems, so dimensionality reductions are required.
+for each plasma species $s$. Discretizing and resolving this distribution in 7-D phase space is not computationally tractable for anything larger than specific toy problems, so dimensionality reduction is required.
 
-Moment methods provide a way to formulate this dimensionality reduction while maintaining non-LTE effects. By weighting the number density function $\mathcal{F}_s$ and then integrating over velocity space, specific macroscopic quantities called moments $M$ can be obtained. These moments are time-varying functions in 3-D space. 
-
-
+Moment methods provide a way to formulate this dimensionality reduction while maintaining non-LTE effects. By weighting the number density function $\mathcal{F}_s$ and then integrating over velocity space, specific macroscopic quantities called moments (denoted as $M_i$) can be obtained. These moments are time-varying functions in 3-D space. The problem can then be solved in the space of these macroscopic moments using conventional numerical techniques applied to the system of transport equations that arises from taking moments of the NDF in equation~\ref{eq:intro:kinetic:vlasov}. This is shown in detail in Section~\ref{sec:plasma:moment_methods}.
 
 
 
-The assumptions made in the derivation of ideal MHD (listed above) prohibit the resolution of several important physical phenomena such as magnetic reconnection, kinetic-scale plasma turbulence and Landau damping~\cite{landau_fluid_models_of_collisionless_MHD,yamada_reconnection,michael_models_for_magnetic_reconnection,lautenbach_landau_type_closure_parameters}. This limitation led to the development of extended continuum models, such as resistive and Hall MHD. Despite the ability to match the correct timescales for certain phenomena, these methods do not resolve the underlying physics. This impacts macroscopic quantities of interest like the resulting velocity and magnetic fields following these phenomena, drastically reducing the predictive capacity of these methods~\cite{birn_GEM_reconnection_challenge}. 
+
+
+
+
+The assumptions made in the derivation of ideal MHD (listed above) prohibit the resolution of several important physical phenomena such as magnetic reconnection, kinetic-scale plasma turbulence and Landau damping~\cite{landau_fluid_models_of_collisionless_MHD,yamada_reconnection,michael_models_for_magnetic_reconnection,lautenbach_landau_type_closure_parameters}. This limitation led to the development of extended continuum models, such as resistive and Hall MHD. 
 
 
 
 % #########################################################
 % SCOPE OF RESEARCH PROJECT
 % #########################################################
-\section{Scope of Research}\label{scope}
+\section{Scope of Research}\label{sec:scope}
 
-Implement adjoint based DA for parameter estimation
-\begin{itemize}
-  \item this will be done for a 10 moment multifluid model
-  \item the goal is to utilize direct kinetic simulation as the measurements for the DA algorithm
-  \item the question can then become: how sparse can the data be while still allowing us to properly tune the parameters, could sat measurements or some real life measurements be dense enough to inform parameters in real time?
-  \item is there some set of parameters of a given form that are applicable across a wide variety of cases and problems?
-\end{itemize}
+In this MASc research project, an adjoint-based data assimilation (DA) algorithm will be developed for the estimation of parameters in multi-moment multi-fluid plasma models. In the proposed approach, a 10-moment Gaussian maximum entropy closure will be used to describe the components of the plasma (electrons and ions), while a Godunov-type finite-volume method will be used to solve the moment equations. The 10-moment model resolves a number of phenomena including but not limited to magnetic reconnection, plasma turbulence, and instabilities such as Kelvin-Helmholtz~\cite{lautenbach_landau_type_closure_parameters,wang_Comparison_of_multi_fluid_models_with_PIC}. An exhaustive list of phenomena and their modeling requirements is provided in Section~\ref{sec:plasma:phenomena}.
 
-In this MASc research project, an adjoint-based data assimilation (DA) algorithm will be developed for the estimation of parameters in multi-moment multi-fluid plasma models. First, a 1-D model will be developed with Data Assimilation, and after this simplified model has been developed, higher dimensional models will be developed as well. In this thesis, the DA algorithm will utilize information from PIC simulations as the observations. This has the potential to show that properly tuned moment simulations can contain the same physics as PIC simulations, which can lead to moment simulations of phenomena which would not be feasible to model with PIC methods.
+This project will consider fluid like forms for the heat flux closure term (such as Pad\'{e} approximants and Landau closures~\cite{Hunana_pade_landau_closures}) of the 10-moment equation set. The parameters of the closure term will be estimated using adjoint-based DA, which is entirely novel in two ways. First, adjoint-based DA has not been applied to the closure of moment hierarchies. DA's application to moment hierarchies has been limited to direct estimation of moment parameters or sequential modification of solution states through forcing terms~\cite{lu_moment_recovery_with_da}. Secondly, although parameter estimation in plasma simulation has been posed in a Bayesian framework~\cite{stefano_bayesian_MAP_of_turbulence}, the related cost function has never been minimized using an adjoint-based DA approach.
+
+The amount of model development necessetates that this project proceed in stages. A more detailed project timeline can be found in Appendix~\ref{app:prog_summary}, but it will consist of the following broad stages.
+\begin{enumerate}
+  \item A 1-D moment model (4 moment) and adjoint will be developed in CFFC.
+  \begin{itemize}
+    \item PIC results will be used as observations to test the fluid-like heat flux closure approximations.
+  \end{itemize}
+  \item 5-moment and 10-moment equivalent models in 2-D will be developed in CFFC.
+  \item The adjoint calculation for the 2-D codes will be formulated and developed in CFFC.
+  \begin{itemize}
+    \item PIC results will be used as observations to test the fluid-like heat flux closures, as well as instabilities and magnetic reconnection.
+  \end{itemize}
+  \item The developed DA algorithm will be tested on different cases to determine its limits and efficacy.
+\end{enumerate}
+
 
 
 
@@ -195,69 +183,66 @@ In this MASc research project, an adjoint-based data assimilation (DA) algorithm
 % #########################################################
 % PLASMA PHYSICS THEORY
 % #########################################################
-\section{Plasma Physics Theory}\label{plasma}
+\section{Plasma Physics Theory}\label{sec:plasma}
 
-Talk about background to do with plasma modeling
-\begin{itemize}
-  \item what do we do to model a plasma: need E and B fields coupled to the transport model
-  \item different types of effects that need to be resolved
-\end{itemize}
-
-
-% PLASMA PHYSICS THEORY / Plasma Phenomena to be Modeled
-% #########################################################
-\subsection{Plasma Phenomena to be Modeled}\label{plasma:phenomena}
-
-table of what phenomena are important, and what is important to resolve them
+In plasma physics, the evolution of the system is dominated by the $\vec{E}$ and $\vec{B}$ fields, which are generated by the dynamical evolution of the macroscopic quantities of the system. As a result, we need both transport equations for these macroscopic quantities, as well as a coupling to an electromagnetic model that generates the $\vec{E}$ and $\vec{B}$ fields in a self consistent manner with those transport equations.
 
 
 % PLASMA PHYSICS THEORY / Moment Methods for Plasmas
 % #########################################################
-\subsection{Moment Methods for Plasmas}\label{plasma:moment_methods}
+\subsection{Moment Methods for Fully-Ionized Weakly-Collisional Plasmas}\label{sec:plasma:moment_methods}
 
-write out the full set of moment transport equations for plasmas (5 and 10 moment)
+Moment methods for plasmas are based on multiplying equation~\ref{eq:intro:kinetic:vlasov} by some weight $V$ on both sides, and then integrating over velocity space. Typically, the weights that are provided to the NDF are monomials in velocity space of increasing order (denoted by $V(v_i)$). This form for the weights allows for the recovery of several equations (such as the Euler and Navier-Stokes equations) that were originally derived using a control volume approach. Applying these weights to equation~\ref{eq:intro:kinetic:vlasov} and then taking the velocity moment leads to the following transport equation for a given monomial weight $V(v_i)$,
+\begin{equation}\label{eq:theory:moment:vlasov_moment_n}
+  \frac{\partial}{\partial t}\left<\mathcal{F}_s\right> + \\
+  \frac{\partial}{\partial x_i} \left<v_{s,i} V(v_{j}) \mathcal{F}_s\right> - \\
+  \left<\mathcal{F}_s \frac{\partial}{\partial v_i}\left[V(v_l)\left(\frac{q_s}{m_s}E_i + \epsilon_{ijk}v_{s,j} B_k\right)\right]\right> \\
+  =\left<V(v_i)\frac{\delta \mathcal{F}_s}{\delta t}\right>\;.
+\end{equation}
+Where the angular brackets denote the multi-dimensional integral
+\begin{equation}
+  \left<f(\vec{x},\vec{v},t)\right> = \iiint_\infty f(\vec{x},\vec{v},t)\,dv_x\,dv_y\,dv_z
+\end{equation}
+over the velocity space.
 
-write out vlasov-maxwell or vlasov-fokker-planck equations for reference later on in the 10 moment model
+This formulation of the moment transport equations presents a problem. In the second term of equation~\ref{eq:theory:moment:vlasov_moment_n}, the weight term $V(v_i)$ is multiplied by $v_{s,i}$. This means for a monomial weight of degree $n$ in velocity space, the transport equations derived from equation~\ref{eq:intro:kinetic:vlasov} contain a moment of degree $n+1$ in the second term. It follows that the only way to close the set of equations is to choose some finite set of moments, and then to provide some closed form for the relevant moments of degree $n+1$.
 
+These closure terms are the focus of the different moment approaches that have been developed, as there has not been any assumption other than discretization in going from equation~\ref{eq:intro:kinetic:vlasov} to equation~\ref{eq:theory:moment:vlasov_moment_n}, so the assumptions of moment methods exist within this closing term. This closing term will hereafter be referred to as the closing flux since it can be thought of as the flux of the $n^\text{th}$ moment. Assumptions leading to the form of the closing flux 
 
 
 % The 10 Moment Model
 % ###################
-\subsubsection{The 10 Moment Model}
-
-lay out 10 moment model (which moments are taken, what is the assumed NDF, etc...)
+\subsubsection{The 10-Moment Model}\label{sec:plasma:moment_methods:10mom}
 
 In the 10-moment model, the moments which are taken are
 \begin{equation}\label{eq:theory:moment:10_moment_list}
   V(v_i) = [m, mv_i, mv_i v_j]\;.
 \end{equation}
-These moments are taken for both the 
+These moments can be substituted into equation~\ref{eq:theory:moment:vlasov_moment_n} to determine the transport equations for the moments, and then the closing flux (associated with the quantity $\left<v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right>$) is a third order tensor $Q_{ijk}$ that must have some assumed form.
 
 
 % The 5 Moment Model
 % ##################
-\subsubsection{The 5 Moment Model}
+\subsubsection{The 5-Moment Model}\label{sec:plasma:moment_methods:5mom}
 
 lay out 5 moment model (which moments are taken, how does it simplify from the 10 moment equation)
 
+In the 5-moment model, the moments which are taken are
 \begin{equation}\label{eq:theory:moment:5_moment_list}
-  V(v_i) = [m, mv_i, mv^2]
+  V(v_i) = [m, mv_i, mv^2].
 \end{equation}
 
 
 % PLASMA PHYSICS THEORY / Coupling to E and B fields
 % #########################################################
-\subsection{Coupling of the Moment Equations to $\vec{E}$ and $\vec{B}$}\label{plasma:coupling_to_E_and_B}
+\subsection{Coupling of the Moment Descriptions to Electromagnetics}\label{sec:plasma:coupling_to_E_and_B}
 
-Explain why it is important that the E and B fields are coupled to the moment equations, and how we plan to do it
-
-outline the quasi-neutral formulation, and mention the darwin approximation as an alternative
-
-little table showing what each is defficient in
+In the systems of moment equations presented in sections~\ref{sec:plasma:moment_methods:10mom} and~\ref{sec:plasma:moment_methods:5mom}, forces related to the electric and magnetic ($\vec{E}$ and $\vec{B}$) fields are included in the transport equations for each macroscopic moment. These fields are dependent on certain macroscopic quantities (charge distribution, velocity\dots) that arise from taking moments. As a result, we need to couple additional equations to the set of moment transport equaitons so that $\vec{E}$ and $\vec{B}$ can be specified along with the moments of interest. Sections~\ref{sec:plasma:coupling_to_E_and_B:quasi-neutral} and~\ref{sec:plasma:coupling_to_E_and_B:darwin} present two possible formulations that do not require the full resolution of Maxwell's equations.
 
 
 % Quasi-neutral approximation
-\subsubsection{Quasi-Neutral Approximation}\label{plasma:coupling_to_E_and_B:quasi-neutral}
+% ###########################
+\subsubsection{Quasi-Neutral Approximation}\label{sec:plasma:coupling_to_E_and_B:quasi-neutral}
 
 By assuming that the local charge density of electrons and ions is equal, we can derive the following relationships for the electric and magnetic field
 
@@ -268,9 +253,22 @@ By assuming that the local charge density of electrons and ions is equal, we can
   \frac{\partial B_i}{\partial t} = -\epsilon_{ijk}\frac{\partial E_j}{\partial x_i}
 \end{equation}
 Where the electric field is given by the additional momentum equation
-\begin{equation}
+\begin{equation}\label{eq:theory:moment:quasi_neutral_E}
   E_i = -\epsilon_{ijk} u_j B_k - \frac{1}{q_e n_e} \frac{\partial P_{ij}}{\partial x_j}-\frac{m_e}{q_e}\dots
 \end{equation}
+
+% Darwin approximation
+% ####################
+\subsubsection{Darwin Approximation}\label{sec:plasma:coupling_to_E_and_B:darwin}
+
+
+
+
+% PLASMA PHYSICS THEORY / Plasma Phenomena to be Modeled
+% #########################################################
+\subsection{Plasma Phenomena to be Modeled}\label{sec:plasma:phenomena}
+
+table of what phenomena are important, and what is important to resolve them
 
 
 
@@ -278,21 +276,21 @@ Where the electric field is given by the additional momentum equation
 % #########################################################
 % DATA ASSIMILATION
 % #########################################################
-\section{Data Assimilation}\label{DA}
+\section{Variational Data Assimilation}\label{sec:DA}
 
 Say what the purpose of DA is (utilizing data to inform your model within the confines of the model's physics)
 
 
 % DATA ASSIMILATION / Bayesian Inference
 % #########################################################
-\subsection{Bayesian Formulation of DA}\label{DA:bayesian}
+\subsection{Bayesian Formulation of DA}\label{sec:DA:bayesian}
 
 Introduce the general form of data assimilation in the bayesian formulation
 
 
 % DATA ASSIMILATION / Parameter Estimation
 % #########################################################
-\subsection{Parameter Estimation in a DA Framework}\label{DA:parameter_estimation}
+\subsection{Parameter Estimation in a DA Framework}\label{sec:DA:parameter_estimation}
 
 reformat the bayesian inverse problem as one of determing some set of model parameters, and give examples of how this can help adress the closure problem
 
@@ -306,12 +304,11 @@ reformat the bayesian inverse problem as one of determing some set of model para
 % #########################################################
 % FINITE VOLUME SOLUTION METHOD
 % #########################################################
-\section{Finite Volume Solution Method}\label{finite_volume}
+\section{Finite-Volume Solution Method}\label{sec:finite_volume}
 
 write up what type of solution method will be used
 \begin{itemize}
   \item presumably godunov type finite volume solver
-  \item with AMR? Although I am not sure this is within the timeline of a MASc thesis if it is not able to be mostly implemented from existing pieces of the code
   \item talk about advantages of it being a conservative scheme, and the hyperbolicity of the transport equations
 \end{itemize}
 
@@ -319,7 +316,7 @@ write up what type of solution method will be used
 % #########################################################
 % WORK WITH DA
 % #########################################################
-\section{Preliminary Work With Data Assimilation}\label{DA_work}
+\section{Preliminary Work With Data Assimilation}\label{sec:DA_work}
 
 \begin{itemize}
   \item case for MHD on solar wind
@@ -329,25 +326,43 @@ write up what type of solution method will be used
 
 % WORK WITH DA / MHD
 % #########################################################
-\subsection{DA Applied to MHD}\label{DA_work:MHD}
+\subsection{Variational DA Applied to MHD}\label{sec:DA_work:MHD}
 
 current simulation from jose's work
 
 
 % WORK WITH DA / Estimation of closure parameters
 % #########################################################
-\subsection{DA Applied to the Estimation of Closure Parameters}\label{DA_work:DA_project}
+\subsection{Variational DA Applied to the Estimation of Closure Parameters}\label{sec:DA_work:DA_project}
+
+Since adjoint-based variational data assimilation for the estimation of parameters is entirely novel to our group, a simple non-linear PDE (viscous Burger's equation) has been studied. The specific IBVP which was studied was the PDE
+\begin{equation}\label{eq:DA_work:project:PDE}
+  \frac{\partial u}{\partial t} + \frac{\partial}{\partial x}\left(\frac{u^2}{2} + \nu \frac{\partial u}{\partial x}\right)=S(u,x)\quad x\in (a,b),\;t\in \mathbb{R}_{>0}\;,\{a,b\}\in\mathbb{R}\;,
+\end{equation}
+with initial and boundary conditions defined by
+\begin{eqnarray}\label{eq:DA_work:project:BCIC}
+  u(x=a,t)&=&u_L(t)\quad\forall t\in\mathbb{R} \\
+  u(x=b,t)&=&u_R(t)\quad\forall t\in\mathbb{R} \\
+  u(x,t=0)&=&u_0(x)\quad\forall x\in\mathbb{R}\;.
+\end{eqnarray}
+
 
 % Forward Model
 % #############
-\subsubsection{Forward Model}\label{DA_work:DA_project:forward_model}
+\subsubsection{Forward Model}\label{sec:DA_work:DA_project:forward_model}
 
-extremely brief outline of forward model
+The forward model of this IBVP is a mix of a finite difference solver for the viscous diffusion term and a Godunov solver for the convective flux. For our specific IBVP, we can derive the semi-discrete equation
+\begin{equation}\label{eq:DA_work:project:SD}
+  \frac{du_i}{dt} = -\frac{F_G(u_i,u_{i+1})-F_G(u_{i-1},u_i)}{\Delta x} + \nu \frac{u_{i+1} - 2 u _i + u_{i-1}}{\Delta x ^2} + S(x_i,u_i)
+\end{equation}
+for the interior nodes, and the exterior nodes are obtained by imposing dirichlet BCs. For the time marching scheme, second order strong stability preserving Runge-Kutta (SSP-RK2)
+
+\textbf{DROP IN SSP RK2}
 
 
 % Inverse Model
 % #############
-\subsubsection{Inverse Model}\label{DA_work:DA_project:inverse_model}
+\subsubsection{Inverse Model}\label{sec:DA_work:DA_project:inverse_model}
 
 talk about jacobian and adjoint variable calculation, and the propogation of sensitivity information in the forward pass
 
@@ -357,46 +372,75 @@ talk about jacobian and adjoint variable calculation, and the propogation of sen
 \subsubsection{Results}
 
 
-\newpage
 
+% #########################################################
+% REFERENCES
+% #########################################################
 \clearpage
-% ---------------------------------------
-% SUMMARY PROGRESS TO DATE AND FUTURE WORK
-% ---------------------------------------
-\section{Summary of Progress to Date and Future Work}
-\subsection{Progress to Date}
+\newpage
+\pagenumbering{gobble}
+\bibliographystyle{aiaa} 
+\bibliography{journals-full,Ref_RAC1.bib}
 
-\begin{tabular}{|c|l|}
+
+% #########################################################
+% APPENDIX
+% #########################################################
+\clearpage
+\appendix
+\pagenumbering{roman}
+
+
+% #########################################################
+% SUMMARY
+% #########################################################
+\section{Summary of Progress to Date and Future Work}\label{app:prog_summary}
+
+
+% SUMMARY / Progress
+% #########################################################
+\subsection{Progress to Date}\label{app:prog_summary:done}
+
+\begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
   \hline
-  Date & Task Completed\\
+  Date & Task Completed \\
   \hline\hline
-  Dec. 2026 & AER1301: Moment Methods and Kinetic Theory \\
+  Nov. 2026 & Detailed read of Jose Arnal's PhD thesis (variational DA applied to MHD). \\
   \hline
-  Dec. 2026 & PHY2506: Data Assimilation \\
+  Dec. 2026 & AER1301: Moment Methods and Kinetic Theory completed. \\
   \hline
-  Dec. 2026 & \makecell{Implemented and designed an adjoint based parameter optimization \\scheme for a simplified case (viscous Burger's equation).} \\
+  Dec. 2026 & PHY2506: Data Assimilation completed. \\
+  \hline
+  Dec. 2026 & Implemented and designed an adjoint based parameter optimization scheme for a simple non-linear PDE (viscous Burger's equation). \\
 
   \hline
 \end{tabular}
 
-\subsection{Future Work}
 
-\begin{tabular}{|c|l|}
+% SUMMARY / Future Work
+% #########################################################
+\subsection{Future Work}\label{app:prog_summary:future_work}
+
+\begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
   \hline
   Date & Task to be Completed\\
   \hline\hline
-  Jan. 2027 & Software plan for 1-D 10 moment (3 moment) code with DA. \\
+  Jan. 2027 & Software plan for 1-D 4-moment code with DA. \\
   \hline
-  Feb. 2027 & Implemented 10-moment solver. \\
+  Feb. 2027 & Implemented 1-D solver and adjoint calculation. \\
   \hline
-  Mar. 2027 & Implemented adjoint calculation for 1-D solver. \\
+  Mar. 2027 & Benchmarked 1-D solver and variational DA against PIC cases (2-stream instability, Landau damping, bump-on-tail instability). \\
   \hline
-  Apr. 2027 & AER1319: Finite Volume Methods for CFD. \\
+  Apr. 2027 & AER1319: Finite Volume Methods for CFD completed. \\
+  \hline
+  Apr. 2027 & AER1418: Variational Methods for Partial Differential Equations completed. \\
+  \hline
+  Jun. 2027 & Fully coupled 2-D moment models implemented in CFFC. \\
+
+
 
   \hline
 \end{tabular}
 
-\newpage
-\bibliographystyle{aiaa} 
-\bibliography{journals-full,Ref_RAC1.bib}
+
 \end{document}

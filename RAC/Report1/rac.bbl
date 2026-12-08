@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 \newcommand{\enquote}[1]{``#1''}
 
 \bibitem{Verboncoeur_particle_simulation_review}
@@ -24,5 +24,17 @@ Shay, M., Adhikari, S., Beesho, N., Birn, J., Büchner, J., Cassak, P., Chen, L.
 
 \bibitem{lautenbach_landau_type_closure_parameters}
 Lautenbach, S., Lübke, J., Innocenti, M.~E., Kormann, K., and Grauer, R., \enquote{Optimal Landau-type closure parameters for two-fluid simulations of plasma turbulence at kinetic scales,} {\em Journal of Plasma Physics\/}, Vol.~92, No.~1, 2026, pp.~E8.
+
+\bibitem{wang_Comparison_of_multi_fluid_models_with_PIC}
+Wang, L., Hakim, A.~H., Bhattacharjee, A., and Germaschewski, K., \enquote{Comparison of multi-fluid moment models with particle-in-cell simulations of collisionless magnetic reconnection,} {\em Physics of Plasmas\/}, Vol.~22, No.~1, 01 2015, pp.~012108.
+
+\bibitem{Hunana_pade_landau_closures}
+Hunana, P., Tenerani, A., Zank, G.~P., Goldstein, M.~L., Webb, G.~M., Khomenko, E., Collados, M., Cally, P.~S., Adhikari, L., and Velli, M., \enquote{An introductory guide to fluid models with anisotropic temperatures. Part 2. Kinetic theory, Padé approximants and Landau fluid closures,} {\em Journal of Plasma Physics\/}, Vol.~85, No.~6, 2019, pp.~205850603.
+
+\bibitem{lu_moment_recovery_with_da}
+Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation for hydrodynamics: Consistent discretization and application to moment recovery,} {\em Journal of Computational Physics\/}, Vol.~538, 2025, pp.~114199.
+
+\bibitem{stefano_bayesian_MAP_of_turbulence}
+Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
 
 \end{thebibliography}
