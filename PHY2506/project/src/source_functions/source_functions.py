@@ -52,3 +52,11 @@ def gaussian_x_multiplied_by_u(u,x,source_params):
     S = source_params[0]*u *  1 / np.sqrt(2*np.pi*source_params[2]**2) * np.exp((-(x-source_params[1])**2) / (2*source_params[2]**2))
 
     return S
+
+
+# linear in u, weighted by constant a
+############################################################
+def linear_u(u, x, source_params):
+    S = source_params[0]*u
+
+    return S

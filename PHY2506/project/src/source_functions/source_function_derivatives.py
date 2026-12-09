@@ -71,3 +71,16 @@ def gaussian_x_multiplied_by_u_dk(u, x, source_params, k_index=0):
 
     else:
         raise ValueError("Invalid value of k_index.\n\tPlease choose k=[1,2,3]")
+
+
+# linear in u, weighted by constant a
+############################################################
+def linear_u_du(u, x, source_params):
+    return source_params[0]
+
+def linear_u_dk(u, x, source_params, k_index=0):
+    if k_index == 0:
+        return u
+
+    else:
+        raise ValueError("Invalid value of k_index.\n\tPlease choose k=[1,2,3]")
