@@ -7,20 +7,26 @@ Verboncoeur, J.~P., \enquote{Particle simulation of plasmas: review and advances
 \bibitem{hain_1-5d_MHD}
 Hain, K., \enquote{NUMERICAL SOLUTION FOR 1.5-DIMENSIONAL, TIME-DEPENDENT MAGNETOHYDRODYNAMIC PROBLEMS.} Tech. rep., National Aeronautics and Space Administration, Greenbelt, Md. Goddard Space Flight Center, 10 1967.
 
+\bibitem{alves_non_equilibrium_plasmas}
+Alves, L.~L., Bogaerts, A., Guerra, V., and Turner, M.~M., \enquote{Foundations of modelling of nonequilibrium low-temperature plasmas,} {\em Plasma Sources Science and Technology\/}, Vol.~27, No.~2, feb 2018, pp.~023002.
+
+\bibitem{ventzek_semiconductor}
+Ventzek, P., Rauf, S., Stout, P., Zhang, D., Dauksher, W., and Hall, E., \enquote{Application and simulation of low temperature plasma processes in semiconductor manufacturing,} {\em Applied Surface Science\/}, Vol.~192, No.~1, 2002, pp.~201--215, Advance in Low Temperature RF Plasmas.
+
+\bibitem{arnal_thesis}
+Arnal, J.~H., {\em Numerical Prediction of Space Plasmas via CFD and Data Assimilation\/}, Ph.d. thesis, University of Toronto, Toronto, Ontario, Canada, 2025.
+
+\bibitem{gombosi_solar_wind}
+Gombosi, T.~I., van~der Holst, B., Manchester, W.~B., and Sokolov, I.~V., \enquote{Extended MHD modeling of the steady solar corona and the solar wind,} {\em Living Reviews in Solar Physics\/}, Vol.~15, No.~1, 2018, pp.~4.
+
 \bibitem{brunetti_basics_of_MHD}
 Brunetti, D., \enquote{Basics of MHD in Tokamaks,} Tech. Rep. UKAEA-CCFE-RE(25)03, United Kingdom Atomic Energy Authority, 2025.
 
+\bibitem{schekochihin_weakly_collisional_plasmas}
+Schekochihin, A.~A., Cowley, S.~C., and Dorland, W., \enquote{Interplanetary and interstellar plasma turbulence,} {\em Plasma Physics and Controlled Fusion\/}, Vol.~49, No.~5A, mar 2007, pp.~A195.
+
 \bibitem{birn_GEM_reconnection_challenge}
 Birn, J., Drake, J.~F., Shay, M.~A., Rogers, B.~N., Denton, R.~E., Hesse, M., Kuznetsova, M., Ma, Z.~W., Bhattacharjee, A., Otto, A., and Pritchett, P.~L., \enquote{Geospace Environmental Modeling (GEM) Magnetic Reconnection Challenge,} {\em Journal of Geophysical Research: Space Physics\/}, Vol.~106, No.~A3, 2001, pp.~3715--3719.
-
-\bibitem{landau_fluid_models_of_collisionless_MHD}
-Snyder, P.~B., Hammett, G.~W., and Dorland, W., \enquote{Landau fluid models of collisionless magnetohydrodynamics,} {\em Physics of Plasmas\/}, Vol.~4, No.~11, 11 1997, pp.~3974--3985.
-
-\bibitem{yamada_reconnection}
-Yamada, M., Kulsrud, R., and Ji, H., \enquote{Magnetic reconnection,} {\em Rev. Mod. Phys.\/}, Vol.~82, Mar 2010, pp.~603--664.
-
-\bibitem{michael_models_for_magnetic_reconnection}
-Shay, M., Adhikari, S., Beesho, N., Birn, J., Büchner, J., Cassak, P., Chen, L.-J., Chen, Y., Cozzani, G., Drake, J., Guo, F., Hesse, M., Jain, N., Pfau-Kempf, Y., Lin, Y., Liu, Y.-H., Oka, M., Omelchenko, Y., Palmroth, M., Pezzi, O., Reiff, P.~H., Swisdak, M., Toffoletto, F., Toth, G., and Wolf, R.~A., \enquote{Simulation Models for Exploring Magnetic Reconnection,} {\em Space Science Reviews\/}, Vol.~221, No.~6, 2025, pp.~81.
 
 \bibitem{lautenbach_landau_type_closure_parameters}
 Lautenbach, S., Lübke, J., Innocenti, M.~E., Kormann, K., and Grauer, R., \enquote{Optimal Landau-type closure parameters for two-fluid simulations of plasma turbulence at kinetic scales,} {\em Journal of Plasma Physics\/}, Vol.~92, No.~1, 2026, pp.~E8.
@@ -36,5 +42,26 @@ Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation 
 
 \bibitem{stefano_bayesian_MAP_of_turbulence}
 Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
+
+\bibitem{landau_fluid_models_of_collisionless_MHD}
+Snyder, P.~B., Hammett, G.~W., and Dorland, W., \enquote{Landau fluid models of collisionless magnetohydrodynamics,} {\em Physics of Plasmas\/}, Vol.~4, No.~11, 11 1997, pp.~3974--3985.
+
+\bibitem{yamada_reconnection}
+Yamada, M., Kulsrud, R., and Ji, H., \enquote{Magnetic reconnection,} {\em Rev. Mod. Phys.\/}, Vol.~82, Mar 2010, pp.~603--664.
+
+\bibitem{michael_models_for_magnetic_reconnection}
+Shay, M., Adhikari, S., Beesho, N., Birn, J., Büchner, J., Cassak, P., Chen, L.-J., Chen, Y., Cozzani, G., Drake, J., Guo, F., Hesse, M., Jain, N., Pfau-Kempf, Y., Lin, Y., Liu, Y.-H., Oka, M., Omelchenko, Y., Palmroth, M., Pezzi, O., Reiff, P.~H., Swisdak, M., Toffoletto, F., Toth, G., and Wolf, R.~A., \enquote{Simulation Models for Exploring Magnetic Reconnection,} {\em Space Science Reviews\/}, Vol.~221, No.~6, 2025, pp.~81.
+
+\bibitem{kuldinow_comparison_of_moment_and_pic_runtime}
+Kuldinow, D.~A., Yamashita, Y., and Hara, K., \enquote{Ten-moment fluid model for low-temperature magnetized plasmas,} {\em Physics of Plasmas\/}, Vol.~31, No.~12, 12 2024, pp.~123506.
+
+\bibitem{bannister_variational_ensemble_DA_review}
+Bannister, R.~N., \enquote{A review of operational methods of variational and ensemble-variational data assimilation,} {\em Quarterly Journal of the Royal Meteorological Society\/}, Vol.~143, No. 703, 2017, pp.~607--633.
+
+\bibitem{hakim_godunov_moment_methods}
+Hakim, A. and Shumlak, U., \enquote{Gudonov methods for solution of full ten-moment plasma model,} {\em The 33rd IEEE International Conference on Plasma Science, 2006. ICOPS 2006. IEEE Conference Record - Abstracts.\/}, 2006, pp. 425--425.
+
+\bibitem{mcdonald_gaussian_moment_closure}
+McDonald, J.~G., Sachdev, J.~S., and Groth, C. P.~T., \enquote{Application of Gaussian Moment Closure to Microscale Flows with Moving Embedded Boundaries,} {\em AIAA Journal\/}, Vol.~52, No.~9, 2014, pp.~1839--1857.
 
 \end{thebibliography}

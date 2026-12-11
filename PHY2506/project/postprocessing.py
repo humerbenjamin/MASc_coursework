@@ -18,14 +18,35 @@ from scipy.sparse import csr_matrix
 # import personal files
 ############################################################
     # specific functions
-from src.postprocessing.plot_parameter_evolution import plot_source_function_evolution
+from src.postprocessing.plot_parameter_evolution import plot_source_function_evolution, plot_evolution_of_parameters
+from src.postprocessing.plot_input_data import make_synthetic_data_plot
+from src.postprocessing.plot_forward_model import plot_transient_solve_single_run_forward
 
     # source functions
 from src.source_functions.source_functions import gaussian_x_multiplied_by_u
 
+# change plotting font
+plt.rcParams.update({
+    'font.family': 'STIXGeneral',
+    'mathtext.fontset': 'stix',
+})
+
+plt.rcParams.update({
+    'font.size': 14,
+    'axes.titlesize': 20,
+    'axes.labelsize': 16,
+    'xtick.labelsize': 14,
+    'ytick.labelsize': 14,
+    'legend.fontsize': 12,
+    'figure.titlesize': 22
+})
+
+
 # load in dataframes
 k_hist_df = pd.read_csv("data/test_k_history.csv")
 df_ic = pd.read_csv("data/test_rawdata_IC.csv")
+df = pd.read_csv("data/test_rawdata.csv")
+df_noisy = pd.read_csv("data/test_measurements_noisy.csv")
 
 x = df_ic.x.to_numpy()
 
@@ -34,3 +55,9 @@ k_exact = [-2,0,0.5]
 s_function = gaussian_x_multiplied_by_u
 
 plot_source_function_evolution(x, s_function, k_exact, k_hist_df)
+
+plot_evolution_of_parameters(k_exact, k_hist_df)
+
+make_synthetic_data_plot(df, df_noisy)
+
+plot_transient_solve_single_run_forward(df, df_ic)
