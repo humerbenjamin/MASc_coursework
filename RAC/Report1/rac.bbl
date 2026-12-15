@@ -43,6 +43,24 @@ Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation 
 \bibitem{stefano_bayesian_MAP_of_turbulence}
 Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
 
+\bibitem{grad_method}
+Grad, H., \enquote{On the kinetic theory of rarefied gases,} {\em Communications on Pure and Applied Mathematics\/}, Vol.~2, No.~4, 1949, pp.~331--407.
+
+\bibitem{QMOM_method}
+McGraw, R., \enquote{Description of Aerosol Dynamics by the Quadrature Method of Moments,} {\em Aerosol Science and Technology\/}, Vol.~27, No.~2, 1997, pp.~255--265.
+
+\bibitem{EQMOM_method}
+Chalons, C., Fox, R., and Massot, M., \enquote{A multi-Gaussian quadrature method of moments for gas-particle flows in a LES framework,} {\em Studying Turbulence Using Numerical Simulation Databases, Center for Turbulence Research, Summer Program 2010, Stanford University\/}, 01 2010, pp.~347--.
+
+\bibitem{MEC_method}
+Levermore, C.~D., \enquote{Moment Closure Hierarchies for Kinetic Theories,} {\em Journal of Statistical Physics\/}, Vol.~83, No.~5, 1996, pp.~1021--1065.
+
+\bibitem{InterpolativeMEC_method}
+McDonald, J. and Torrilhon, M., \enquote{Affordable robust moment closures for CFD based on the maximum-entropy hierarchy,} {\em Journal of Computational Physics\/}, Vol.~251, 2013, pp.~500--523.
+
+\bibitem{quasi_neutral_field_formulations}
+Crestetto, A., Deluzet, F., and Doyen, D., \enquote{Bridging kinetic plasma descriptions and single-fluid models,} {\em Journal of Plasma Physics\/}, Vol.~86, No.~5, 2020, pp.~825860501.
+
 \bibitem{landau_fluid_models_of_collisionless_MHD}
 Snyder, P.~B., Hammett, G.~W., and Dorland, W., \enquote{Landau fluid models of collisionless magnetohydrodynamics,} {\em Physics of Plasmas\/}, Vol.~4, No.~11, 11 1997, pp.~3974--3985.
 

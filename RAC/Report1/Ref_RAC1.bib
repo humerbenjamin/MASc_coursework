@@ -272,7 +272,67 @@ year = {2017}
 
 
 
+@article{grad_method,
+    author = {Grad, Harold},
+    title = {On the kinetic theory of rarefied gases},
+    journal = {Communications on Pure and Applied Mathematics},
+    volume = {2},
+    number = {4},
+    pages = {331-407},
+    doi = {https://doi.org/10.1002/cpa.3160020403},
+    url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/cpa.3160020403},
+    eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1002/cpa.3160020403},
+    year = {1949}
+}
 
+@article{QMOM_method,
+    author = {McGraw, Robert},
+    title = {Description of Aerosol Dynamics by the Quadrature Method of Moments},
+    journal = {Aerosol Science and Technology},
+    volume = {27},
+    number = {2},
+    pages = {255--265},
+    year = {1997},
+    publisher = {Taylor \& Francis},
+    doi = {10.1080/02786829708965471},
+    URL = {https://doi.org/10.1080/02786829708965471},
+    eprint = {https://doi.org/10.1080/02786829708965471}
+}
+
+@article{EQMOM_method,
+  author = {Chalons, Christophe and Fox, R. and Massot, Marc},
+  year = {2010},
+  month = {01},
+  pages = {347-},
+  title = {A multi-Gaussian quadrature method of moments for gas-particle flows in a LES framework},
+  journal = {Studying Turbulence Using Numerical Simulation Databases, Center for Turbulence Research, Summer Program 2010, Stanford University}
+}
+
+@article{MEC_method,
+  author  = {Levermore, C. David},
+  title   = {Moment Closure Hierarchies for Kinetic Theories},
+  journal = {Journal of Statistical Physics},
+  year    = {1996},
+  volume  = {83},
+  number  = {5},
+  pages   = {1021--1065},
+  doi     = {10.1007/BF02179552},
+  issn    = {1572-9613}
+}
+
+@article{InterpolativeMEC_method,
+  title = {Affordable robust moment closures for CFD based on the maximum-entropy hierarchy},
+  journal = {Journal of Computational Physics},
+  volume = {251},
+  pages = {500-523},
+  year = {2013},
+  issn = {0021-9991},
+  doi = {https://doi.org/10.1016/j.jcp.2013.05.046},
+  url = {https://www.sciencedirect.com/science/article/pii/S0021999113004130},
+  author = {James McDonald and Manuel Torrilhon},
+  keywords = {Non-equilibrium gas dynamics, Hyperbolic moment closures, Kinetic theory},
+  abstract = {The use of moment closures for the prediction of continuum and moderately non-equilibrium flows offers modelling and numerical advantages over other methods. The maximum-entropy hierarchy of moment closures holds the promise of robustly hyperbolic stable moment equations, however their are two issues that limit their practical implementation. Firstly, for closures that have a treatment for heat transfer, fluxes cannot be written in closed form and a very expensive iterative procedure is required at every flux evaluation. Secondly, for these same closures, there are physically possible moment states for which the entropy-maximization problem has no solution and the entire framework breaks down. This paper demonstrates that affordable closed-form moment closures that are inspired by the maximum-entropy framework can be proposed. It is known that closing fluxes in the maximum-entropy hierarchy approach a singularity as the region of non-solvability is approached. This paper shows that, far from a disadvantage, this singularity allows for smooth and accurate prediction of shock-wave structure, even for high Mach numbers. The presence of unphysical “sub-shocks” within shock-profile predictions of traditional closures has long been regarded as an unfortunate limitation of the entire moment-closure technique. The realization that smooth shock profiles are, in fact, possible for moment methods with a moderate number of moments greatly increases the method’s applicability to high-speed flows. In this paper, a 5-moment system for a simple one-dimensional gas and a 14-moment system for realistic gases are developed and examined. Numerical solution for shock-waves at a variety of incoming flow Mach numbers demonstrate both the robustness and the accuracy of the closures.}
+}
 
 
 
@@ -288,6 +348,17 @@ year = {2017}
     URL = {https://doi.org/10.2514/1.J052576},
     eprint = {https://doi.org/10.2514/1.J052576},
     abstract = { The application of the Gaussian moment closure to continuum and microscale flows with embedded, and possibly moving, boundaries is considered. The Gaussian moment closure is briefly reviewed, as is an extension that allows for the treatment of flow of diatomic gases. A parallel upwind, finite volume scheme with adaptive mesh refinement using a Roe-type numerical flux function is described for solving the hyperbolic system of partial differential equations arising from this closure on multiblock meshes with embedded and possibly moving boundaries. The purely hyperbolic nature of moment equations makes them particularly insensitive to discretizations involving grids with irregularities. Typical of adaptive mesh-refinement, embedded-boundary, and Cartesian cut-cell treatments, mesh irregularities are difficult to deal with when second derivatives are required by the physical model. Such is the case for the Navier–Stokes equations. Numerical solutions to mathematical descriptions involving second derivatives show significantly degraded solution quality as compared to solutions of first-order quasi-linear moment equations. Solid-wall boundary conditions are implemented via a Knudsen-layer approximation. Comparisons are made between numerical solutions of the Gaussian model on both body-fitted meshes and meshes with embedded boundaries, as well as to experimental and approximate analytic results for a variety of flow problems. The benefits and potential of the proposed approach for unsteady microscale flow applications having complex geometries are clearly demonstrated. }
+}
+
+@article{quasi_neutral_field_formulations,
+  title={Bridging kinetic plasma descriptions and single-fluid models},
+  volume={86},
+  DOI={10.1017/S0022377820000884},
+  number={5},
+  journal={Journal of Plasma Physics},
+  author={Crestetto, A. and Deluzet, F. and Doyen, D.},
+  year={2020},
+  pages={825860501}
 }
 
 
