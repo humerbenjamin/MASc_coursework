@@ -1,0 +1,11 @@
+\beamer@slide {eq:intro:viscous_burgers}{3}
+\beamer@slide {eq:numerical_solver:burgers_rearranged}{5}
+\beamer@slide {eq:sdm:Lconv}{7}
+\beamer@slide {eq:sdm:Lvisc}{8}
+\beamer@slide {eq:DA:cost_function}{10}
+\beamer@slide {eq:DA:unsteady_residual}{11}
+\beamer@slide {eq:lagrange_cost_function}{12}
+\beamer@slide {fig:benchmark_shock}{13}
+\beamer@slide {tab:parameters}{13}
+\beamer@slide {fig:benchmark_rarefaction}{14}
+\beamer@slide {tab:rarefaction_parameters}{14}

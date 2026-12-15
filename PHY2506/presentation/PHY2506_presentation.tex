@@ -1,0 +1,390 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 26/05/2010
+% edited by Bill Lampos
+%
+% Feel free to use (copy) the structure (latex formatting source code)
+% but not the content of this document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[compress,blue]{beamer}
+\usepackage{etex}
+\mode<presentation>
+\beamertemplatenavigationsymbolsempty
+\usetheme{Berlin} % was warsaw
+% other themes: AnnArbor, Antibes, Bergen, Berkeley, Berlin, Boadilla, boxes, CambridgeUS, Copenhagen, Darmstadt, default, Dresden, Frankfurt, Goettingen,
+% Hannover, Ilmenau, JuanLesPins, Luebeck, Madrid, Maloe, Marburg, Montpellier, PaloAlto, Pittsburg, Rochester, Singapore, Szeged, classic
+
+%\usecolortheme{lily}
+% color themes: albatross, beaver, beetle, crane, default, dolphin, dov, fly, lily, orchid, rose, seagull, seahorse, sidebartab, structure, whale, wolverine
+
+%\usefonttheme{serif}
+% font themes: default, professionalfonts, serif, structurebold, structureitalicserif, structuresmallcapsserif
+
+% pdf is displayed in full screen mode automatically
+%\hypersetup{pdfpagemode=FullScreen}
+
+% define your own colours:
+\definecolor{Red}{rgb}{1,0,0}
+\definecolor{Blue}{rgb}{0,0,1}
+\definecolor{Green}{rgb}{0,1,0}
+\definecolor{magenta}{rgb}{1,0,.6}
+\definecolor{lightblue}{rgb}{0,.5,1}
+\definecolor{lightpurple}{rgb}{.6,.4,1}
+\definecolor{gold}{rgb}{.6,.5,0}
+\definecolor{orange}{rgb}{1,0.4,0}
+\definecolor{hotpink}{rgb}{1,0,0.5}
+\definecolor{newcolor2}{rgb}{.5,.3,.5}
+\definecolor{newcolor}{rgb}{0,.3,1}
+\definecolor{newcolor3}{rgb}{1,0,.35}
+\definecolor{darkgreen1}{rgb}{0, .35, 0}
+\definecolor{darkgreen}{rgb}{0, .6, 0}
+\definecolor{darkred}{rgb}{.75,0,0}
+
+\xdefinecolor{olive}{cmyk}{0.64,0,0.95,0.4}
+\xdefinecolor{purpleish}{cmyk}{0.75,0.75,0,0}
+
+% \usepackage{beamerinnertheme_______}
+% inner themes include circles, default, inmargin, rectangles, rounded
+
+%\usepackage{beamerouterthemesmoothbars}
+% outer themes include default, infolines, miniframes, shadow, sidebar, smoothbars, smoothtree, split, tree
+
+\useoutertheme[subsection=false]{smoothbars}
+
+% to have the same footer on all slides
+%\setbeamertemplate{footline}[text line]{xxx xxx xxx}
+%\setbeamertemplate{footline}[text line]{} % or empty footer
+
+% include packages
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage[all,knot]{xy}
+\xyoption{arc}
+\usepackage{url}
+\usepackage{multimedia}
+\usepackage{hyperref}
+\usepackage[labelformat=empty]{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+
+\title[PHY2506 Project\hspace{2em}\insertframenumber/\inserttotalframenumber]{Development of a Variational Data Assimilation Algorithm for Estimation of Source Term Parameters in the Viscous Burgers Equation}
+\subtitle{PHY2506 Course Project}
+\author{Benjamin Humer}
+% \institute{{\tiny Advised by}\\ \vspace{.10cm}Professor Clinton P.T. Groth}
+\date{\scriptsize University of Toronto Institute for Aerospace Studies\\ \vspace{.10cm}Dec 18, 2026}
+
+
+% Begin Document
+% #########################################################
+\begin{document}
+
+\frame{
+	\titlepage
+}
+
+\section[Outline]{}
+\frame{\tableofcontents}
+
+
+% Introduction
+% #########################################################
+\section{Introduction}
+
+% Viscous Burgers Equation
+% ########################
+\subsection{Viscous Burgers Equation}
+
+\frame{\frametitle{Viscous Burgers Equation}
+
+  Viscous Burgers equation (VBE) is a non-linear PDE.
+  \vspace{\baselineskip}
+  \begin{equation}\label{eq:intro:viscous_burgers}
+    \frac{\partial}{\partial t}u + \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)=S(u,x,t;\mathbf{k})
+  \end{equation}
+  \vspace{\baselineskip}
+
+  \begin{itemize}
+    \item VBE has been written above in its most general form
+    \item This form includes a source term $S$
+    \item It is explicitly stated that $S$ is parametrized in terms of some set of variables represented by the vector $\mathbf{k}$
+  \end{itemize}
+
+}
+
+% IBVP of Interest
+% ########################
+\subsection{IBVP of Interest}
+
+\frame{\frametitle{Initial and Boundary Value Problem}
+  The initial and boundary value problem (IBVP) is the following case of equation \ref{eq:intro:viscous_burgers}.
+
+  \begin{itemize}
+    \item the PDE is defined on the interval $(a,b)$
+    \item constant dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
+    \item an initial condition $u(x,0)=u_0(x)$ is imposed on $x\in[a,b]$
+  \end{itemize}
+
+  
+
+}
+
+
+% Numerical Solver
+% #########################################################
+\section{Numerical Solver}
+
+% High Level Solver Overview
+% ##########################
+\subsection{High Level Solver Overview}
+
+\frame{\frametitle{Solver Overview}
+  Equation \ref{eq:intro:viscous_burgers} can be rewritten as
+  \begin{equation}\label{eq:numerical_solver:burgers_rearranged}
+        \frac{\partial u}{\partial t} = S(u,x,t;\mathbf{k}) - \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)
+  \end{equation}
+
+  \vspace{\baselineskip}
+  \begin{itemize}
+    \item we want a numerical approximation of the right hand side of equation \ref{eq:numerical_solver:burgers_rearranged} in a discretized space
+    \item then we can apply some timestepping algorithm to that approximation
+  \end{itemize}
+
+  The approximation can be written as some general operator $L$, where
+  \begin{equation}
+    \frac{d\mathbf{u}}{dt} \approx L(\mathbf{u},\mathbf{x},t;\mathbf{k})
+  \end{equation}
+}
+
+
+
+% Semi-Discrete Model
+% ###################
+\subsection{Semi-Discrete Model}
+
+\frame{\frametitle{Semi-Discrete Model}
+  If we impose that the viscosity is constant in space and time, then a natural discretization of equation \ref{eq:numerical_solver:burgers_rearranged} is
+  \begin{equation}
+    L(\mathbf{u},\mathbf{x},t;\mathbf{k}) = S(\mathbf{u},\mathbf{x},t;\mathbf{k}) - (L_\text{conv}(\mathbf{u},\mathbf{x},t) - L_\text{visc}(\mathbf{u},\mathbf{x},t))\,,
+  \end{equation}
+  
+  with
+  \begin{itemize}
+    \item $L_\text{conv}$ representing the contribution of the flux term $\frac{\partial}{\partial x} (u^2/2)$
+    \item $L_\text{visc}$ representing the contribution of the diffusive term $\nu\frac{\partial^2u}{\partial x^2}$
+  \end{itemize}
+
+  \vspace{\baselineskip}
+
+  The numerical model will also use a uniformly spaced grid in $x$.
+
+}
+
+\frame{\frametitle{Numerical Treatment of the Convective Flux}
+  The convective flux term $\frac{\partial}{\partial x} (u^2/2)$ will be approximated using a Godunov-type finite volume solver.
+
+  \vspace{\baselineskip}
+
+  At cell $i$, we can write the output of our operator $L_i$ as
+  \begin{equation}\label{eq:sdm:Lconv}
+    L_{\text{conv},i}(u_{i-1},u_i,u_{i+1}) = -\frac{F_G(u_i,u_{i+1})-F_G(u_{i-1},u_i)}{\Delta x}
+  \end{equation}
+
+
+  Where $F_G$ denotes the Godunov flux.
+}
+
+\frame{\frametitle{Numerical Treatment of Viscous Diffusion}
+  The viscous diffusion term $\nu\frac{\partial^2u}{\partial x^2}$ will be approximated using a second order finite difference approximation.
+
+  \vspace{\baselineskip}
+
+  At cell $i$, we can write the output of our operator $L_{\text{visc},i}$ as
+    \begin{equation}\label{eq:sdm:Lvisc}
+    L_{\text{visc},i}(u_{i-1},u_i,u_{i+1}) = \nu\frac{u_{i+1} - 2u_i + u_{i-1}}{\Delta x^2}
+  \end{equation}
+
+}
+
+
+% Explicit Time Marching Algorithm
+% ################################
+\subsection{Explicit Time Marching Algorithm}
+
+\frame{\frametitle{Explicit Time Marching Algorithm}
+  For the resolution of shocks, the strong-stability-preserving Runge-Kutte 2 (SSP-RK2) algorithm will be used.
+
+  \begin{equation}
+    \begin{aligned}
+      \tilde{u} &= u^n+\Delta t\,L(u^n,t^n)\\
+      u^{n+1} &= \frac{1}{2}u^n+\frac{1}{2}
+      \left[\tilde{u}+\Delta t\,L(\tilde{u},t^n+\Delta t)\right]
+    \end{aligned}
+  \end{equation}
+
+  
+
+}
+
+
+% Data Assimilation
+% #########################################################
+\section{Data Assimilation}
+
+
+% Cost Function
+% #############
+\subsection{Cost Function}
+
+\frame{\frametitle{Cost Function}
+  The cost function that will be used in the VDA algorithm will be
+
+  \begin{equation}\label{eq:DA:cost_function}
+    J = \sum_{n=1}^{N}\left[(\mathbf{d} - \mathbf{H} \mathbf{u})^\mathsf{T} \Sigma_d^{-1}(\mathbf{d} - \mathbf{H} \mathbf{u})\right] + (\mathbf{k}-\tilde{\mathbf{k}})^\mathsf{T} \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}})
+  \end{equation}
+
+  Where the left term is the cost of the gap between the observation and the simulated state, and the right term is a regularization to the initial estimate of the parameters $\tilde{\mathbf{k}}$.
+}
+
+\frame{\frametitle{Constraining the Optimization to the Model Dynamics}
+  The model dynamics must also be a part of the optimization process, so we define the unsteady residual
+  \begin{equation}\label{eq:DA:unsteady_residual}
+    \mathbf{R} = \mathbf{u}^{n+1} - \mathcal{M(\mathbf{u})} = \mathbf{0}
+  \end{equation}
+  Where $\mathcal{M}$ represents the forward model step provided by the SSP-RK2 algorithm.
+
+}
+
+
+% Method of Lagrange Multipliers
+% ##############################
+\subsection{Method of Lagrange Multipliers}
+
+\frame{\frametitle{Method of Lagrange Multipliers}
+  The constrained optimization problem can then be obtained by combining the cost function and constraint equation from the last 2 slides.
+  
+  \begin{equation}
+    \begin{aligned}
+      \underset{\mathbf{k}}{\mathrm{arg\;min}}\qquad J(\mathbf{k})\\
+      \mathrm{subject\;to}\qquad\mathbf{R=0}
+    \end{aligned}
+  \end{equation}
+
+  This can then be cast back into an unconstrained optimization problem through the method of Lagrange Multipliers.
+
+  \begin{equation}\label{eq:lagrange_cost_function}
+    \mathcal{L} = \boldsymbol{\lambda}^\mathsf{T} \mathbf{R} + J
+  \end{equation}
+}
+
+
+
+% Results
+% #########################################################
+\section{Results}
+
+
+% Solver Benchmarking
+% ###################
+\subsection{Solver Benchmarking}
+
+\frame{\frametitle{Shock Wave Setup}
+  \begin{figure}[ht]
+    \centering
+
+    \begin{minipage}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/benchmark_shock.png}
+      % \captionof{figure}{Figure caption}
+      \label{fig:benchmark_shock}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.38\textwidth}
+      \centering
+      \begin{table}[ht]
+        \centering
+        \begin{tabular}{|c|r|}
+          \hline
+          $a$ & $-1$ \\
+          \hline
+          $b$ & $1$ \\
+          \hline
+          $u_L$ & $1$ \\
+          \hline
+          $u_R$ & $-1$ \\
+          \hline
+          $u_0$ & $0$ \\
+          \hline
+        \end{tabular}
+        % \caption{Parameters for the generation of a steady shock wave.}
+        \label{tab:parameters}
+      \end{table}
+    \end{minipage}
+  \end{figure}
+
+  We can verify the forward solve is working the way we want by imposing initial and boundary conditions with known solutions.
+}
+
+\frame{\frametitle{Rarefaction Wave Setup}
+  \begin{figure}[ht]
+    \centering
+
+    \begin{minipage}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/benchmark_rarefaction.png}
+      % \captionof{figure}{Figure caption}
+      \label{fig:benchmark_rarefaction}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.38\textwidth}
+      \centering
+      \begin{table}[ht]
+        \centering
+        \begin{tabular}{|c|r|}
+          \hline
+          $a$ & $-1$ \\
+          \hline
+          $b$ & $1$ \\
+          \hline
+          $u_L$ & $-1$ \\
+          \hline
+          $u_R$ & $1$ \\
+          \hline
+          $u_0$ & $\begin{cases}
+              -1, & x \leq 0\\
+              1, & x > 0
+          \end{cases}$ \\
+          \hline
+        \end{tabular}
+        % \caption{Parameters for the generation of a steady shock wave.}
+        \label{tab:rarefaction_parameters}
+      \end{table}
+    \end{minipage}
+  \end{figure}
+
+  We also recover rarefaction waves.
+}
+
+
+% Data Assimilation Cases
+% #######################
+\subsection{Data Assimilation Cases}
+
+\frame{\frametitle{Inviscid Shock With a Linear Source Term}
+  The first case that will be considered is an inviscid shock with a linear source term.
+  \begin{figure}[ht]
+    
+  \end{figure}
+  
+  \begin{equation*}
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) = a u
+  \end{equation*}
+
+  Where the parameter vector is simply $\mathbf{k}=[a]^\mathsf{T}$.
+}
+
+
+\end{document} 
