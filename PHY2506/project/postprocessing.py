@@ -23,7 +23,7 @@ from src.postprocessing.plot_input_data import make_synthetic_data_plot
 from src.postprocessing.plot_forward_model import plot_transient_solve_single_run_forward
 
     # source functions
-from src.source_functions.source_functions import gaussian_x_multiplied_by_u
+from src.source_functions.source_functions import gaussian_x_multiplied_by_u, legendre_polynomials
 
 # change plotting font
 plt.rcParams.update({
@@ -43,10 +43,11 @@ plt.rcParams.update({
 
 
 # load in dataframes
-k_hist_df = pd.read_csv("data/test_k_history.csv")
-df_ic = pd.read_csv("data/test_rawdata_IC.csv")
-df = pd.read_csv("data/test_rawdata.csv")
-df_noisy = pd.read_csv("data/test_measurements_noisy.csv")
+output_file = "data/test_legendre"
+k_hist_df = pd.read_csv(f"{output_file}_k_history.csv")
+df_ic = pd.read_csv(f"{output_file}_rawdata_IC.csv")
+df = pd.read_csv(f"{output_file}_rawdata.csv")
+df_noisy = pd.read_csv(f"{output_file}_measurements_noisy.csv")
 
 x = df_ic.x.to_numpy()
 
@@ -61,3 +62,9 @@ plot_evolution_of_parameters(k_exact, k_hist_df)
 make_synthetic_data_plot(df, df_noisy)
 
 plot_transient_solve_single_run_forward(df, df_ic)
+
+
+
+# for legendre polynomials
+s_legendre = legendre_polynomials
+plot_source_function_evolution(x, s_function, k_exact, df_parameter_DA_history=k_hist_df, approximate_source_function=s_legendre)

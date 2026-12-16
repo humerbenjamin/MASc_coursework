@@ -5,6 +5,8 @@ import numpy as np
 import scipy as sp
     # sublibraries
 from warnings import warn
+from numpy.polynomial import legendre
+
 
 
 # import personal files
@@ -84,3 +86,13 @@ def linear_u_dk(u, x, source_params, k_index=0):
 
     else:
         raise ValueError("Invalid value of k_index.\n\tPlease choose k=[1,2,3]")
+
+
+
+# legendre polynomials
+############################################################
+def legendre_du(u, x, source_params):
+    return legendre.Legendre(source_params)(x)
+
+def legendre_dk(u, x, source_params, k_index=0):
+    return u * source_params[k_index] * legendre.Legendre.basis(k_index)(x)

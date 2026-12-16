@@ -14,7 +14,7 @@ from scipy.sparse import diags, linalg
 ############################################################
 # plot the transient solve data for a single forward run
 ############################################################
-def plot_source_function_evolution(x, source_function, true_parameters, df_parameter_DA_history):
+def plot_source_function_evolution(x, true_source_function, true_parameters, df_parameter_DA_history, approximate_source_function=None):
 
     # get the figure and the axes
     fig, ax = plt.subplots(dpi=200)
@@ -26,10 +26,13 @@ def plot_source_function_evolution(x, source_function, true_parameters, df_param
     # add plot for each time that data was saved
     for i in range(len(df_parameter_DA_history)):
         print(df_parameter_DA_history.iloc[i].to_numpy()[1:])
-        ax.plot(x, source_function(1, x, df_parameter_DA_history.iloc[i].to_numpy()[1:]), color=cmap(norm(i+1)), zorder=3)
+        if approximate_source_function == None:
+            ax.plot(x, true_source_function(1, x, df_parameter_DA_history.iloc[i].to_numpy()[1:]), color=cmap(norm(i+1)), zorder=3)
+        else:
+            ax.plot(x, approximate_source_function(1, x, df_parameter_DA_history.iloc[i].to_numpy()[1:]), color=cmap(norm(i+1)), zorder=3)
 
     # plot truth
-    ax.plot(x, source_function(1, x, true_parameters), color='k', linestyle='--', linewidth=1.5, zorder=4, label="Source with ground truth parameters.")
+    ax.plot(x, true_source_function(1, x, true_parameters), color='k', linestyle='--', linewidth=1.5, zorder=4, label="Source with ground truth parameters.")
 
     # set up axis labels
     ax.set_xlabel(r"$x$")

@@ -5,7 +5,7 @@ import numpy as np
 import scipy as sp
 import pandas as pd
     # sublibraries
-
+from numpy.polynomial import legendre
 
 
 # import personal files
@@ -19,8 +19,7 @@ import pandas as pd
 # GENERAL FORMAT OF SOURCE FUNCTIONS
 ############################################################
 ############################################################
-'''
-All source functions must have the following form:
+'''All source functions must have the following form:
     source_function(u,x,t,source_params)
         where u is the solution vector for all points x
         x is the solution domain
@@ -42,9 +41,6 @@ There may be optional hyperparameters specified after the standard source_params
 ############################################################
 ############################################################
 
-############################################################
-# source functions that are gaussian in x
-############################################################
 
 # gaussian in x multiplied by u, weighted by constant a
 ############################################################
@@ -60,3 +56,18 @@ def linear_u(u, x, source_params):
     S = source_params[0]*u
 
     return S
+
+
+# legendre polynomials
+############################################################
+def legendre_polynomials(u, x, source_params):
+
+    S = u * legendre.Legendre(source_params)(x)
+
+    return S
+
+def get_legendre_coefficients(u, x, legendre_order):
+    # Calculate Legendre coefficients
+    legendre_parameters = legendre.legfit(x, u, legendre_order)
+
+    return legendre_parameters

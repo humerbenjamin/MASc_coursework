@@ -18,6 +18,8 @@ from src.source_functions.source_functions import gaussian_x_multiplied_by_u
 
 from src.viscous_burgers_solver.transient_solver import make_data_save_times
 
+from src.source_functions.source_functions import legendre_polynomials
+
 
 ############################################################
 # Testing of minor functionality and submodules
@@ -27,3 +29,12 @@ from src.viscous_burgers_solver.transient_solver import make_data_save_times
 ############################################################
 print(make_data_save_times(1.35,0.25))
 
+# legendre polynomials
+############################################################
+x = np.linspace(-1,1,100)
+u = np.sin(x)
+k = [0,1,1,1]
+S = legendre_polynomials(u, x, k)
+
+plt.plot(x, S)
+plt.show()

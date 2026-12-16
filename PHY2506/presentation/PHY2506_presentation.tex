@@ -373,17 +373,17 @@
 % #######################
 \subsection{Data Assimilation Cases}
 
-\frame{\frametitle{Inviscid Shock With a Linear Source Term}
-  The first case that will be considered is an inviscid shock with a linear source term.
+\frame{\frametitle{Inviscid Shock With a Gaussian Source Term}
+  The first case that will be considered is an inviscid shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$.
   \begin{figure}[ht]
     
   \end{figure}
   
   \begin{equation*}
-    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) = a u
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) = \frac{a \mathbf{u}}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(\mathbf{x}-\mu)^2}{2\sigma^2}\right)
   \end{equation*}
 
-  Where the parameter vector is simply $\mathbf{k}=[a]^\mathsf{T}$.
+  Where the parameter vector is simply $\mathbf{k}=[a,\mu,\sigma]^\mathsf{T}$.
 }
 
 
