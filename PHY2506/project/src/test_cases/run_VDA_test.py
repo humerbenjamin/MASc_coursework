@@ -67,7 +67,7 @@ BCs = [1,-1]
 
 # solver parameters
 n_iter = 10000
-C = 0.5
+C = 0.2
 convergence_threshold = 1e-6
 
 # type of solve (steady or transient)
@@ -106,28 +106,32 @@ verbose=True
 
 
 if use_legendre_polynomials:
+    num_legendre_coeffs = 6
+    num_VDA_iterations = 10
+
     u_for_leg_fit = S_fcn(1, x, source_parameters_initial)
 
-    leg_coeffs = get_legendre_coefficients(u_for_leg_fit, x, 10)
+    leg_coeffs = get_legendre_coefficients(u_for_leg_fit, x, num_legendre_coeffs)
 
     plt.plot(x, u_for_leg_fit, '--k', label="True Source")
     plt.plot(x, legendre_polynomials(1, x, leg_coeffs), label="Fit")
-    legend=True
+    plt.legend()
     plt.grid(True, alpha=0.7)
     plt.show()
+    plt.close()
 
     S_fcn = legendre_polynomials
     S_fcn_du = legendre_du
     S_fcn_dk = legendre_dk
 
-    parameter_covariance_matrix = np.eye(len(leg_coeffs))
+    parameter_covariance_matrix = 20*np.eye(len(leg_coeffs))
     obs_cov_function = np.eye(num_measurements)
-
     
     variational_DA_transient(   
                                 output_data_files, S_fcn, leg_coeffs, S_fcn_du, S_fcn_dk,
                                 parameter_covariance_matrix, obs_cov_function, C, kin_viscosity, BCs,
-                                verbose=verbose
+                                verbose=verbose,
+                                num_VDA_iterations=num_VDA_iterations
                             )
     
 
@@ -135,7 +139,6 @@ else:
 
     parameter_covariance_matrix = np.eye(len(source_parameters_initial))
     obs_cov_function = np.eye(num_measurements)
-
 
     variational_DA_transient(   
                                 output_data_files, S_fcn, source_parameters_initial, S_fcn_du, S_fcn_dk,

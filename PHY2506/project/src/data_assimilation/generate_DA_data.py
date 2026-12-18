@@ -33,7 +33,8 @@ def generate_data(
                     t_f=2, data_save_interval=0.1,                                  # solver parameters for transient solve
                     verbose=False, plot_values=True,                                # midstream outputs
                     output_filename='data/test',                                    # data locations
-                    measurement_locations=[], random_seed=42, SNR=0.1               # noisy measurement generation
+                    measurement_locations=[], random_seed=42, SNR=0.1,              # noisy measurement generation
+                    save_alldata=False
                  ):
 
     # solve initial data
@@ -48,7 +49,7 @@ def generate_data(
 
         # generate random noise on data and then save it
         np.random.seed=random_seed
-        stdev = np.mean(np.abs(df.u))*SNR
+        stdev = np.mean(np.abs(df.u))/SNR
         u_noisy = np.random.normal(df.u, scale=stdev)
         df_noisy = pd.DataFrame({"u_original":H@df.u, "u_noisy":H@u_noisy, "x":H@df.x, "t":H@df.t, "indices":measurement_indices, "stdev":np.ones(len(measurement_indices))*stdev})
 
@@ -79,7 +80,7 @@ def generate_data(
             df_singletime = df[df.t == sorted_times[t_ind]]
 
             # generate random noise on data for this specific timestep
-            stdev = np.mean(np.abs(df_singletime.u))*SNR
+            stdev = np.mean(np.abs(df_singletime.u)) / SNR
             u_noisy = np.random.normal(df_singletime.u, scale=stdev)
 
             if t_ind == 0:
@@ -108,6 +109,9 @@ def generate_data(
         df_ic.to_csv(f"{output_filename}_rawdata_IC.csv", index=False)
         df_resid.to_csv(f"{output_filename}_rawdata_resid.csv", index=False)
         df_noisy.to_csv(f"{output_filename}_measurements_noisy.csv", index=False)
+
+        if save_alldata:
+            df_alldata.to_csv(f"{output_filename}_alldata.csv", index=False)
 
 
     # throw error if not properly specified

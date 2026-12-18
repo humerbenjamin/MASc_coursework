@@ -21,9 +21,11 @@ from scipy.sparse import csr_matrix
 from src.postprocessing.plot_parameter_evolution import plot_source_function_evolution, plot_evolution_of_parameters
 from src.postprocessing.plot_input_data import make_synthetic_data_plot
 from src.postprocessing.plot_forward_model import plot_transient_solve_single_run_forward
+from src.postprocessing.plot_errors import plot_error_over_time
 
     # source functions
-from src.source_functions.source_functions import gaussian_x_multiplied_by_u, legendre_polynomials
+from src.source_functions.source_functions import gaussian_x_multiplied_by_u, legendre_polynomials, get_legendre_coefficients
+
 
 # change plotting font
 plt.rcParams.update({
@@ -42,29 +44,56 @@ plt.rcParams.update({
 })
 
 
-# load in dataframes
-output_file = "data/test_legendre"
-k_hist_df = pd.read_csv(f"{output_file}_k_history.csv")
-df_ic = pd.read_csv(f"{output_file}_rawdata_IC.csv")
-df = pd.read_csv(f"{output_file}_rawdata.csv")
-df_noisy = pd.read_csv(f"{output_file}_measurements_noisy.csv")
+plot_default_case=False
+if plot_default_case:
+    output_file = "data/test"
+    k_hist_df = pd.read_csv(f"{output_file}_k_history.csv")
+    df_ic = pd.read_csv(f"{output_file}_rawdata_IC.csv")
+    df = pd.read_csv(f"{output_file}_rawdata.csv")
+    df_noisy = pd.read_csv(f"{output_file}_measurements_noisy.csv")
+    x = df_ic.x.to_numpy()
 
-x = df_ic.x.to_numpy()
+    k_exact = [-1,0,0.5]
 
-k_exact = [-2,0,0.5]
+    s_function = gaussian_x_multiplied_by_u
 
-s_function = gaussian_x_multiplied_by_u
+    plot_source_function_evolution(x, s_function, k_exact, k_hist_df)
 
-plot_source_function_evolution(x, s_function, k_exact, k_hist_df)
+    plot_evolution_of_parameters(k_exact, k_hist_df)
 
-plot_evolution_of_parameters(k_exact, k_hist_df)
+    make_synthetic_data_plot(df, df_noisy)
 
-make_synthetic_data_plot(df, df_noisy)
-
-plot_transient_solve_single_run_forward(df, df_ic)
+    plot_transient_solve_single_run_forward(df, df_ic)
 
 
 
 # for legendre polynomials
-s_legendre = legendre_polynomials
-plot_source_function_evolution(x, s_function, k_exact, df_parameter_DA_history=k_hist_df, approximate_source_function=s_legendre)
+plot_legendre_case = True
+if plot_legendre_case:
+    # load in dataframes
+    output_file = "data/test_legendre"
+    k_hist_df = pd.read_csv(f"{output_file}_k_history.csv")
+    df_ic = pd.read_csv(f"{output_file}_rawdata_IC.csv")
+    df = pd.read_csv(f"{output_file}_rawdata.csv")
+    df_noisy = pd.read_csv(f"{output_file}_measurements_noisy.csv")
+    df_error = pd.read_csv(f"{output_file}_errors.csv")
+
+    # input data
+    x = df_ic.x.to_numpy()
+    k_exact = [-1,0,0.5]
+    s_function = gaussian_x_multiplied_by_u
+    s_legendre = legendre_polynomials
+
+    num_iter_to_plot = 20
+    plot_source_function_evolution(x, s_function, k_exact, df_parameter_DA_history=k_hist_df, approximate_source_function=s_legendre, num_iter_to_plot=num_iter_to_plot)
+
+    k_legendre = list(get_legendre_coefficients(gaussian_x_multiplied_by_u(1, x, k_exact), x, 6))
+    print(k_legendre)
+
+    plot_evolution_of_parameters(k_legendre, k_hist_df, k_general=True)
+
+    # plt.plot(x, legendre_polynomials(1, x, k_legendre))
+    # plt.plot(x, s_function(1, x, k_exact), 'k--', zorder=3)
+    # plt.show()
+
+    plot_error_over_time(df_error)

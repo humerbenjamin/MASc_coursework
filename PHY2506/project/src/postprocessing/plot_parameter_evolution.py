@@ -14,7 +14,7 @@ from scipy.sparse import diags, linalg
 ############################################################
 # plot the transient solve data for a single forward run
 ############################################################
-def plot_source_function_evolution(x, true_source_function, true_parameters, df_parameter_DA_history, approximate_source_function=None):
+def plot_source_function_evolution(x, true_source_function, true_parameters, df_parameter_DA_history, approximate_source_function=None, num_iter_to_plot=None):
 
     # get the figure and the axes
     fig, ax = plt.subplots(dpi=200)
@@ -53,10 +53,20 @@ def plot_source_function_evolution(x, true_source_function, true_parameters, df_
 
 
 
-def plot_evolution_of_parameters(true_parameters, parameter_df):
+def plot_evolution_of_parameters(true_parameters, parameter_df, k_general=True):
 
-    parameters = ['k_1', 'k_2', 'k_3']
-    labels = [r'$a$', r'$\mu$', r'$\sigma$']
+    if k_general:
+        parameters = []
+        labels = []
+        for k in range(len(true_parameters)):
+            parameters.append(f"k_{k+1}")
+            labels.append(f"$k_{{{k+1}}}$")
+            
+    else:
+        parameters = ['k_1', 'k_2', 'k_3']
+        labels = [r'$a$', r'$\mu$', r'$\sigma$']
+
+
 
     fig, ax = plt.subplots(dpi=200)
 

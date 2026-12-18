@@ -45,7 +45,7 @@ There may be optional hyperparameters specified after the standard source_params
 # gaussian in x multiplied by u, weighted by constant a
 ############################################################
 def gaussian_x_multiplied_by_u(u,x,source_params):
-    S = source_params[0]*u *  1 / np.sqrt(2*np.pi*source_params[2]**2) * np.exp((-(x-source_params[1])**2) / (2*source_params[2]**2))
+    S = source_params[0]*u * 1 / np.sqrt(2*np.pi*source_params[2]**2) * np.exp((-(x-source_params[1])**2) / (2*source_params[2]**2))
 
     return S
 
@@ -60,9 +60,11 @@ def linear_u(u, x, source_params):
 
 # legendre polynomials
 ############################################################
-def legendre_polynomials(u, x, source_params):
-
-    S = u * legendre.Legendre(source_params)(x)
+def legendre_polynomials(u, x, source_params, extra_constant=False):
+    if extra_constant:
+        S = u * source_params[-1] * legendre.Legendre(source_params[:-1])(x)
+    else:
+        S = u * legendre.Legendre(source_params)(x)
 
     return S
 

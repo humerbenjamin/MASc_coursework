@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.9)  16 DEC 2026 15:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.9)  17 DEC 2026 19:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -758,27 +758,31 @@ Package: wrapfig 2003/01/31  v 3.6
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count373
 \l__pdf_internal_box=\box128
-) (./PHY2506_presentation.aux)
+) (./PHY2506_presentation.aux
+
+LaTeX Warning: Label `fig:gaussian_source_and_parameter_evolution' multiply defined.
+
+)
 \openout1 = `PHY2506_presentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -833,60 +837,60 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring OFF on input line 83.
+Package hyperref Info: Link coloring OFF on input line 97.
  (./PHY2506_presentation.out) (./PHY2506_presentation.out)
 \@outlinefile=\write6
 \openout6 = `PHY2506_presentation.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 83.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 97.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 83.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 97.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 83.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 83.
+(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 97.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 83.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 83.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 83.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 97.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 83.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 83.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 83.
+(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 97.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 83.
+(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 83.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 83.
+(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 97.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 83.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 83.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 97.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 83.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 97.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 83.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 83.
+(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 83.
+(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 83.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 83.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 83.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 83.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 97.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 97.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 83.
+(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 97.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 83.
+(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 97.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on input line 83.
+(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on input line 97.
  (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 ) (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
@@ -900,19 +904,19 @@ Dictionary: translator-numbers-dictionary, Language: English
 ) (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/translator/translator-theorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 83.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
  (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 83.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 97.
  (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 83.
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 97.
  (/nfs/kris/d1/local_net2/texlive/2022/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
 )
-Package xypdf Info: Line width: 0.43799pt on input line 83.
+Package xypdf Info: Line width: 0.43799pt on input line 97.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -926,11 +930,11 @@ Package caption Info: End \AtBeginDocument code.
 
 ]
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 116.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 130.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 116.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 130.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 116.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 130.
 
 
 [3
@@ -960,40 +964,107 @@ LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
 [9
 
 ]
+<figs/benchmark_shock.png, id=675, 462.528pt x 346.53465pt>
+File: figs/benchmark_shock.png Graphic file (type png)
+<use figs/benchmark_shock.png>
+Package pdftex.def Info: figs/benchmark_shock.png  used on input line 351.
+(pdftex.def)             Requested size: 184.3758pt x 138.1408pt.
+
 
 [10
 
-]
+ <./figs/benchmark_shock.png>]
+<figs/gaussian_shock_truth.png, id=734, 462.528pt x 346.896pt>
+File: figs/gaussian_shock_truth.png Graphic file (type png)
+<use figs/gaussian_shock_truth.png>
+Package pdftex.def Info: figs/gaussian_shock_truth.png  used on input line 432.
+(pdftex.def)             Requested size: 153.64493pt x 115.23296pt.
+
 
 [11
 
-]
+ <./figs/gaussian_shock_truth.png>]
+<figs/synthetic_data.png, id=792, 462.528pt x 346.896pt>
+File: figs/synthetic_data.png Graphic file (type png)
+<use figs/synthetic_data.png>
+Package pdftex.def Info: figs/synthetic_data.png  used on input line 444.
+(pdftex.def)             Requested size: 184.3758pt x 138.28484pt.
+
+Overfull \vbox (7.18327pt too high) detected at line 444
+ []
+
+
 
 [12
 
-]
-<figs/benchmark_shock.png, id=705, 462.528pt x 346.53465pt>
-File: figs/benchmark_shock.png Graphic file (type png)
-<use figs/benchmark_shock.png>
-Package pdftex.def Info: figs/benchmark_shock.png  used on input line 329.
-(pdftex.def)             Requested size: 184.3758pt x 138.1408pt.
+ <./figs/synthetic_data.png>]
+<figs/source_evolution_gaussian.png, id=849, 462.528pt x 346.896pt>
+File: figs/source_evolution_gaussian.png Graphic file (type png)
+<use figs/source_evolution_gaussian.png>
+Package pdftex.def Info: figs/source_evolution_gaussian.png  used on input line 467.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
+<figs/parameter_evolution_gaussian.png, id=850, 462.528pt x 346.896pt>
+File: figs/parameter_evolution_gaussian.png Graphic file (type png)
+<use figs/parameter_evolution_gaussian.png>
+Package pdftex.def Info: figs/parameter_evolution_gaussian.png  used on input line 467.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
 [13
 
- <./figs/benchmark_shock.png>]
-<figs/benchmark_rarefaction.png, id=755, 462.528pt x 346.53465pt>
-File: figs/benchmark_rarefaction.png Graphic file (type png)
-<use figs/benchmark_rarefaction.png>
-Package pdftex.def Info: figs/benchmark_rarefaction.png  used on input line 369.
-(pdftex.def)             Requested size: 184.3758pt x 138.1408pt.
-
+ <./figs/source_evolution_gaussian.png> <./figs/parameter_evolution_gaussian.png>]
 
 [14
 
- <./figs/benchmark_rarefaction.png>]
+]
 
 [15
+
+]
+<figs/source_evolution_poly_basis.png, id=1023, 462.528pt x 346.896pt>
+File: figs/source_evolution_poly_basis.png Graphic file (type png)
+<use figs/source_evolution_poly_basis.png>
+Package pdftex.def Info: figs/source_evolution_poly_basis.png  used on input line 531.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
+<figs/parameter_evolution_poly_basis.png, id=1024, 462.528pt x 346.896pt>
+File: figs/parameter_evolution_poly_basis.png Graphic file (type png)
+<use figs/parameter_evolution_poly_basis.png>
+Package pdftex.def Info: figs/parameter_evolution_poly_basis.png  used on input line 531.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
+
+pdfTeX warning (ext4): destination with the same identifier (name{fig:gaussian_source_and_parameter_evolution}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.531 }
+       
+Overfull \vbox (8.52911pt too high) detected at line 531
+ []
+
+
+
+[16
+
+ <./figs/source_evolution_poly_basis.png> <./figs/parameter_evolution_poly_basis.png>]
+<figs/rms_error_poly_basis.png, id=1085, 462.528pt x 346.896pt>
+File: figs/rms_error_poly_basis.png Graphic file (type png)
+<use figs/rms_error_poly_basis.png>
+Package pdftex.def Info: figs/rms_error_poly_basis.png  used on input line 538.
+(pdftex.def)             Requested size: 245.83282pt x 184.37802pt.
+
+Overfull \vbox (4.35538pt too high) detected at line 538
+ []
+
+
+
+[17
+
+ <./figs/rms_error_poly_basis.png>]
+
+[18
+
+]
+
+[19
 
 ]
 \tf@nav=\write7
@@ -1010,22 +1081,26 @@ Package pdftex.def Info: figs/benchmark_rarefaction.png  used on input line 369.
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-05-27>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `PHY2506_presentation.out' has not changed.
-(rerunfilecheck)             Checksum: E83BA96B8D90EC37BC5F4024F2CC16BA;2102.
+(rerunfilecheck)             Checksum: 56762C3C6792100289DCF2CBFE029FE4;2219.
  ) 
 Here is how much of TeX's memory you used:
- 26963 strings out of 473584
- 510083 string characters out of 5721790
- 1945905 words of memory out of 5000000
- 49217 multiletter control sequences out of 15000+600000
- 572059 words of font info for 84 fonts, out of 8000000 for 9000
+ 27092 strings out of 473584
+ 514038 string characters out of 5721790
+ 1948905 words of memory out of 5000000
+ 49330 multiletter control sequences out of 15000+600000
+ 572365 words of font info for 85 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,20n,123p,3335b,777s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on PHY2506_presentation.pdf (15 pages, 424041 bytes).
+</nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></nfs/kris/d1/local_net2/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on PHY2506_presentation.pdf (19 pages, 1120844 bytes).
 PDF statistics:
- 899 PDF objects out of 1000 (max. 8388607)
- 514 compressed objects within 6 object streams
- 56 named destinations out of 1000 (max. 500000)
- 199 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1303 PDF objects out of 1440 (max. 8388607)
+ 718 compressed objects within 8 object streams
+ 71 named destinations out of 1000 (max. 500000)
+ 229 words of extra memory for PDF output out of 10000 (max. 10000000)
 

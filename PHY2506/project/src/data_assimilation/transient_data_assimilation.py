@@ -50,7 +50,8 @@ def variational_DA_transient(
     '''
 
     # load data
-    df = pd.read_csv(f"{data_loc}_rawdata.csv")
+    df_rawdata = pd.read_csv(f"{data_loc}_rawdata.csv")
+    df = df_rawdata
     df_ic = pd.read_csv(f"{data_loc}_rawdata_IC.csv")
     df_resid = pd.read_csv(f"{data_loc}_rawdata_resid.csv")
     df_noisy = pd.read_csv(f"{data_loc}_measurements_noisy.csv")
@@ -77,6 +78,12 @@ def variational_DA_transient(
 
     # set up array for k_history
     k_history = [k0]
+
+    # set up array for errors
+    delta_u = []
+    delta_u_time = []
+    delta_u_n = []
+    delta_u_iter = []
 
     for i in range(num_VDA_iterations):
         # set up solve number
@@ -120,9 +127,27 @@ def variational_DA_transient(
         k = k + dk
 
         print("\t\tAccumulated parameter gradient:",accumulated_parameter_gradient)
-        print("\t\tk:",k_prev, "k0:", k)
+        print("\t\tk_prev:",k_prev, "\n\t\tk_cur:", k)
 
         k_history.append(k)
+
+        # get time varying errors
+        for data_time in np.unique(df_rawdata.t.to_numpy()):
+                # make masks
+            mask_raw = np.isclose(df_rawdata.t, data_time, atol=1e-10)
+            mask = np.isclose(df.t, data_time, atol=1e-10)
+                # delta u
+            delta_u.append(
+                np.sqrt(np.mean(
+                    (df_rawdata.loc[mask_raw, "u"].to_numpy()
+                    - df.loc[mask, "u"].to_numpy())**2
+                ))
+            )
+                # delta u
+            delta_u_time.append(data_time)
+            delta_u_n.append(len(df[np.isclose(df.t, data_time, atol=1e-10)].u))
+            delta_u_iter.append(solve_number)
+
 
     # Save parameter history
         # reshape the array
@@ -133,7 +158,16 @@ def variational_DA_transient(
     df_k_history.index.name = "Iteration"
     df_k_history.to_csv(f"{data_loc}_k_history.csv", index=True)
 
-    plot_parameter_history(k_history)
+
+    # save error information
+        # make error dict
+    error_dict = {"rms_error":delta_u, "t":delta_u_time, "num_grid_points":delta_u_n, "VDA_iter":delta_u_iter}
+    df_error = pd.DataFrame(error_dict)
+        # save to df
+    df_error.to_csv(f"{data_loc}_errors.csv")
+
+
+    # plot_parameter_history(k_history)
 
     return
 

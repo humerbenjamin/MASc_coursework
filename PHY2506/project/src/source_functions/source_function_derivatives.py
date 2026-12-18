@@ -92,7 +92,13 @@ def linear_u_dk(u, x, source_params, k_index=0):
 # legendre polynomials
 ############################################################
 def legendre_du(u, x, source_params):
+    # return source_params[-1] * legendre.Legendre(source_params[:-1])(x)
     return legendre.Legendre(source_params)(x)
 
+# Derivative with respect to k_j
 def legendre_dk(u, x, source_params, k_index=0):
-    return u * source_params[k_index] * legendre.Legendre.basis(k_index)(x)
+    # if k_index == len(source_params) - 1:
+    #     return u * legendre.Legendre(source_params[:-1])(x)
+    # else:
+    #     return u * source_params[-1] * legendre.Legendre.basis(k_index)(x)
+    return u * legendre.Legendre.basis(k_index)(x)
