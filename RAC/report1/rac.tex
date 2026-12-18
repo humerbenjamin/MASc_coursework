@@ -1,0 +1,599 @@
+% ----------------------
+% THIS IS MY RAC1 REPORT
+% ----------------------
+
+\documentclass[titlepage,12pt,letterpaper]{article}
+
+\usepackage{graphicx,epsfig,color}
+% \usepackage{subfigure}
+\usepackage{subcaption}
+\captionsetup[subfigure]{labelformat=parens}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+% \usepackage[hang,small,bf]{caption}
+\usepackage{makecell}
+\usepackage{titlesec}
+\setlength{\captionmargin}{10pt}
+
+% Format subfigure captions as 3(a), 3(b)
+\captionsetup[subfigure]{
+    labelformat=simple,
+    labelsep=space
+}
+% Format subfigure references as 3(a), 3(b)
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+
+% change equation spacing
+\AtBeginDocument{
+    \setlength{\abovedisplayskip}{6pt}
+    \setlength{\belowdisplayskip}{6pt}
+    \setlength{\abovedisplayshortskip}{5pt}
+    \setlength{\belowdisplayshortskip}{5pt}
+}
+
+% Section spacing
+\titlespacing*{\section}
+{0pt}    % Left spacing
+{11pt}   % Space before section
+{4pt}    % Space after section
+
+% Subsection spacing
+\titlespacing*{\subsection}
+{0pt}    % Left spacing
+{8pt}   % Space before subsection
+{3pt}    % Space after subsection
+
+\newcommand{\pd}[2]{\frac{\partial#1}{\partial#2}}
+% Page Margins
+\voffset=-1.0in
+\topmargin=0.75in
+\headheight=0.0in
+\headsep=0.0in
+\hoffset=-1.0in
+\oddsidemargin=0.7in
+\evensidemargin=0.7in
+
+\parindent=0.2000in
+
+\textwidth=7.0in
+\textheight=9.25in
+
+% Line Spacing
+\renewcommand{\baselinestretch}{1.33}
+
+% Alter some LaTeX defaults for better treatment of figures
+% See p.105 of "TeX Unbound" for suggested values.
+    % See pp. 199-200 of Lamport's "LaTeX" book for details.
+    %   General parameters, for ALL pages:
+    \renewcommand{\topfraction}{0.9}	% max fraction of floats at top
+    \renewcommand{\bottomfraction}{0.8}	% max fraction of floats at bottom
+    %   Parameters for TEXT pages (not float pages):
+   \setcounter{topnumber}{2}
+    \setcounter{bottomnumber}{2}
+    \setcounter{totalnumber}{4}     % 2 may work better
+    \setcounter{dbltopnumber}{2}    % for 2-column pages
+    \renewcommand{\dbltopfraction}{0.9}	% fit big float above 2-col. text
+    \renewcommand{\textfraction}{0.07}	% allow minimal text w. figs
+    %   Parameters for FLOAT pages (not text pages):
+    \renewcommand{\floatpagefraction}{0.7}	% require fuller float pages
+	% N.B.: floatpagefraction MUST be less than topfraction !!
+    \renewcommand{\dblfloatpagefraction}{0.7}	% require fuller float pages
+
+    % remember to use [htp] or [htpb] for placement
+
+%\newcommand*{\drop}{\ce*{0.2\textheight}}
+
+
+\onehalfspacing
+
+
+
+
+% #########################################################
+% BEGIN THE DOCUMENT
+% #########################################################
+\begin{document}
+
+
+% #########################################################
+% MAKE TITLE PAGE
+% #########################################################
+\newcommand*{\titleRR}
+{\begingroup
+  \centering
+  \vfill
+  \vspace*{3.cm}
+  {\LARGE Development of an Adjoint-Based Data Assimilation}\\
+  \vspace*{0.3cm}
+  {\LARGE Approach for Parameter Estimation in Multi-Fluid}\\
+ \vspace*{0.3cm}
+  {\LARGE Multi-Moment Plasma Models}\\
+  \vspace*{2.0cm}
+  {\large Benjamin Humer}\\
+  \vspace*{2.cm}
+  {\normalsize\itshape University of
+    Toronto Institute for Aerospace Studies} \\
+  {\normalsize\itshape 4925
+    Dufferin Street, Toronto, Ontario, M3H 5T6, Canada} \\
+  \vspace*{2cm}
+  {Research Assessment Committee Report} \\
+  \vspace*{1.5cm}
+  {December 22, 2026}
+\vspace*{0.3cm}
+\begin{figure}[b]
+\begin{center}
+      \includegraphics[width=0.60\textwidth]{./figs/utias-logo-new.jpg}\end{center}
+\end{figure}
+  \vfill\null
+\endgroup}
+
+\thispagestyle{empty}\titleRR
+\clearpage
+\setcounter{page}{1}
+
+%\maketitle
+%\tableofcontents
+%\newpage
+
+% #########################################################
+% INTRODUCTION
+% #########################################################
+\section{Introduction}\label{sec:intro}
+
+Computational simulation has been an important tool for investigating physical systems involving plasmas since the late 1960s~\cite{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}. Since then, continued advances in computational capabilities have enabled the simulation of increasingly complex plasma systems. These systems are now simulated using both kinetic approaches, which resolve the underlying particle distribution, and continuum approaches, which employ fluid descriptions to model larger or otherwise more computationally demanding systems~\cite{alves_non_equilibrium_plasmas}.
+
+Plasma models have a wide range of applications across multiple physical scales and disciplines within science and engineering. Problems with scales as small as a single transistor are resolved with direct kinetic simulations containing complex chemistry in semiconductor manufacturing~\cite{alves_non_equilibrium_plasmas,ventzek_semiconductor}. At the opposite extreme, scales as large as our solar system are resolved with continuum approaches, as is done in the case of the solar wind background~\cite{arnal_thesis,gombosi_solar_wind}. One of the primary challenges in plasma simulation is that fundamentally kinetic phenomena can drive instabilities and influence dynamics over much larger spatial scales. This means there is a need for models that can simulate fundamentally kinetic phenomena, such as systems which are not in local thermodynamic equilibrium (LTE).
+
+
+
+
+
+% INTRODUCTION / Background
+% #########################################################
+\subsection{Continuum Models for Plasmas}\label{sec:intro:continuum}
+
+As is the case with conventional fluid modelling of gases, continuum models have become the standard approach for simulating plasmas. The most widely used of these continuum descriptions is ideal magnetohydrodynamics (MHD), which assumes a perfectly conducting plasma, isotropic pressure, and a fluid description that neglects non-ideal effects such as resistivity and heat conduction~\cite{brunetti_basics_of_MHD}. Additionally, many systems of interest are classified as \textit{weakly collisional plasmas}. Weakly collisional plasmas are prevalent in both astrophysical and magnetic fusion environments~\cite{schekochihin_weakly_collisional_plasmas}, where departures from the assumptions of ideal MHD can play an important role in determining their macroscopic evolution.
+
+Several extended formulations of MHD attempt to allow phenomena such as magnetic reconnection to occur by relaxing the assumption of perfect electrical conductivity. The most prominent models are resistive MHD and Hall MHD. Resistive MHD introduces finite electrical resistivity, allowing magnetic flux to diffuse relative to the plasma fluid. Although this permits phenomena such as magnetic reconnection, resistive diffusion alone cannot reproduce the characteristic reconnection rates observed in many collisionless plasma regimes~\cite{birn_GEM_reconnection_challenge}. Hall MHD incorporates ion-electron decoupling at small spatial scales and can reproduce characteristic reconnection rates more representative of collisionless reconnection. However, it does not fully resolve the underlying electron-scale kinetic physics~\cite{birn_GEM_reconnection_challenge}. This impacts macroscopic quantities of interest like the resulting velocity and magnetic fields following these phenomena, drastically reducing the predictive capacity of these methods~\cite{birn_GEM_reconnection_challenge}.
+
+
+
+% INTRODUCTION / Plasma Modeling Beyond MHD
+% #########################################################
+\subsection{Plasma Modeling Beyond the Continuum Approximation}\label{sec:intro:kinetic}
+
+Our understanding of weakly collisional plasmas, particularly in astrophysical and fusion applications, is increasingly limited by our ability to simulate systems that depart from LTE. Given the positions and velocities of the constituent particles of the plasma, and the governing equations of motion, the subsequent evolution of the system can, in principle, be determined. Alternatively, the statistical state of each plasma species can be represented by a distribution function, commonly referred to as the number density function (NDF) $\mathcal{F}_s(\vec{x},\vec{v},t)$. This is a time varying quantity in a six-dimensional position-velocity phase space, and it evolves according to the Vlasov equation
+\begin{equation}\label{eq:intro:kinetic:vlasov}
+  \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\frac{\delta \mathcal{F}_s}{\delta t}
+\end{equation}
+for each plasma species $s$. Traditionally the Vlasov equation is collisionless ($\delta \mathcal{F}_s/\delta t=0$), but the collisional term was retained in Equation~(\ref{eq:intro:kinetic:vlasov}) for generality. Note that $\vec{E}$ and $\vec{B}$ are the electric and magnetic fields, which exert forces on the charged particles of the fully ioized plasma. Discretizing and resolving this distribution in seven-dimensional phase space is not computationally tractable for anything larger than specific academic problems, so dimensionality reduction is required.
+
+Moment methods provide a framework for reducing the dimensionality of the kinetic description while retaining the ability to represent non-equilibrium effects. By multiplying the distribution function, \(\mathcal{F}_s\), by appropriate velocity-dependent weighting functions and then integrating over velocity space, specific macroscopic quantities called moments (denoted as $M_i$) can be obtained. These moments are time-varying functions in three-dimensional physical space, reducing the dimensionality of the problem, and are discussed in detail in Section~\ref{sec:plasma:moment_methods}.
+
+
+
+% #########################################################
+% SCOPE OF RESEARCH PROJECT
+% #########################################################
+\section{Scope of Research}\label{sec:scope}
+
+This thesis will develop an adjoint-based data assimilation (DA) algorithm for parameter estimation in multi-moment, multi-fluid plasma models. In the proposed approach, a 5-moment or 10-moment model will describe each plasma species (electrons and ions), while a Godunov-type finite-volume method will be used to solve the resulting hyperbolic moment equations. The heat flux tensor approximated using Gaussian maximum-entropy, Padé-based, and Landau-fluid closure formulations in place of the typical asusmption of zero heat flux in 5-moment and 10-moment models. Detail about the specific phenomena that can be resolved with 5-moment and 10-moment closures is provided in Section~\ref{sec:plasma:phenomena}.
+
+This project will consider fluid-like forms for the heat flux closure term (such as Pad\'{e} approximants and Landau closures~\cite{Hunana_pade_landau_closures}) of the 10-moment equation set. The parameters of the closure term will be estimated using adjoint-based DA, which is entirely novel in two ways. First, to the best of the author's knowledge, adjoint-based DA has not previously been applied to the estimation of closure parameters in moment hierarchies. The application of DA to moment hierarchies has been limited to direct estimation of moment parameters or sequential modification of solution states through forcing terms~\cite{lu_moment_recovery_with_da}. Secondly, although parameter estimation in plasma simulation has been posed in a Bayesian framework~\cite{stefano_bayesian_MAP_of_turbulence}, the related cost function has never been minimized using an adjoint-based DA approach.
+
+The amount of model development necessitates that this project proceed in phases. A project timeline is provided in Appendix~\ref{app:prog_summary}.
+
+
+
+% #########################################################
+% PLASMA PHYSICS THEORY
+% #########################################################
+\section{Plasma Physics Theory}\label{sec:plasma}
+
+In plasma physics, the evolution of a system is strongly influenced by the electromagnetic fields, $\vec{E}$ and $\vec{B}$. These fields are coupled to macroscopic plasma quantities, such as charge density and current density, which evolve according to the plasma transport equations. Consequently, a plasma model must incorporate both transport equations describing the evolution of the macroscopic quantities and an electromagnetic model that determines the $\vec{E}$ and $\vec{B}$ fields in a self-consistent manner with the macroscopic transport equations.
+
+
+% PLASMA PHYSICS THEORY / Moment Methods for Plasmas
+% #########################################################
+\subsection{Moment Methods for Fully-Ionized Weakly-Collisional Plasmas}\label{sec:plasma:moment_methods}
+
+Moment methods for plasmas are based on multiplying Equation~(\ref{eq:intro:kinetic:vlasov}) by some weight $V$ on both sides, and then integrating over velocity space. Typically, the weights that are provided to the NDF are monomials in velocity space of increasing order (denoted by $V(v_i)$). This form for the weights allows for the recovery of several equations (such as the Euler and Navier-Stokes equations) that were originally derived using a control volume approach. Applying these weights to Equation~(\ref{eq:intro:kinetic:vlasov}) and then taking the velocity moment leads to the following transport equation for a given monomial weight $V(v_i)$:
+\begin{equation}\label{eq:theory:moment:vlasov_moment_n}
+  \begin{aligned}
+    \frac{\partial}{\partial t}m_s\left<V(v_i)\mathcal{F}_s\right> +
+    \frac{\partial}{\partial x_i} m_s\left<v_{s,i} V(v_{j}) \mathcal{F}_s\right> - 
+    \left<m_s\mathcal{F}_s \frac{\partial}{\partial v_i}\left[V(v_l)\left(\frac{q_s}{m_s}E_i + \epsilon_{ijk}v_{s,j} B_k\right)\right]\right> \\
+    =m_s\left<V(v_i)\frac{\delta \mathcal{F}_s}{\delta t}\right>\;.
+  \end{aligned}
+\end{equation}
+Here the angular brackets denote a multi-dimensional integral over velocity space, given by
+\begin{equation}
+  \left<f(\vec{x},\vec{v},t)\right> = \iiint_\infty f(\vec{x},\vec{v},t)\,dv_x\,dv_y\,dv_z
+\end{equation}
+over all velocity space for some arbitrary function, $f(\vec{x},\vec{v},t)$.
+
+This formulation of the moment transport equations presents a problem. In the second term of Equation~(\ref{eq:theory:moment:vlasov_moment_n}), the weight term $V(v_i)$ is multiplied by $v_{s,i}$. This means for a monomial weight of degree $n$ in velocity space, the transport equations derived from Equation~(\ref{eq:intro:kinetic:vlasov}) contain a moment of degree $n+1$ in the second term. It follows that to close a set of moments, without considering an infinite set of moments, some closed form for the relevant moments of degree $n+1$, called the closing flux since it can be thought of as the flux of the $n^\text{th}$ moment, must be provided.
+
+% The 10 Moment Model
+% ###################
+\subsubsection{The 10-Moment Model}\label{sec:plasma:moment_methods:10mom}
+
+In the 10-moment model, the moments which are taken are
+\begin{equation}\label{eq:theory:moment:10_moment_list}
+  V(v_i) = [m, mv_i, mv_i v_j]\;.
+\end{equation}
+These moments can be substituted into equation~\ref{eq:theory:moment:vlasov_moment_n} to determine the transport equations for the moments, and then the closing flux
+\begin{equation}\label{eq:theory:moment:Q_tens}
+  Q_{ijk}=\left<v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right>
+\end{equation}
+is a third order tensor that must have some assumed form. This tensor is not a conventional heat flux, but a raw third order moment quantity. Typically this quantity is constrained by the third central moment $Q_{\text{o},ijk}=\left<c_{s,i} c_{s,j} c_{s,k} \mathcal{F}_s\right>=0$, where $c_i$ is the random velocity, which implies that the NDF is locally Gaussian.
+
+
+% The 5 Moment Model
+% ##################
+\subsubsection{The 5-Moment Model}\label{sec:plasma:moment_methods:5mom}
+
+In the 5-moment model, the moments which are taken are
+\begin{equation}\label{eq:theory:moment:5_moment_list}
+  V(v_i) = [m, mv_i, mv^2].
+\end{equation}
+In the 5-moment description, the closing flux is also associated with a third order monomial weight. However, in this model, the highest order weight is the contracted quantity $v^2=\delta_{ij} v_i v_j$. This means the closing flux is associated with the vector quantity
+\begin{equation}\label{eq:theory:moment:q_vec}
+  q_k=\left<v_{s,k}v_s^2\mathcal{F}_s\right>=\delta_{ij}\left<v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right>=\delta_{ij}Q_{ijk}=Q_{iik}\;,
+\end{equation}
+which is not a conventional heat flux, but a raw third order moment quantity. As can be seen above, this is just a special case of the 10-moment problem where $Q_{ijk}$ is non-zero only on the primary diagonal, collapsing into a vector quantity from a third order tensor. Typically, this quantity is constrained by the contracted third central moment $q_{\text{o},k}=\left<c_{s,i} c_{s}^2 \mathcal{F}\right>=0$, which also implies that the NDF is locally Gaussian.
+
+
+% Heat Flux Closures
+% ##################
+\subsubsection{Heat Flux Closures}\label{sec:plasma:moment_methods:q_closures}
+
+The focus of the different moment approaches that have been previously considered involve ways of formulating the closing flux~\cite{grad_method,QMOM_method,EQMOM_method,MEC_method,InterpolativeMEC_method}. In going from Equation~(\ref{eq:intro:kinetic:vlasov}) to Equation~(\ref{eq:theory:moment:vlasov_moment_n}), there were no assumptions made other than $\lim_{|v|\to \infty}\mathcal{F}_s=0$. Assumptions made in moment methods are made primarily to determine some form of the closing flux, and often contain parameters which must be determined or tuned to make the moment approach representative of the system of interest. Estimating these parameters in a more optimal manner will be the focus of the variational DA approach discussed in Section~\ref{sec:DA}.
+
+
+
+% PLASMA PHYSICS THEORY / Coupling to E and B fields
+% #########################################################
+\subsection{Coupling of the Moment Descriptions to Electromagnetics}\label{sec:plasma:coupling_to_E_and_B}
+
+In the systems of moment equations presented Sections~\ref{sec:plasma:moment_methods:10mom} and~\ref{sec:plasma:moment_methods:5mom}, forces related to the electric and magnetic ($\vec{E}$ and $\vec{B}$) fields are included in the transport equations for each macroscopic moment. Consequently, additional equations for $\vec{E}$ and $\vec{B}$ are required to close the set of Equations. Section~\ref{sec:plasma:coupling_to_E_and_B:quasi-neutral} presents a formulation that does not require the full resolution of Maxwell's equations (which can be very computationally expensive).
+
+
+% Quasi-neutral approximation
+% ###########################
+\subsubsection{Quasi-Neutral Approximation}\label{sec:plasma:coupling_to_E_and_B:quasi-neutral}
+
+The quasi-neutral approximation assumes that the local charge density is negligible compared with the individual electron and ion charge densities~\cite{quasi_neutral_field_formulations}, so in a singly ionized plasma, $n_e\approx n_i$. Under this approximation, and neglecting the displacement current in Ampère's law, the current density and magnetic field are related by
+\begin{equation}\label{eq:theory:moment:quasi_neutral_J}
+J_i = \frac{1}{\mu_0}\epsilon_{ijk}
+\frac{\partial B_k}{\partial x_j}
+= e n_i(u_{i,i}-u_{e,i}).
+\end{equation}
+The evolution of the magnetic field is then governed by Faraday's law,
+\begin{equation}\label{eq:theory:moment:quasi_neutral_dBdt}
+\frac{\partial B_i}{\partial t}
+= -\epsilon_{ijk}\frac{\partial E_k}{\partial x_j}.
+\end{equation}
+The electric field can be determined from the electron momentum equation, which, when written in terms of the electron fluid velocity, gives
+\begin{equation}\label{eq:theory:moment:quasi_neutral_E}
+  E_i =-\epsilon_{ijk}u_{e,j}B_k-\frac{1}{e n_e}\frac{\partial P_{e,ij}}{\partial x_j}-\frac{m_e}{e}
+  \left(\frac{\partial u_{e,i}}{\partial t}+u_{e,j}\frac{\partial u_{e,i}}{\partial x_j}\right).
+\end{equation}
+Here, $P_{e,ij}$ denotes the electron pressure tensor. The final term represents electron inertia and may be neglected when considering regimes in which the electron inertia is sufficiently small~\cite{quasi_neutral_field_formulations}.
+
+% % Darwin approximation
+% % ####################
+% \subsubsection{Darwin Approximation}\label{sec:plasma:coupling_to_E_and_B:darwin}
+
+% \textbf{I don't know if it is worth including this or if I should just leave it for now and only present the quasi-neutral formulation.}
+
+
+% PLASMA PHYSICS THEORY / Plasma Phenomena to be Modeled
+% #########################################################
+\subsection{Plasma Phenomena to be Modeled}\label{sec:plasma:phenomena}
+
+As discussed previously, several important plasma phenomena are governed by kinetic processes that may not be adequately captured by conventional fluid models. These include magnetic reconnection, kinetic-scale plasma turbulence, and Landau damping~\cite{landau_fluid_models_of_collisionless_MHD,yamada_reconnection,michael_models_for_magnetic_reconnection,lautenbach_landau_type_closure_parameters}. This project will investigate whether the kinetic effects associated with these phenomena can be reproduced by optimizing the parameters of the moment-model closure relations using PIC simulation results as observations. If successful, this approach could allow moment models to capture important aspects of the underlying kinetic physics while retaining the dimensionality reduction of a fluid description. Previous comparisons have reported computational speedups of approximately two orders of magnitude for moment methods relative to PIC simulations, although the achievable speedup depends on the models and simulation configurations under consideration~\cite{kuldinow_comparison_of_moment_and_pic_runtime}.
+
+
+
+% #########################################################
+% DATA ASSIMILATION
+% #########################################################
+\section{Adjoint-Based Variational Data Assimilation}\label{sec:DA}
+
+Adjoint-based variational DA uses observations collected over a specified time window to estimate a set of model control variables by minimizing some imposed cost function. The control variables are commonly taken to be the initial conditions of the model, although they may also include boundary conditions, forcing terms, or model parameters. The adjoint model is used to efficiently calculate the gradient of the cost function with respect to these control variables, which is then used by an optimization algorithm to minimize the cost function~\cite{bannister_variational_ensemble_DA_review}.
+
+
+% DATA ASSIMILATION / Bayesian Inference
+% #########################################################
+\subsection{Bayesian Formulation of DA}\label{sec:DA:bayesian}
+
+The problem of DA can be thought of as a maximization of the probability that the forward model output, $\mathbf{U}$, is correct given some set of observations, $\mathbf{d}$~\cite{arnal_thesis}. This is not intuitive to compute the probability of, but given the error statistics of the observations are known, we can invert the problem. By utilizing Bayes theorem, the problem can be formulated as
+\begin{equation}\label{eq:DA:bayes:bayes_state}
+  f(\mathcal{U}|\mathbf{d}) \propto f(\mathbf{d}|\mathcal{U}) f(\mathcal{U})\,,
+\end{equation}
+with $\mathcal{U}$ representing a concatenation of the solution outputs, $\mathbf{u}$, at all timesteps and spatial coordinates, including initial values, $\mathbf{U}^0$, and boundary values, $\mathbf{U}_\Gamma$~\cite{arnal_thesis}. Typically in adjoint-based DA, initial and boundary data are able to be altered to reduce a cost function of a form similar to
+\begin{equation}\label{eq:DA:bayes:normal_cost_fcn}
+J(\mathbf{U}, \mathbf{U}_\Gamma, \mathbf{U}^0)
+=
+\frac{1}{2}\sum_{n=1}^{N}\left[\left\|H(\mathbf{U}^n)-\mathbf{d}^n\right\|_{\Sigma_d^{-1}}^2
++
+\left\|\mathbf{U}^n_\Gamma-\tilde{\mathbf{U}}^n_\Gamma\right\|_{\Sigma_{U_\Gamma}^{-1}}^2\right]
++
+\frac{1}{2}\left\|\mathbf{U}^0-\tilde{\mathbf{U}}^0\right\|_{\Sigma_{U^0}^{-1}}^2\,,
+\end{equation}
+where quantities denoted $(\tilde{\cdot})$ are the original estimates, so these terms provide regularization to the cost function~\cite{arnal_thesis}. Additionally, the quantities $\Sigma_{(\cdot)}^{-1}$ denote inverse covariance matrices of the observation, initial, and boundary data respectfully.
+
+
+% DATA ASSIMILATION / Parameter Estimation
+% #########################################################
+\subsection{Parameter Estimation in a DA Framework}\label{sec:DA:parameter_estimation}
+
+In the moment-model described in Section~\ref{sec:plasma:moment_methods}, the current state $\mathbf{U}^N$ (at time $N$) depends only on the previous state $\mathbf{U}^{N-1}$. In this situation, if the background and initial conditions are fixed, the only way to modify the state of the simulation $\mathbf{U}^N$ at the time of some set of observations $\mathbf{d}^N$ is to vary the parameters, $\mathbf{k}$. Thus Equation~(\ref{eq:DA:bayes:bayes_state}) can be rewritten in terms of the parameters, $\mathbf{k}$, as
+\begin{equation}\label{eq:DA:bayes:bayes_params}
+  f(\mathbf{k}|\mathbf{d}) \propto f(\mathbf{d}|\mathbf{k}) f(\mathbf{k})\;.
+\end{equation}
+This formulation is associated with a cost function
+\begin{equation}\label{eq:DA:bayes:parameter_cost_fcn}
+J(\mathbf{U}, \mathbf{k})
+=
+\frac{1}{2}\sum_{n=1}^{N}\left\|\mathcal{H}(\mathbf{U}^n)-\mathbf{d}^n\right\|_{\Sigma_d^{-1}}^2
++
+\frac{1}{2}\left\|\mathbf{k}-\tilde{\mathbf{k}}\right\|_{\Sigma_{k}^{-1}}^2
+\end{equation}
+that is similar to Equation~(\ref{eq:DA:bayes:normal_cost_fcn}), but its control variables are exclusively a set of model parameters $\mathbf{k}$. Another possibility is to combine Equations~(\ref{eq:DA:bayes:normal_cost_fcn}) and~(\ref{eq:DA:bayes:parameter_cost_fcn}) into one cost function, and optimize the initial conditions, boundary conditions, and parameters all at once.
+
+
+% DATA ASSIMILATION / Adjoint Formulation
+% #########################################################
+\subsection{Formulation of the Adjoint Equations}\label{sec:DA:adjoint}
+
+In variational DA, for the cost function presented in Equation~(\ref{eq:DA:bayes:parameter_cost_fcn}), the goal is to solve the constrained optimization problem
+\begin{subequations}\label{eq:DA:adjoint:optimization}
+  \begin{align}
+    \underset{\mathbf{k}}{\arg\min} \quad
+    & J(\mathbf{U},\mathbf{k}) \\
+    \text{subject to} \quad
+    & \mathbf{R} = \mathbf{0},
+  \end{align}
+\end{subequations}
+where $\mathbf{R}^{n+1}=\mathbf{U}^{n+1}-\mathcal{M}(\mathbf{U}^n,\mathbf{k})$ is the unsteady residual for a forward timestep described by the function $\mathcal{M}$. This constrained optimization problem can be posed as an unconstrained optimization problem by casting it through the method of Lagrange multipliers. The Lagrangian is
+\begin{equation}\label{eq:DA:adjoint:lagrangian}
+  \mathcal{L}(\mathbf{U}^0,\dots\mathbf{U}^N,\mathbf{k},\boldsymbol{\lambda}^1,\dots\boldsymbol{\lambda}^N) = J + \sum_{n=0}^{N-1}(\boldsymbol{\lambda}^{n+1})^\mathsf{T} \mathbf{R}^{n+1}(\mathbf{U}^{n+1},\mathbf{U}^n,\mathbf{K})\,.
+\end{equation}
+This can then be minimized by finding the point $\nabla_\mathbf{k}\mathcal{L}=\mathbf{0}$ (where the gradient of $\mathcal{L}$ with respect to all parameters $\mathbf{k}$ is zero). Additionally, the adjoint variables $\boldsymbol{\lambda}^n$ must be solved for. They are solved by finding solutions to the coupled system of equations
+\begin{subequations}\label{eq:DA:adjoint:adjoint_system}
+\begin{align}
+    \mathbf{R}(\mathbf{U}^n,\mathbf{U}^{n-1},\mathbf{k}) = \mathbf{0}, \quad \forall n \in \{1,\ldots,N\},
+    \label{eq:DA:adjoint:adjoint_system:a} \\
+    \boldsymbol{\lambda}^N = -\left(\frac{\partial \mathcal{H}^N}{\partial \mathbf{U}^N}\right)^{\mathsf{T}}\left(\boldsymbol{\Sigma}_d^N\right)^{-1}\left(\mathcal{H}(\mathbf{U}^N)-\mathbf{d}^N\right),
+    \label{eq:DA:adjoint:adjoint_system:b} \\
+    \boldsymbol{\lambda}^n
+    = \left(\frac{\partial \mathbf{M}^n}{\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+    \boldsymbol{\lambda}^{n+1} - \left(\frac{\partial \mathcal{H}^n}{\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+    \left(\boldsymbol{\Sigma}_d^n\right)^{-1}
+    \left(\mathcal{H}^n(\mathbf{U}^n)-\mathbf{d}^n\right),
+    \quad \forall n \in \{1,\ldots,N-1\}\,.
+    \label{eq:DA:adjoint:adjoint_system:c}
+\end{align}
+\end{subequations}
+The adjoint variables can then be used to compute the gradient of the cost function,
+\begin{equation}\label{eq:DA:adjoint:cost_gradient_k}
+  \nabla_\mathbf{k}\mathcal{L}=\nabla_\mathbf{k} J = \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}}) + \sum_{n=0}^{N-1}\left(\frac{\partial \mathcal{M}}{\partial \mathbf{k}}\right)^\mathsf{T}\boldsymbol{\lambda}^{n+1}\,,
+\end{equation}
+with respect to the parameters $\mathbf{k}$. This can then be used in one of a number of gradient based optimization strategies.
+
+One of the issues with adjoint-based approaches is the calculation and storage of the Jacobians present in Equations~(\ref{eq:DA:adjoint:adjoint_system}) and~(\ref{eq:DA:adjoint:cost_gradient_k}), which will be mitigated using strategies developed in the PhD thesis of Arnal to properly manage the memory impact of storing the Jacobians~\cite{arnal_thesis}.
+
+
+
+
+% #########################################################
+% FINITE VOLUME SOLUTION METHOD
+% #########################################################
+\section{Finite-Volume Solution Method}\label{sec:finite_volume}
+
+A Godunov-type finite volume solver without AMR will be used in this thesis. It will be applied to the system of moment transport equations since Equation~(\ref{eq:theory:moment:vlasov_moment_n}) can be written in the form
+\begin{equation}\label{eq:fv:cons_form_moment_transport}
+  \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,.
+\end{equation}
+$\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in Equation~(\ref{eq:theory:moment:vlasov_moment_n}) and $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in Equation~(\ref{eq:theory:moment:vlasov_moment_n}). Finite volume methods of this type have been successfully utilized for both conventional fluids and plasmas to solve the moment transport equations~\cite{hakim_godunov_moment_methods,mcdonald_gaussian_moment_closure}. Appropriate numerical treatment of the closing flux, collisional terms, and electromagnetic terms will determined when the assumed forms of these quantities has been decided. The PhD thesis of Arnal worked extensively with similar constraints, and formulated the whole system of equations in a finite-volume scheme of this kind~\cite{arnal_thesis}.
+
+
+% #########################################################
+% WORK WITH DA
+% #########################################################
+\section{Preliminary Study of Data Assimilation}\label{sec:DA_work}
+
+The current research involving DA in the CFD and Propulsion Group at UTIAS was started in 2019 by Prof.~Groth and Dr.~Jose Arnal with \textit{Data Driven Simulations of Heliospheric, Solar Wind, and Space Weather Phenomena}. There has not been any work towards utilizing adjoint-based DA approaches for parameter estimation in the research group. As a result, the preliminary thesis research to date with DA has included both compiling and running the existing MHD code, and constructing a simple parameter estimation model, which is the primary focus of this section.
+
+Since adjoint-based variational DA for the estimation of parameters is entirely new to our group, a simple nonlinear partial differential equation (PDE) (viscous Burgers equation) has also been studied. The specific IBVP which was studied is governed by the PDE
+\begin{equation}\label{eq:DA_work:PDE}
+  \frac{\partial u}{\partial t} + \frac{\partial}{\partial x}\left(\frac{u^2}{2} + \nu \frac{\partial u}{\partial x}\right)=S(u,x;\mathbf{k})\quad x\in (a,b),\;t\in \mathbb{R}_{>0}\;,\{a,b\}\in\mathbb{R}\;,
+\end{equation}
+with initial and boundary conditions defined by
+\begin{subequations}\label{eq:DA_work:BCIC}
+\begin{align}
+  u(x=a,t) &= u_L(t) \quad \forall t\in\mathbb{R} \\
+  u(x=b,t) &= u_R(t) \quad \forall t\in\mathbb{R} \\
+  u(x,t=0) &= u_0(x) \quad \forall x\in\mathbb{R}\,.
+\end{align}
+\end{subequations}
+The optimization problem posed to our variational DA algorithm is to minimize the cost function presented in Equation~(\ref{eq:DA:bayes:parameter_cost_fcn}).
+
+
+% WORK WITH DA / Forward Model
+% #########################################################
+\subsection{Forward Model}\label{sec:DA_work:forward_model}
+
+The forward model for the Burgers equation IBVP is a mix of a finite difference solver for the viscous diffusion term and a Godunov solver for the hyperbolic flux term. For our specific IBVP, one can derive a semi-discrete equation given by
+\begin{equation}\label{eq:DA_work:SD}
+  \frac{du_i}{dt} = L(u_i,x_i;\mathbf{k}) = -\frac{F_G(u_i,u_{i+1})-F_G(u_{i-1},u_i)}{\Delta x} + \nu \frac{u_{i+1} - 2 u_i + u_{i-1}}{\Delta x^2} + S(x_i,u_i;\mathbf{k})
+\end{equation}
+for the interior nodes of a grid which is uniformly spaced in $x$. The exterior nodes are then obtained by imposing dirichlet BCs. For the time marching scheme, a second order strong stability preserving Runge-Kutta (SSP-RK2)
+\begin{subequations}\label{eq:DA_work:ssprk2}
+  \begin{align}
+    \tilde{u} & =u^n+\Delta t \,L(u^n,t^n)\\
+    u^{n+1}   & =\frac{1}{2}u^n+\frac{1}{2}\left[\tilde{u}+\Delta t\,L(\tilde{u},t^n+\Delta t)\right]
+  \end{align}
+\end{subequations}
+is used.
+
+
+% WORK WITH DA / Inverse Model
+% #########################################################
+\subsection{Inverse Model}\label{sec:DA_work:inverse_model}
+
+The goal of the inverse model is to replicate the adjoint variable time marching approach presented in Section~\ref{sec:DA:adjoint}. This is done by analytically calculating the Jacobians and explicitly storing them since this system is small enough that memory and computational cost are not an issue, even without parallelization. It is worth noting that the analytical form of the Jacobians of the nonlinear forward model step $\mathcal{M}$ change with the time marching scheme. For example, in SSP-RK2, the Jacobian of the model with respect to the parameters $\mathbf{k}$ is
+\begin{equation}\label{eq:DA_work:inverse_model:model_jacobian}
+  \begin{aligned}
+    \frac{\partial\mathcal M}{\partial\mathbf k}=\frac{\Delta t}{2}\bigg[\left(\mathbf I + \Delta t \frac{\partial\mathbf L(\widetilde{\mathbf U},\mathbf k)} {\partial\widetilde{\mathbf U}}\right) \mathbf S_{\mathbf k}(\mathbf U^n,\mathbf k) + \mathbf S_{\mathbf k}(\widetilde{\mathbf U},\mathbf k) \bigg].
+  \end{aligned}
+\end{equation}
+This is always the case for the SSP-RK2 time marching scheme, regardless of the form of the semi-discrete equation or source term.
+
+
+% WORK WITH DA / Results
+% #########################################################
+\subsection{Results}\label{sec:DA_work:results}
+
+The first working example of this parameter estimation model was performed for an IBVP defined by the parameters in Table~\ref{tab:parameters}. The source term is
+\begin{equation}\label{eq:DA_work:results:source_term}
+  S(u,x;a,\mu,\sigma) = \frac{a u}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\,.
+\end{equation}
+with parameters $a$, $\mu$, and $\sigma$ also shown in Table~\ref{tab:parameters}.
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $u_L$ & $u_R$ & $u_0$ & $\nu$ & $x_{\min}$ & $x_{\max}$ & $a$ & $\mu$ & $\sigma$ \\
+        \hline
+        $2$ & $-2$ & $0$ & $10^{-5}$ & $-1$ & $1$ & $-2$ & $0$ & $0.5$ \\
+        \hline
+    \end{tabular}
+    \caption{IBVP and source term parameters.}
+    \label{tab:parameters}
+\end{table}
+The forward model is shown in Figure~\ref{fig:forward_solve}. By changing the parameters in the source term, we can slightly alter the location of the shock, and we can change the curvature in the solution $u(x)$. The DA problem will use synthetic observations from a forward solve, such as those shown in Figure~\ref{fig:synthetic_data} for the final time in Figure~\ref{fig:forward_solve}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/forward_model.png}
+        \caption{Forward pass of the viscous Burgers equation solver.}
+        \label{fig:forward_solve}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/synthetic_data.png}
+        \caption{Synthetic data generated for the final state in Figure~\ref{fig:forward_solve}.}
+        \label{fig:synthetic_data}
+    \end{minipage}
+\end{figure}
+
+The results of the parameter DA algorithm are shown in Figure~\ref{fig:convergence}. We can see from the normalized absolute parameter error in Figure~\ref{fig:convergence_error} that in very few iterations the model has found a local minima in the cost function. From a more qualitative perspective $S(u,x,\mathbf{k})$, shown in Figure~\ref{fig:source_evolution}, has converged towards the ground truth. The reason for the non-zero normalized absolute error in Figure~\ref{fig:convergence_error} is the regularization term in the cost function presented in Equation~(\ref{eq:DA:bayes:parameter_cost_fcn}), which makes the cost function minima slightly mismatch the parameters.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/parameter_evolution.png}
+        \caption{Plot of the convergence of the normalized error of the parameters $a$, $\mu$, and $\sigma$ of the source term $S$.}
+        \label{fig:convergence_error}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/source_evolution.png}
+        \caption{Convergence of the source term $S(u,x;\mathbf{k})$. The value $u=1$ was chosen to aid in visualizing the convergence.}
+        \label{fig:source_evolution}
+    \end{subfigure}
+    \caption{Visualization of the convergence of the model parameters $\mathbf{k}$.}
+    \label{fig:convergence}
+\end{figure}
+
+A formulation like this one could prove to be a powerful tool for optimally determining a closing flux for a set of moment equations. Through a careful choice of heat flux closure, one can allow for substantial non-LTE effects while still maintaining the advantages of fluid models. Then the DA algorithm will substantially reduce the computational expense of determining optimal parameters for the closure.
+
+
+% #########################################################
+% APPENDIX
+% #########################################################
+\clearpage
+\appendix
+\pagenumbering{roman}
+
+
+% #########################################################
+% SUMMARY
+% #########################################################
+\section{Summary of Progress to Date and Future Work}\label{app:prog_summary}
+
+
+% SUMMARY / Progress
+% #########################################################
+\subsection{Progress to Date}\label{app:prog_summary:done}
+
+\begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+  \hline
+  Date & Task Completed \\
+  \hline\hline
+  Nov. 2026 & Detailed read of Jose Arnal's PhD thesis (variational DA applied to MHD). \\
+  \hline
+  Dec. 2026 & AER1301: Moment Methods and Kinetic Theory completed. \\
+  \hline
+  Dec. 2026 & PHY2506: Data Assimilation completed. \\
+  \hline
+  Dec. 2026 & Implemented and designed an adjoint based parameter optimization scheme for a simple nonlinear PDE (viscous Burgers equation). \\
+
+  \hline
+\end{tabular}
+
+
+% SUMMARY / Future Work
+% #########################################################
+\subsection{Future Work}\label{app:prog_summary:future_work}
+
+\begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+  \hline
+  Date & Task to be Completed\\
+  \hline\hline
+  Jan. 2027 & Software plan for 1-D multi-moment code with DA. \\
+  \hline
+  Feb. 2027 & Implemented 1-D solver and adjoint calculation. \\
+  \hline
+  Mar. 2027 & Benchmarked 1-D solver and variational DA against PIC cases (2-stream instability, Landau damping, bump-on-tail instability). \\
+  \hline
+  Apr. 2027 & AER1319: Finite Volume Methods for CFD completed. \\
+  \hline
+  Apr. 2027 & AER1415: Optimization completed. \\
+  \hline
+  Apr. 2027 & AER1418: Variational Methods for Partial Differential Equations completed. \\
+  \hline
+  Jun. 2027 & Fully coupled 2-D moment models implemented in CFFC. \\
+  \hline
+  Sep. 2027 & Adjoint completed and fully benchmarked for at least one closure formulation. \\
+  \hline
+  Jan. 2028 & Adjoints completed and benchmarked for all closure formulations. \\
+  \hline
+  Mar. 2028 & Development finished, closure comparison cases running and writing beginning. \\
+  \hline
+  May. 2028 & DMS and thesis submission. \\
+  \hline
+  Jun. 2028 & Overflow time, along with Jul.\ and Aug.\ to ensure that there is a buffer of additional time to finish by Sep. 2028 when some piece of the process takes longer than expected. \\
+  
+  \hline
+\end{tabular}
+
+
+% #########################################################
+% REFERENCES
+% #########################################################
+\clearpage
+\newpage
+\pagenumbering{gobble}
+\bibliographystyle{aiaa} 
+\bibliography{journals-full,Ref_RAC1.bib}
+
+\end{document}

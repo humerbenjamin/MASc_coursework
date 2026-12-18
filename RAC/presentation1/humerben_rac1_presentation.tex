@@ -1,0 +1,591 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 26/05/2010
+% edited by Bill Lampos
+%
+% Feel free to use (copy) the structure (latex formatting source code)
+% but not the content of this document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[compress,blue]{beamer}
+\usepackage{etex}
+\mode<presentation>
+\beamertemplatenavigationsymbolsempty
+\usetheme{Berlin} % was warsaw
+% other themes: AnnArbor, Antibes, Bergen, Berkeley, Berlin, Boadilla, boxes, CambridgeUS, Copenhagen, Darmstadt, default, Dresden, Frankfurt, Goettingen,
+% Hannover, Ilmenau, JuanLesPins, Luebeck, Madrid, Maloe, Marburg, Montpellier, PaloAlto, Pittsburg, Rochester, Singapore, Szeged, classic
+
+%\usecolortheme{lily}
+% color themes: albatross, beaver, beetle, crane, default, dolphin, dov, fly, lily, orchid, rose, seagull, seahorse, sidebartab, structure, whale, wolverine
+
+%\usefonttheme{serif}
+% font themes: default, professionalfonts, serif, structurebold, structureitalicserif, structuresmallcapsserif
+
+% pdf is displayed in full screen mode automatically
+%\hypersetup{pdfpagemode=FullScreen}
+
+% define your own colours:
+\definecolor{Red}{rgb}{1,0,0}
+\definecolor{Blue}{rgb}{0,0,1}
+\definecolor{Green}{rgb}{0,1,0}
+\definecolor{magenta}{rgb}{1,0,.6}
+\definecolor{lightblue}{rgb}{0,.5,1}
+\definecolor{lightpurple}{rgb}{.6,.4,1}
+\definecolor{gold}{rgb}{.6,.5,0}
+\definecolor{orange}{rgb}{1,0.4,0}
+\definecolor{hotpink}{rgb}{1,0,0.5}
+\definecolor{newcolor2}{rgb}{.5,.3,.5}
+\definecolor{newcolor}{rgb}{0,.3,1}
+\definecolor{newcolor3}{rgb}{1,0,.35}
+\definecolor{darkgreen1}{rgb}{0, .35, 0}
+\definecolor{darkgreen}{rgb}{0, .6, 0}
+\definecolor{darkred}{rgb}{.75,0,0}
+
+\xdefinecolor{olive}{cmyk}{0.64,0,0.95,0.4}
+\xdefinecolor{purpleish}{cmyk}{0.75,0.75,0,0}
+
+% Define custom colours
+% \definecolor{myblue}{RGB}{40,80,130}
+\definecolor{myblue}{RGB}{0, 47, 101}
+% \definecolor{mypink}{RGB}{227, 170, 214}
+
+% Set the main presentation colours
+\setbeamercolor{structure}{fg=myblue}
+\setbeamercolor{palette primary}{bg=myblue, fg=white}
+\setbeamercolor{palette secondary}{bg=myblue, fg=white}
+\setbeamercolor{palette tertiary}{bg=myblue, fg=white}
+% \setbeamercolor{palette quaternary}{bg=myblue!55, fg=white}
+
+\setbeamercolor{frametitle}{bg=myblue, fg=white}
+\setbeamercolor{title}{bg=myblue, fg=white}
+
+
+% \usepackage{beamerinnertheme_______}
+% inner themes include circles, default, inmargin, rectangles, rounded
+
+%\usepackage{beamerouterthemesmoothbars}
+% outer themes include default, infolines, miniframes, shadow, sidebar, smoothbars, smoothtree, split, tree
+
+\useoutertheme[subsection=false]{smoothbars}
+
+% to have the same footer on all slides
+%\setbeamertemplate{footline}[text line]{xxx xxx xxx}
+%\setbeamertemplate{footline}[text line]{} % or empty footer
+
+% include packages
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage[all,knot]{xy}
+\xyoption{arc}
+\usepackage{url}
+\usepackage{multimedia}
+\usepackage{hyperref}
+\usepackage[labelformat=empty]{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+
+\title[PHY2506 Project\hspace{2em}\insertframenumber/\inserttotalframenumber]{Development of a Variational Data Assimilation Algorithm for Estimation of Source Term Parameters in the Viscous Burgers Equation}
+\subtitle{PHY2506 Course Project}
+\author{Benjamin Humer}
+% \institute{{\tiny Advised by}\\ \vspace{.10cm}Professor Clinton P.T. Groth}
+\date{\scriptsize University of Toronto Institute for Aerospace Studies\\ \vspace{.10cm}Dec 18, 2026}
+
+
+% Begin Document
+% #########################################################
+\begin{document}
+
+\frame{
+	\titlepage
+}
+
+\section[Outline]{}
+\frame{\tableofcontents}
+
+
+% Introduction
+% #########################################################
+\section{Introduction}
+
+% Viscous Burgers Equation
+% ########################
+\subsection{Viscous Burgers Equation}
+
+\frame{\frametitle{Viscous Burgers Equation}
+
+  Viscous Burgers equation (VBE) is a non-linear PDE.
+  \vspace{\baselineskip}
+  \begin{equation}\label{eq:intro:viscous_burgers}
+    \frac{\partial}{\partial t}u + \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)=S(u,x,t;\mathbf{k})
+  \end{equation}
+  \vspace{\baselineskip}
+
+  \begin{itemize}
+    \item VBE has been written above in its most general form
+    \item This form includes a source term $S$
+    \item It is explicitly stated that $S$ is parametrized in terms of some set of variables represented by the vector $\mathbf{k}$
+  \end{itemize}
+
+}
+
+% IBVP of Interest
+% ########################
+\subsection{IBVP of Interest}
+
+\frame{\frametitle{Initial and Boundary Value Problem}
+  The initial and boundary value problem (IBVP) is the following case of equation \ref{eq:intro:viscous_burgers}.
+  
+  \vspace{\baselineskip}
+  \begin{itemize}
+    \item the PDE is defined on the interval $(a,b)$
+    \item constant dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
+    \item an initial condition $u(x,0)=u_0(x)$ is imposed on $x\in[a,b]$
+  \end{itemize}
+
+  
+
+}
+
+
+% Numerical Solver
+% #########################################################
+\section{Numerical Solver}
+
+% High Level Solver Overview
+% ##########################
+\subsection{High Level Solver Overview}
+
+\frame{\frametitle{Solver Overview}
+  Equation \ref{eq:intro:viscous_burgers} can be rewritten as
+  \begin{equation}\label{eq:numerical_solver:burgers_rearranged}
+        \frac{\partial u}{\partial t} = S(u,x,t;\mathbf{k}) - \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)
+  \end{equation}
+
+  \vspace{\baselineskip}
+  \begin{itemize}
+    \item we want a numerical approximation of the right hand side of equation \ref{eq:numerical_solver:burgers_rearranged} in a discretized space
+    \item then we can apply some timestepping algorithm to that approximation
+  \end{itemize}
+
+  The approximation can be written as some general operator $L$, where
+  \begin{equation}
+    \frac{d\mathbf{u}}{dt} \approx L(\mathbf{u},\mathbf{x},t;\mathbf{k})
+  \end{equation}
+}
+
+
+
+% Semi-Discrete Model
+% ###################
+\subsection{Semi-Discrete Model}
+
+\frame{\frametitle{Semi-Discrete Model}
+  If we impose that the viscosity is constant in space and time, then a natural discretization of equation \ref{eq:numerical_solver:burgers_rearranged} is
+  \begin{equation}
+    L(\mathbf{u},\mathbf{x},t;\mathbf{k}) = S(\mathbf{u},\mathbf{x},t;\mathbf{k}) - (L_\text{conv}(\mathbf{u},\mathbf{x},t) - L_\text{visc}(\mathbf{u},\mathbf{x},t))\,,
+  \end{equation}
+  
+  \begin{itemize}
+    \item $L_\text{conv}$ represents the contribution of the flux term $\frac{\partial}{\partial x} (u^2/2)$
+    \begin{itemize}
+      \item This will be approximated using a Godunov-type finite volume solver.
+    \end{itemize}
+    \item $L_\text{visc}$ represents the contribution of the diffusive term $\nu\frac{\partial^2}{\partial x^2}(u)$
+    \begin{itemize}
+      \item This will be approximated using a second order finite difference approximation.
+    \end{itemize}
+  \end{itemize}
+
+  This is written explicitly because we can see that the only term dependent on our parameters $\mathbf{k}$ is the source term $S(\mathbf{u},\mathbf{x},t;\mathbf{k})$.
+
+}
+
+% \frame{\frametitle{Numerical Treatment of the Convective Flux}
+%   The convective flux term $\frac{\partial}{\partial x} (u^2/2)$ will be approximated using a Godunov-type finite volume solver.
+
+%   \vspace{\baselineskip}
+
+%   At cell $i$, we can write the output of our operator $L_i$ as
+%   \begin{equation}\label{eq:sdm:Lconv}
+%     L_{\text{conv},i}(u_{i-1},u_i,u_{i+1}) = -\frac{F_G(u_i,u_{i+1})-F_G(u_{i-1},u_i)}{\Delta x}
+%   \end{equation}
+
+
+%   Where $F_G$ denotes the Godunov flux.
+% }
+
+% \frame{\frametitle{Numerical Treatment of Viscous Diffusion}
+%   The viscous diffusion term $\nu\frac{\partial^2u}{\partial x^2}$ will be approximated using a second order finite difference approximation.
+
+%   \vspace{\baselineskip}
+
+%   At cell $i$, we can write the output of our operator $L_{\text{visc},i}$ as
+%     \begin{equation}\label{eq:sdm:Lvisc}
+%     L_{\text{visc},i}(u_{i-1},u_i,u_{i+1}) = \nu\frac{u_{i+1} - 2u_i + u_{i-1}}{\Delta x^2}
+%   \end{equation}
+
+% }
+
+
+% Explicit Time Marching Algorithm
+% ################################
+% \subsection{Explicit Time Marching Algorithm}
+
+% \frame{\frametitle{Explicit Time Marching Algorithm}
+%   Now that we have an expression for 
+
+%   For the resolution of shocks, the strong-stability-preserving Runge-Kutte 2 (SSP-RK2) algorithm will be used.
+%   \vspace{\baselineskip}
+%   \begin{equation}
+%     \begin{aligned}
+%       \tilde{u} &= u^n+\Delta t\,L(u^n,t^n)\\
+%       u^{n+1} &= \frac{1}{2}u^n+\frac{1}{2}
+%       \left[\tilde{u}+\Delta t\,L(\tilde{u},t^n+\Delta t)\right]
+%     \end{aligned}
+%   \end{equation}
+
+%   \vspace{\baselineskip}
+
+%   This is just important to note because the jacobians \textbf{CONTINUE}
+  
+
+% }
+
+
+% Data Assimilation
+% #########################################################
+\section{Data Assimilation}
+
+
+% Cost Function
+% #############
+\subsection{Cost Function}
+
+\frame{\frametitle{Cost Function}
+  The cost function that will be used in the VDA algorithm will be
+
+  \begin{equation}\label{eq:DA:cost_function}
+    J = \sum_{n=1}^{N}\left[(\mathbf{d} - \mathbf{H} \mathbf{u})^\mathsf{T} \Sigma_d^{-1}(\mathbf{d} - \mathbf{H} \mathbf{u})\right] + (\mathbf{k}-\tilde{\mathbf{k}})^\mathsf{T} \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}})
+  \end{equation}
+
+  \vspace{\baselineskip}
+  Where the left term is the cost of the gap between the observation and the simulated state, and the right term is a regularization to the initial estimate of the parameters $\tilde{\mathbf{k}}$.
+}
+
+\frame{\frametitle{Constraining the Optimization to the Model Dynamics}
+  The model dynamics must also be a part of the optimization process, so we define the unsteady residual
+  \begin{equation}\label{eq:DA:unsteady_residual}
+    \mathbf{R} = \mathbf{u}^{n+1} - \mathcal{M}(\mathbf{u}^{n}) = \mathbf{0}
+  \end{equation}
+  Where $\mathcal{M}$ represents the forward model step provided by the explicit time marching algorithm (SSP-RK2 in this case).
+
+}
+
+
+% Method of Lagrange Multipliers
+% ##############################
+\subsection{Method of Lagrange Multipliers}
+
+\frame{\frametitle{Method of Lagrange Multipliers}
+  The constrained optimization problem can then be obtained by combining the cost function and constraint equation from the last 2 slides.
+  
+  \begin{equation}
+    \begin{aligned}
+      \underset{\mathbf{k}}{\mathrm{arg\;min}}\qquad J(\mathbf{k})\\
+      \mathrm{subject\;to}\qquad\mathbf{R=0}
+    \end{aligned}
+  \end{equation}
+
+  This can then be cast back into an unconstrained optimization problem through the method of Lagrange Multipliers.
+
+  \begin{equation}\label{eq:lagrange_cost_function}
+    \mathcal{L} = \boldsymbol{\lambda}^\mathsf{T} \mathbf{R} + J
+  \end{equation}
+}
+
+
+
+% Results
+% #########################################################
+\section{Results}
+
+
+% Solver Benchmarking
+% ###################
+% \subsection{Solver Benchmarking}
+
+\frame{\frametitle{Shock Wave Setup}
+  \begin{figure}[ht]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/benchmark_shock.png}
+      % \captionof{figure}{Figure caption}
+      \label{fig:benchmark_shock}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.38\textwidth}
+      \centering
+      \begin{table}[ht]
+        \centering
+        \begin{tabular}{|c|r|}
+          \hline
+          $a$ & $-1$ \\
+          \hline
+          $b$ & $1$ \\
+          \hline
+          $u_L$ & $1$ \\
+          \hline
+          $u_R$ & $-1$ \\
+          \hline
+          $u_0$ & $0$ \\
+          \hline
+        \end{tabular}
+        % \caption{Parameters for the generation of a steady shock wave.}
+        \label{tab:parameters}
+      \end{table}
+    \end{minipage}
+  \end{figure}
+
+  The solver was benchmarked on a number of cases. For our DA runs however, we will just be using the case of a stationary shock.
+}
+
+% \frame{\frametitle{Rarefaction Wave Setup}
+%   \begin{figure}[ht]
+%     \centering
+
+%     \begin{minipage}{0.6\textwidth}
+%       \centering
+%       \includegraphics[width=\textwidth]{figs/benchmark_rarefaction.png}
+%       % \captionof{figure}{Figure caption}
+%       \label{fig:benchmark_rarefaction}
+%     \end{minipage}
+%     \hfill
+%     \begin{minipage}{0.38\textwidth}
+%       \centering
+%       \begin{table}[ht]
+%         \centering
+%         \begin{tabular}{|c|r|}
+%           \hline
+%           $a$ & $-1$ \\
+%           \hline
+%           $b$ & $1$ \\
+%           \hline
+%           $u_L$ & $-1$ \\
+%           \hline
+%           $u_R$ & $1$ \\
+%           \hline
+%           $u_0$ & $\begin{cases}
+%               -1, & x \leq 0\\
+%               1, & x > 0
+%           \end{cases}$ \\
+%           \hline
+%         \end{tabular}
+%         % \caption{Parameters for the generation of a steady shock wave.}
+%         \label{tab:rarefaction_parameters}
+%       \end{table}
+%     \end{minipage}
+%   \end{figure}
+
+%   We also recover rarefaction waves.
+% }
+
+
+% Data Assimilation Cases
+% #######################
+\subsection{Data Assimilation with a Known Source Term}
+
+\frame{\frametitle{Inviscid Shock With a Gaussian Source Term}
+  The first case that will be considered is an inviscid shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$.
+  \begin{figure}[ht]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/gaussian_shock_truth.png}
+      % \captionof{figure}{Figure caption}
+      \label{fig:gaussian_source_shock}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.38\textwidth}
+      \centering
+      \begin{table}[ht]
+        \centering
+        \begin{tabular}{|c|r|}
+          \hline
+          $\alpha$ & $-1$ \\
+          \hline
+          $\mu$ & $0$ \\
+          \hline
+          $\sigma$ & $0.5$ \\
+          \hline
+          $nu$ & $1e-5$ \\
+          \hline
+        \end{tabular}
+        % \caption{Parameters for the generation of a steady shock wave.}
+        \label{tab:gaussian_source_parameters}
+      \end{table}
+    \end{minipage}
+  \end{figure}
+  \begin{equation*}
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) = \alpha \mathbf{u} \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(\mathbf{x}-\mu)^2}{2\sigma^2}\right)
+  \end{equation*}
+}
+
+\frame{\frametitle{Synthetic Observations}
+  For our DA algorithm, synthetic data is generated at equally spaced points in both time and space at some specified signal to noise ratio
+  \begin{equation}
+    \text{SNR} = \max_{x_i} \mathbf{u}(x_i,t) / \sigma(\mathbf{u};k)\,.
+  \end{equation}
+
+  \begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figs/synthetic_data.png}
+  \end{figure}
+}
+
+\frame{\frametitle{Results for the Gaussian Source Term Case}
+  The initial parameters chosen were $\mathbf{k}=[-1.5,0.4,0.25]$, the SNR was $10$, there were 20 observations throughout the domain, and data was assimilated every $0.1$s.
+
+  \begin{figure}[htbp]
+      \centering
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/source_evolution_gaussian.png}
+          \caption{Evolution of the Gaussian source term over multiple VDA iterations.}
+          \label{fig:gaussian_source_evolution}
+      \end{subfigure}
+      \hfill
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/parameter_evolution_gaussian.png}
+          \caption{Evolution of individual parameters within the Gaussian Source term.}
+          \label{fig:gaussian_parameter_evolution}
+      \end{subfigure}
+      \label{fig:gaussian_source_and_parameter_evolution}
+  \end{figure}
+
+}
+
+
+% Data Assimilation with an Unknown Source Term
+% #############################################
+\subsection{Data Assimilation with an Unknown Source Term}
+
+\frame{\frametitle{Expanding the Source Term in a Polynomial Basis}
+  What if we don't know the form of the source term?
+
+  We can approximate the source term using Legendre polynomials
+  \begin{equation}
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) \approx \mathbf{u} \sum_{n=0}^{N} k_n P_n(\mathbf{x})\,,
+  \end{equation}
+  with Rodrigues' formula
+  \begin{equation}
+    P_n(x) = \frac{1}{2^n n!}\frac{d^n}{dx^n}\left[(x^2-1)^n\right]
+  \end{equation}
+  providing the form for $P_n(x)$. Legendre polynomials have the inner product
+  \begin{equation}
+    \int_{-1}^{1} P_n(x)P_m(x)\,dx
+    = \frac{2}{2n+1}\delta_{nm}
+  \end{equation}
+  and are thus orthogonal on the interval $[-1,1]$.
+}
+
+\frame{\frametitle{Defining the Parameter Estimation Problem}
+  For our approximation
+  \begin{equation}
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) \approx \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k}) = \mathbf{u} \sum_{n=0}^{N} k_n P_n(\mathbf{x})\,,
+  \end{equation}
+  we need to optimally choose a set of coefficients for $k_n$.
+  
+  \vspace{\baselineskip}
+  This approximation for $S$ was chosen because of ease of differentiability, as
+  \begin{equation}
+    \frac{\partial \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k})}{\partial k_n} = \mathbf{u} P_n(x)\,.
+  \end{equation}
+
+  We can use the same adjoint method on this new source $\tilde{S}$.
+  
+}
+
+\frame{\frametitle{Results for the Polynomial Approximation of the Gaussian Source Term}
+  The case is initialized with the coefficients for the Legendre polynomials of the same initial estimate as was used in the previous case.
+
+  \begin{figure}[htbp]
+      \centering
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/source_evolution_poly_basis.png}
+          \caption{Evolution of the Gaussian source term over multiple VDA iterations.}
+          \label{fig:polynomial_gaussian_source_evolution}
+      \end{subfigure}
+      \hfill
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/parameter_evolution_poly_basis.png}
+          \caption{Evolution of individual parameters within the Gaussian Source term.}
+          \label{fig:polynomial_gaussian_parameter_evolution}
+      \end{subfigure}
+      \label{fig:gaussian_source_and_parameter_evolution}
+  \end{figure}
+
+}
+
+\frame{\frametitle{Error Convergence for the Polynomial Approximation of the Gaussian Source Term}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{figs/rms_error_poly_basis.png}
+  \end{figure}
+}
+
+\frame{\frametitle{Total RMS Error after 20 VDA Iterations For Different Values of SNR and Number of Observations}
+
+  \begin{figure}[htbp]
+      \centering
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/SNR_parameter_sweep.png}
+          \caption{Parameter sweep of different signal to noise ratios with total cumulative error over the assimilation window shown.}
+          \label{fig:snr_sweep}
+      \end{subfigure}
+      \hfill
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/num_obs_parameter_sweep.png}
+          \caption{Parameter sweep of different numbers of observations with total cumulative error over the assimilation window shown.}
+          \label{fig:num_obs_sweep}
+      \end{subfigure}
+      \label{fig:parameter_sweeps}
+  \end{figure}
+
+}
+
+
+% Conclusion
+% #########################################################
+\section{Conclusion}
+
+\frame{\frametitle{Conclusion}
+
+  \begin{itemize}
+    \item An adjoint based DA has inherent advantages for parameter estimation of this type
+    \begin{itemize}
+      \item The scheme inherently accounts for model dynamics
+      \item The size of certain jacobians is drastically reduced relative to most 4D-Var schemes
+    \end{itemize}
+    \vspace{0.25\baselineskip}
+    \item The general form of the source term does not need to be known
+    \begin{itemize}
+      \item An orthogonal set of basis functions may be used to approximate the source term
+      \item This basis is able to approximate the source function despite not containing any assumptions about its form
+    \end{itemize}
+    \vspace{0.25\baselineskip}
+    \item Adjoint based DA, especially in the form of an orthogonal basis, seems like it could be a powerful tool to close sets of equations
+  \end{itemize}
+
+}
+
+
+\end{document} 

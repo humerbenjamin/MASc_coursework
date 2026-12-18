@@ -45,6 +45,7 @@
 
 % Define custom colours
 \definecolor{myblue}{RGB}{40,80,130}
+% \definecolor{mypink}{RGB}{227, 170, 214}
 
 % Set the main presentation colours
 \setbeamercolor{structure}{fg=myblue}
@@ -135,7 +136,8 @@
 
 \frame{\frametitle{Initial and Boundary Value Problem}
   The initial and boundary value problem (IBVP) is the following case of equation \ref{eq:intro:viscous_burgers}.
-
+  
+  \vspace{\baselineskip}
   \begin{itemize}
     \item the PDE is defined on the interval $(a,b)$
     \item constant dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
@@ -395,8 +397,8 @@
 % #######################
 \subsection{Data Assimilation with a Known Source Term}
 
-\frame{\frametitle{Inviscid Shock With a Gaussian Source Term}
-  The first case that will be considered is an inviscid shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$.
+\frame{\frametitle{Viscous Shock With a Gaussian Source Term}
+  The first case that will be considered is a viscous shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$.
   \begin{figure}[ht]
     \centering
     \begin{minipage}{0.5\textwidth}
@@ -418,7 +420,7 @@
           \hline
           $\sigma$ & $0.5$ \\
           \hline
-          $nu$ & $1e-5$ \\
+          $\nu$ & $10^{-5}$ \\
           \hline
         \end{tabular}
         % \caption{Parameters for the generation of a steady shock wave.}
@@ -444,7 +446,7 @@
 }
 
 \frame{\frametitle{Results for the Gaussian Source Term Case}
-  The initial parameters chosen were $\mathbf{k}=[-1.5,0.4,0.25]$, and the source term matches effectively perfectly
+  The initial parameters chosen were $\mathbf{k}=[-1.5,0.4,0.25]$, the SNR was $10$, there were $40$ observations throughout the domain, and data was assimilated every $0.1$s.
 
   \begin{figure}[htbp]
       \centering
@@ -495,7 +497,7 @@
   \begin{equation}
     S(\mathbf{u},\mathbf{x},t;\mathbf{k}) \approx \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k}) = \mathbf{u} \sum_{n=0}^{N} k_n P_n(\mathbf{x})\,,
   \end{equation}
-  we need to optimally choose a set of coefficients for $k_n$.
+  we need to optimally choose a set of coefficients for $k_n$ to properly represent the Gaussian source.
   
   \vspace{\baselineskip}
   This approximation for $S$ was chosen because of ease of differentiability, as
@@ -537,7 +539,25 @@
   \end{figure}
 }
 
-\frame{\frametitle{Total RMS Error after 20 VDA Iterations For Different Values of SNR}
+\frame{\frametitle{Total RMS Error after 20 VDA Iterations For Different Values of SNR and Number of Observations}
+
+  \begin{figure}[htbp]
+      \centering
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/SNR_parameter_sweep.png}
+          \caption{Parameter sweep of different signal to noise ratios with total cumulative error over the assimilation window shown ($n_\text{obs}=20$).}
+          \label{fig:snr_sweep}
+      \end{subfigure}
+      \hfill
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/num_obs_parameter_sweep.png}
+          \caption{Parameter sweep of different numbers of observations with total cumulative error over the assimilation window shown ($\text{SNR}=10$).}
+          \label{fig:num_obs_sweep}
+      \end{subfigure}
+      \label{fig:parameter_sweeps}
+  \end{figure}
 
 }
 
@@ -549,16 +569,19 @@
 \frame{\frametitle{Conclusion}
 
   \begin{itemize}
-    \item An adjoint based DA has inherent advantages for parameter estimation of this type
+    \item An adjoint based DA approach has inherent advantages for parameter estimation of this type
     \begin{itemize}
       \item The scheme inherently accounts for model dynamics
-      \item 
+      \item The size of certain jacobians is drastically reduced relative to most 4D-Var schemes
     \end{itemize}
+    \vspace{0.25\baselineskip}
     \item The general form of the source term does not need to be known
     \begin{itemize}
       \item An orthogonal set of basis functions may be used to approximate the source term
-      \item Our analysis 
+      \item Despite not containing any assumptions about the form of $S$
     \end{itemize}
+    \vspace{0.25\baselineskip}
+    \item Adjoint based DA, especially in the form of an orthogonal basis, seems like it could be a powerful tool to close sets of equations
   \end{itemize}
 
 }

@@ -60,7 +60,7 @@ def plot_evolution_of_parameters(true_parameters, parameter_df, k_general=True):
         labels = []
         for k in range(len(true_parameters)):
             parameters.append(f"k_{k+1}")
-            labels.append(f"$k_{{{k+1}}}$")
+            labels.append(f"$k_{{{k}}}$")
             
     else:
         parameters = ['k_1', 'k_2', 'k_3']

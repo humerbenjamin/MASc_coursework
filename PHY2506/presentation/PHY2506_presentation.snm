@@ -17,3 +17,8 @@
 \beamer@slide {fig:polynomial_gaussian_parameter_evolution}{16}
 \beamer@slide {sub@fig:polynomial_gaussian_parameter_evolution}{16}
 \beamer@slide {fig:gaussian_source_and_parameter_evolution}{16}
+\beamer@slide {fig:snr_sweep}{18}
+\beamer@slide {sub@fig:snr_sweep}{18}
+\beamer@slide {fig:num_obs_sweep}{18}
+\beamer@slide {sub@fig:num_obs_sweep}{18}
+\beamer@slide {fig:parameter_sweeps}{18}

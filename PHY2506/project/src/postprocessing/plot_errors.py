@@ -36,3 +36,31 @@ def plot_error_over_time(df_error):
     plt.show()
 
     return
+
+def plot_parameter_sweep(primary_string, central_strings, secondary_string, x_axis_label="Signal to Noise Ratio", color='lightcoral'):
+    total_error_array = []
+
+    for central_string in central_strings:
+        df_error = pd.read_csv(primary_string + str(central_string) + secondary_string)
+        total_error_array.append(np.sum(df_error.rms_error.to_numpy()))
+
+
+    fig, ax = plt.subplots(dpi=200)
+
+    plt.scatter(
+        central_strings, total_error_array,
+        facecolors=color,
+        edgecolors='black',
+        linewidths=0.7,
+        s=80,
+        zorder=3
+    )
+    plt.ylabel("Total RMS Error")
+    plt.xlabel(x_axis_label)
+    # ax.set_yscale("log")
+    plt.grid(True, alpha=0.6)
+    plt.tight_layout()
+    plt.show()
+
+
+    return

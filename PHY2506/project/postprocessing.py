@@ -21,7 +21,7 @@ from scipy.sparse import csr_matrix
 from src.postprocessing.plot_parameter_evolution import plot_source_function_evolution, plot_evolution_of_parameters
 from src.postprocessing.plot_input_data import make_synthetic_data_plot
 from src.postprocessing.plot_forward_model import plot_transient_solve_single_run_forward
-from src.postprocessing.plot_errors import plot_error_over_time
+from src.postprocessing.plot_errors import plot_error_over_time, plot_parameter_sweep
 
     # source functions
 from src.source_functions.source_functions import gaussian_x_multiplied_by_u, legendre_polynomials, get_legendre_coefficients
@@ -97,3 +97,25 @@ if plot_legendre_case:
     # plt.show()
 
     plot_error_over_time(df_error)
+
+
+
+
+plot_errors_with_parameter_sweeps = False
+if plot_errors_with_parameter_sweeps:
+
+    # SNR
+        # params
+    SNR_list = [2.5, 5, 7.5, 10, 12.5, 15, 20, 25, 30, 40]
+    primary_string_SNR = "data/sweep_SNR/sweep_"
+    secondary_string_SNR = "_errors.csv"
+        # plot
+    plot_parameter_sweep(primary_string_SNR, SNR_list, secondary_string_SNR)
+
+    # num obs
+        # params
+    num_obs_list = [5, 6, 10, 15, 20, 25, 30, 35, 40, 50, 65]
+    primary_string_obs = "data/sweep_num_obs/sweep_"
+    secondary_string_obs = "_errors.csv"
+        # plot
+    plot_parameter_sweep(primary_string_obs, num_obs_list, secondary_string_obs, x_axis_label="Number of Observations in Domain", color="skyblue")
