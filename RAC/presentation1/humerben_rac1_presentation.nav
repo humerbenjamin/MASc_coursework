@@ -8,70 +8,91 @@
 \headcommand {\beamer@sectionpages {2}{2}}
 \headcommand {\beamer@subsectionpages {2}{2}}
 \headcommand {\sectionentry {2}{Introduction}{3}{Introduction}{0}}
-\headcommand {\beamer@subsectionpages {3}{2}}
-\headcommand {\beamer@subsectionentry {0}{2}{1}{3}{Viscous Burgers Equation}}
-\headcommand {\slideentry {2}{1}{1}{3/3}{Viscous Burgers Equation}{0}}
+\headcommand {\slideentry {2}{0}{1}{3/3}{}{0}}
 \headcommand {\beamer@framepages {3}{3}}
-\headcommand {\beamer@subsectionpages {3}{3}}
-\headcommand {\beamer@subsectionentry {0}{2}{2}{4}{IBVP of Interest}}
-\headcommand {\slideentry {2}{2}{1}{4/4}{IBVP of Interest}{0}}
+\headcommand {\slideentry {2}{0}{2}{4/4}{}{0}}
 \headcommand {\beamer@framepages {4}{4}}
-\headcommand {\beamer@sectionpages {3}{4}}
-\headcommand {\beamer@subsectionpages {4}{4}}
-\headcommand {\sectionentry {3}{Numerical Solver}{5}{Numerical Solver}{0}}
-\headcommand {\beamer@subsectionpages {5}{4}}
-\headcommand {\beamer@subsectionentry {0}{3}{1}{5}{High Level Solver Overview}}
-\headcommand {\slideentry {3}{1}{1}{5/5}{High Level Solver Overview}{0}}
+\headcommand {\slideentry {2}{0}{3}{5/5}{}{0}}
 \headcommand {\beamer@framepages {5}{5}}
-\headcommand {\beamer@subsectionpages {5}{5}}
-\headcommand {\beamer@subsectionentry {0}{3}{2}{6}{Semi-Discrete Model}}
-\headcommand {\slideentry {3}{2}{1}{6/6}{Semi-Discrete Model}{0}}
+\headcommand {\slideentry {2}{0}{4}{6/6}{}{0}}
 \headcommand {\beamer@framepages {6}{6}}
-\headcommand {\beamer@sectionpages {5}{6}}
-\headcommand {\beamer@subsectionpages {6}{6}}
-\headcommand {\sectionentry {4}{Data Assimilation}{7}{Data Assimilation}{0}}
-\headcommand {\beamer@subsectionpages {7}{6}}
-\headcommand {\beamer@subsectionentry {0}{4}{1}{7}{Cost Function}}
-\headcommand {\slideentry {4}{1}{1}{7/7}{Cost Function}{0}}
+\headcommand {\slideentry {2}{0}{5}{7/7}{}{0}}
 \headcommand {\beamer@framepages {7}{7}}
-\headcommand {\slideentry {4}{1}{2}{8/8}{Cost Function}{0}}
+\headcommand {\beamer@sectionpages {3}{7}}
+\headcommand {\beamer@subsectionpages {3}{7}}
+\headcommand {\sectionentry {3}{Existing Plasma Models}{8}{Existing Plasma Models}{0}}
+\headcommand {\slideentry {3}{0}{1}{8/8}{}{0}}
 \headcommand {\beamer@framepages {8}{8}}
-\headcommand {\beamer@subsectionpages {7}{8}}
-\headcommand {\beamer@subsectionentry {0}{4}{2}{9}{Method of Lagrange Multipliers}}
-\headcommand {\slideentry {4}{2}{1}{9/9}{Method of Lagrange Multipliers}{0}}
+\headcommand {\slideentry {3}{0}{2}{9/9}{}{0}}
 \headcommand {\beamer@framepages {9}{9}}
-\headcommand {\beamer@sectionpages {7}{9}}
-\headcommand {\beamer@subsectionpages {9}{9}}
-\headcommand {\sectionentry {5}{Results}{10}{Results}{0}}
-\headcommand {\slideentry {5}{0}{1}{10/10}{}{0}}
+\headcommand {\slideentry {3}{0}{3}{10/10}{}{0}}
 \headcommand {\beamer@framepages {10}{10}}
-\headcommand {\beamer@subsectionpages {10}{10}}
-\headcommand {\beamer@subsectionentry {0}{5}{1}{11}{Data Assimilation with a Known Source Term}}
-\headcommand {\slideentry {5}{1}{1}{11/11}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\slideentry {3}{0}{4}{11/11}{}{0}}
 \headcommand {\beamer@framepages {11}{11}}
-\headcommand {\slideentry {5}{1}{2}{12/12}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\beamer@sectionpages {8}{11}}
+\headcommand {\beamer@subsectionpages {8}{11}}
+\headcommand {\sectionentry {4}{OLD CONTENT}{12}{OLD CONTENT}{0}}
+\headcommand {\beamer@subsectionpages {12}{11}}
+\headcommand {\beamer@subsectionentry {0}{4}{1}{12}{Viscous Burgers Equation}}
+\headcommand {\slideentry {4}{1}{1}{12/12}{Viscous Burgers Equation}{0}}
 \headcommand {\beamer@framepages {12}{12}}
-\headcommand {\slideentry {5}{1}{3}{13/13}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\beamer@subsectionpages {12}{12}}
+\headcommand {\beamer@subsectionentry {0}{4}{2}{13}{IBVP of Interest}}
+\headcommand {\slideentry {4}{2}{1}{13/13}{IBVP of Interest}{0}}
 \headcommand {\beamer@framepages {13}{13}}
-\headcommand {\beamer@subsectionpages {11}{13}}
-\headcommand {\beamer@subsectionentry {0}{5}{2}{14}{Data Assimilation with an Unknown Source Term}}
-\headcommand {\slideentry {5}{2}{1}{14/14}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@sectionpages {12}{13}}
+\headcommand {\beamer@subsectionpages {13}{13}}
+\headcommand {\sectionentry {5}{Numerical Solver}{14}{Numerical Solver}{0}}
+\headcommand {\beamer@subsectionpages {14}{13}}
+\headcommand {\beamer@subsectionentry {0}{5}{1}{14}{High Level Solver Overview}}
+\headcommand {\slideentry {5}{1}{1}{14/14}{High Level Solver Overview}{0}}
 \headcommand {\beamer@framepages {14}{14}}
-\headcommand {\slideentry {5}{2}{2}{15/15}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@subsectionpages {14}{14}}
+\headcommand {\beamer@subsectionentry {0}{5}{2}{15}{Semi-Discrete Model}}
+\headcommand {\slideentry {5}{2}{1}{15/15}{Semi-Discrete Model}{0}}
 \headcommand {\beamer@framepages {15}{15}}
-\headcommand {\slideentry {5}{2}{3}{16/16}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@sectionpages {14}{15}}
+\headcommand {\beamer@subsectionpages {15}{15}}
+\headcommand {\sectionentry {6}{Data Assimilation}{16}{Data Assimilation}{0}}
+\headcommand {\beamer@subsectionpages {16}{15}}
+\headcommand {\beamer@subsectionentry {0}{6}{1}{16}{Cost Function}}
+\headcommand {\slideentry {6}{1}{1}{16/16}{Cost Function}{0}}
 \headcommand {\beamer@framepages {16}{16}}
-\headcommand {\slideentry {5}{2}{4}{17/17}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\slideentry {6}{1}{2}{17/17}{Cost Function}{0}}
 \headcommand {\beamer@framepages {17}{17}}
-\headcommand {\slideentry {5}{2}{5}{18/18}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@subsectionpages {16}{17}}
+\headcommand {\beamer@subsectionentry {0}{6}{2}{18}{Method of Lagrange Multipliers}}
+\headcommand {\slideentry {6}{2}{1}{18/18}{Method of Lagrange Multipliers}{0}}
 \headcommand {\beamer@framepages {18}{18}}
-\headcommand {\beamer@sectionpages {10}{18}}
-\headcommand {\beamer@subsectionpages {14}{18}}
-\headcommand {\sectionentry {6}{Conclusion}{19}{Conclusion}{0}}
-\headcommand {\slideentry {6}{0}{1}{19/19}{}{0}}
+\headcommand {\beamer@sectionpages {16}{18}}
+\headcommand {\beamer@subsectionpages {18}{18}}
+\headcommand {\sectionentry {7}{Results}{19}{Results}{0}}
+\headcommand {\slideentry {7}{0}{1}{19/19}{}{0}}
 \headcommand {\beamer@framepages {19}{19}}
-\headcommand {\beamer@partpages {1}{19}}
 \headcommand {\beamer@subsectionpages {19}{19}}
-\headcommand {\beamer@sectionpages {19}{19}}
-\headcommand {\beamer@documentpages {19}}
-\headcommand {\gdef \inserttotalframenumber {19}}
+\headcommand {\beamer@subsectionentry {0}{7}{1}{20}{Data Assimilation with a Known Source Term}}
+\headcommand {\slideentry {7}{1}{1}{20/20}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\beamer@framepages {20}{20}}
+\headcommand {\slideentry {7}{1}{2}{21/21}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\beamer@framepages {21}{21}}
+\headcommand {\slideentry {7}{1}{3}{22/22}{Data Assimilation with a Known Source Term}{0}}
+\headcommand {\beamer@framepages {22}{22}}
+\headcommand {\beamer@subsectionpages {20}{22}}
+\headcommand {\beamer@subsectionentry {0}{7}{2}{23}{Data Assimilation with an Unknown Source Term}}
+\headcommand {\slideentry {7}{2}{1}{23/23}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {23}{23}}
+\headcommand {\slideentry {7}{2}{2}{24/24}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {24}{24}}
+\headcommand {\slideentry {7}{2}{3}{25/25}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {25}{25}}
+\headcommand {\slideentry {7}{2}{4}{26/26}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {26}{26}}
+\headcommand {\slideentry {7}{2}{5}{27/27}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {27}{27}}
+\headcommand {\slideentry {7}{2}{6}{28/28}{Data Assimilation with an Unknown Source Term}{0}}
+\headcommand {\beamer@framepages {28}{28}}
+\headcommand {\beamer@partpages {1}{28}}
+\headcommand {\beamer@subsectionpages {23}{28}}
+\headcommand {\beamer@sectionpages {19}{28}}
+\headcommand {\beamer@documentpages {28}}
+\headcommand {\gdef \inserttotalframenumber {28}}

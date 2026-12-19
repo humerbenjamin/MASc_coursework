@@ -45,7 +45,8 @@
 
 % Define custom colours
 % \definecolor{myblue}{RGB}{40,80,130}
-\definecolor{myblue}{RGB}{0, 47, 101}
+\definecolor{myblue}{RGB}{7,38,93}
+\definecolor{secondaryBlue}{RGB}{124,150,186}
 % \definecolor{mypink}{RGB}{227, 170, 214}
 
 % Set the main presentation colours
@@ -86,12 +87,18 @@
 \usepackage{setspace}
 \usepackage{booktabs}
 \usepackage{wrapfig}
+\usepackage{array}
+\usepackage{colortbl}
 
-\title[PHY2506 Project\hspace{2em}\insertframenumber/\inserttotalframenumber]{Development of a Variational Data Assimilation Algorithm for Estimation of Source Term Parameters in the Viscous Burgers Equation}
-\subtitle{PHY2506 Course Project}
+\title[RAC Presentation 1\hspace{2em}\insertframenumber/\inserttotalframenumber]{Development of an Adjoint-Based Data Assimilation Approach for Parameter Estimation in Multi-Fluid Multi-Moment Plasma Models}
+\subtitle{Research Assessment Committee Presentation 1}
 \author{Benjamin Humer}
-% \institute{{\tiny Advised by}\\ \vspace{.10cm}Professor Clinton P.T. Groth}
-\date{\scriptsize University of Toronto Institute for Aerospace Studies\\ \vspace{.10cm}Dec 18, 2026}
+\institute{{\tiny Advised by}\\ \vspace{.10cm}Professor Clinton P.T. Groth}
+\date{
+\includegraphics[height=1.2cm]{figs/utias-logo-new.jpg}\\
+\vspace{.15cm}
+{\scriptsize Dec 22, 2026}
+}
 
 
 % Begin Document
@@ -109,6 +116,181 @@
 % Introduction
 % #########################################################
 \section{Introduction}
+
+\frame{\frametitle{Introduction}
+  Computational simulation has been an important tool for investigating physical systems involving plasmas since the late 1960s~\cite{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}.
+
+  \vspace{\baselineskip}
+  Since then\dots
+  \begin{itemize}
+    \item We have drastically increased our computational capabilities
+    \item This increased computation has led to increasingly complex models
+    \begin{itemize}
+      \item In terms of the physics that is resolved by the models
+      \item and the size of the domains of the models themselves
+    \end{itemize}
+  \end{itemize}
+}
+
+
+\frame{\frametitle{General Approaches to Plasma Modeling}
+  The simulation of plasma phenomena now typically falls into two categories~\cite{alves_non_equilibrium_plasmas}.
+
+  \vspace{\baselineskip}
+
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\tabcolsep}{10pt}
+
+  \begin{tabular}{p{0.45\textwidth}|p{0.45\textwidth}}
+
+  \centering\textbf{Continuum Modeling} &
+  \centering\arraybackslash\textbf{Kinetic Modeling} \\
+
+  \arrayrulecolor{myblue}\hline
+
+  Resolved in $\vec{x}$,$t$ space.
+  &
+  Resolved in $\vec{x}$,$\vec{v}$,$t$ space. \\[8pt]
+
+  Local thermodynamic equilibrium is assumed.
+  &
+  Non-equilibrium distributions are able to be represented. \\[8pt]
+
+  Typically used for physically large problems, or problems that evolve over long periods of time.
+  &
+  Typically used for problems with extremely small spatial and/or temporal domains.\\
+  
+  \end{tabular}
+
+}
+
+
+\frame{\frametitle{Applications of Continuum Models}
+  \textbf{can possibly include this slide, but I think its best to move on.}
+
+}
+
+
+\frame{\frametitle{The Challenge for Plasma Simulation}
+
+  \begin{figure}[ht]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/gaussian_shock_truth.png}
+      \label{fig:gaussian_source_shock}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+      In plasma simulation, a major challenge is that fundamentally kinetic effects can drive instabilities that are important at macroscopic scales.
+      \begin{itemize}
+        \item Small scale phenomena must be resolved in order to be confident that large scale phenomena are simulated correctly
+        \item 
+      \end{itemize}
+    \end{minipage}
+  \end{figure}
+
+}
+
+
+\frame{\frametitle{The }
+
+
+}
+
+
+
+
+% Existing Plasma Models
+% #########################################################
+\section{Existing Plasma Models}
+
+
+\frame{\frametitle{Continuum Models}
+  As is the case with the modeling of gases, continuum models have become the default approach.
+
+  \vspace{0.5\baselineskip}
+
+  The most common of these models is Magntohydrodynamics (MHD). The derivation of MHD assumes~\cite{brunetti_basics_of_MHD}\dots
+  \begin{itemize}
+    \item perfectly conducting plasma
+    \item isotropic pressure
+    \item zero heat flux
+    \item local thermodynamic equilibrium
+  \end{itemize}
+
+}
+
+
+\frame{\frametitle{Magnetohydrodynamic Equations}
+
+  The MHD equations are 
+
+  \begin{align}
+    \frac{\partial \rho}{\partial t}
+    +\nabla\cdot(\rho\vec{u}) &= 0,
+    \\[6pt]
+    \frac{\partial(\rho\vec{u})}{\partial t}
+    +\nabla\cdot\left[
+    \rho\vec{u}\vec{u}
+    -\frac{\vec{B}\vec{B}}{\mu_0}
+    +\left(p+\frac{|\vec{B}|^2}{2\mu_0}\right)\mathbf{I}
+    \right]
+    &=0,
+    \\[6pt]
+    \frac{\partial\vec{B}}{\partial t}
+    +\nabla\cdot(\vec{B}\vec{u}-\vec{u}\vec{B})
+    &=0,
+    \\[6pt]
+    \frac{\partial e}{\partial t}
+    +\nabla\cdot\left[
+    \vec{u}\left(e+p+\frac{|\vec{B}|^2}{2\mu_0}\right)
+    -\frac{\vec{B}(\vec{u}\cdot\vec{B})}{\mu_0}
+    \right]
+    &=0.
+  \end{align}
+
+}
+
+
+\frame{\frametitle{}
+
+
+}
+
+\frame{\frametitle{\textbf{OVERFLOW}}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{OLD CONTENT}
+
+
 
 % Viscous Burgers Equation
 % ########################
@@ -562,30 +744,14 @@
 
 }
 
+\begin{frame}[allowframebreaks]{References}
 
-% Conclusion
-% #########################################################
-\section{Conclusion}
+  \footnotesize
 
-\frame{\frametitle{Conclusion}
+  \bibliographystyle{aiaa}
+  \bibliography{Ref_RAC1.bib}
 
-  \begin{itemize}
-    \item An adjoint based DA has inherent advantages for parameter estimation of this type
-    \begin{itemize}
-      \item The scheme inherently accounts for model dynamics
-      \item The size of certain jacobians is drastically reduced relative to most 4D-Var schemes
-    \end{itemize}
-    \vspace{0.25\baselineskip}
-    \item The general form of the source term does not need to be known
-    \begin{itemize}
-      \item An orthogonal set of basis functions may be used to approximate the source term
-      \item This basis is able to approximate the source function despite not containing any assumptions about its form
-    \end{itemize}
-    \vspace{0.25\baselineskip}
-    \item Adjoint based DA, especially in the form of an orthogonal basis, seems like it could be a powerful tool to close sets of equations
-  \end{itemize}
-
-}
+\end{frame}
 
 
 \end{document} 

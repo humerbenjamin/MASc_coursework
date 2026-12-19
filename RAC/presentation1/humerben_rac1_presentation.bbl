@@ -1,0 +1,16 @@
+\begin{thebibliography}{1}
+\newcommand{\enquote}[1]{``#1''}
+
+\bibitem{Verboncoeur_particle_simulation_review}
+Verboncoeur, J.~P., \enquote{Particle simulation of plasmas: review and advances,} {\em Plasma Physics and Controlled Fusion\/}, Vol.~47, No.~5A, apr 2005, pp.~A231.
+
+\bibitem{hain_1-5d_MHD}
+Hain, K., \enquote{NUMERICAL SOLUTION FOR 1.5-DIMENSIONAL, TIME-DEPENDENT MAGNETOHYDRODYNAMIC PROBLEMS.} Tech. rep., National Aeronautics and Space Administration, Greenbelt, Md. Goddard Space Flight Center, 10 1967.
+
+\bibitem{alves_non_equilibrium_plasmas}
+Alves, L.~L., Bogaerts, A., Guerra, V., and Turner, M.~M., \enquote{Foundations of modelling of nonequilibrium low-temperature plasmas,} {\em Plasma Sources Science and Technology\/}, Vol.~27, No.~2, feb 2018, pp.~023002.
+
+\bibitem{brunetti_basics_of_MHD}
+Brunetti, D., \enquote{Basics of MHD in Tokamaks,} Tech. Rep. UKAEA-CCFE-RE(25)03, United Kingdom Atomic Energy Authority, 2025.
+
+\end{thebibliography}
