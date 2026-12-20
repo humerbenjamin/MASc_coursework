@@ -1,14 +1,19 @@
 \beamer@sectionintoc {2}{Introduction}{3}{0}{1}
-\beamer@sectionintoc {3}{Existing Plasma Models}{8}{0}{2}
-\beamer@sectionintoc {4}{OLD CONTENT}{12}{0}{3}
-\beamer@subsectionintoc {4}{1}{Viscous Burgers Equation}{12}{0}{3}
-\beamer@subsectionintoc {4}{2}{IBVP of Interest}{13}{0}{3}
-\beamer@sectionintoc {5}{Numerical Solver}{14}{0}{4}
-\beamer@subsectionintoc {5}{1}{High Level Solver Overview}{14}{0}{4}
-\beamer@subsectionintoc {5}{2}{Semi-Discrete Model}{15}{0}{4}
-\beamer@sectionintoc {6}{Data Assimilation}{16}{0}{5}
-\beamer@subsectionintoc {6}{1}{Cost Function}{16}{0}{5}
-\beamer@subsectionintoc {6}{2}{Method of Lagrange Multipliers}{18}{0}{5}
-\beamer@sectionintoc {7}{Results}{19}{0}{6}
-\beamer@subsectionintoc {7}{1}{Data Assimilation with a Known Source Term}{20}{0}{6}
-\beamer@subsectionintoc {7}{2}{Data Assimilation with an Unknown Source Term}{23}{0}{6}
+\beamer@sectionintoc {3}{Existing Plasma Models}{6}{0}{2}
+\beamer@subsectionintoc {3}{1}{Continuum Models}{6}{0}{2}
+\beamer@subsectionintoc {3}{2}{Kinetic Models}{9}{0}{2}
+\beamer@sectionintoc {4}{Scope}{12}{0}{3}
+\beamer@sectionintoc {5}{Data Assimilation}{14}{0}{4}
+\beamer@sectionintoc {6}{OLD CONTENT}{17}{0}{5}
+\beamer@sectionintoc {7}{Preliminary Study of Data Assimilation}{17}{0}{6}
+\beamer@subsectionintoc {7}{1}{Viscous Burgers Equation IBVP}{17}{0}{6}
+\beamer@subsectionintoc {7}{2}{High Level Solver Overview}{18}{0}{6}
+\beamer@subsectionintoc {7}{3}{Semi-Discrete Model}{19}{0}{6}
+\beamer@subsectionintoc {7}{4}{Cost Function}{20}{0}{6}
+\beamer@subsectionintoc {7}{5}{Method of Lagrange Multipliers}{22}{0}{6}
+\beamer@sectionintoc {8}{Results}{23}{0}{7}
+\beamer@subsectionintoc {8}{1}{Data Assimilation with a Known Source Term}{24}{0}{7}
+\beamer@subsectionintoc {8}{2}{Data Assimilation with an Unknown Source Term}{27}{0}{7}
+\beamer@sectionintoc {9}{Thesis Planning}{32}{0}{8}
+\beamer@subsectionintoc {9}{1}{Progress to Date}{32}{0}{8}
+\beamer@subsectionintoc {9}{2}{Future Work}{33}{0}{8}

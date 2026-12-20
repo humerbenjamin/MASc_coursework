@@ -17,7 +17,7 @@
 %\usecolortheme{lily}
 % color themes: albatross, beaver, beetle, crane, default, dolphin, dov, fly, lily, orchid, rose, seagull, seahorse, sidebartab, structure, whale, wolverine
 
-%\usefonttheme{serif}
+% \usefonttheme{serif}
 % font themes: default, professionalfonts, serif, structurebold, structureitalicserif, structuresmallcapsserif
 
 % pdf is displayed in full screen mode automatically
@@ -133,7 +133,7 @@
 }
 
 
-\frame{\frametitle{General Approaches to Plasma Modeling}
+\frame{\frametitle{Approaches to Plasma Modeling}
   The simulation of plasma phenomena now typically falls into two categories~\cite{alves_non_equilibrium_plasmas}.
 
   \vspace{\baselineskip}
@@ -143,30 +143,24 @@
 
   \begin{tabular}{p{0.45\textwidth}|p{0.45\textwidth}}
 
-  \centering\textbf{Continuum Modeling} &
-  \centering\arraybackslash\textbf{Kinetic Modeling} \\
+    \centering\textbf{Continuum Modeling} &
+    \centering\arraybackslash\textbf{Kinetic Modeling} \\
 
-  \arrayrulecolor{myblue}\hline
+    \arrayrulecolor{myblue}\hline
 
-  Resolved in $\vec{x}$,$t$ space.
-  &
-  Resolved in $\vec{x}$,$\vec{v}$,$t$ space. \\[8pt]
+    Resolved in $\vec{x}$,$t$ space.
+    &
+    Resolved in $\vec{x}$,$\vec{v}$,$t$ space. \\[8pt]
 
-  Local thermodynamic equilibrium is assumed.
-  &
-  Non-equilibrium distributions are able to be represented. \\[8pt]
+    Local thermodynamic equilibrium is assumed.
+    &
+    Non-equilibrium distributions are able to be represented. \\[8pt]
 
-  Typically used for physically large problems, or problems that evolve over long periods of time.
-  &
-  Typically used for problems with extremely small spatial and/or temporal domains.\\
+    Typically used for physically large problems, or problems that evolve over long periods of time.
+    &
+    Typically used for problems with extremely small spatial and/or temporal domains.\\
   
   \end{tabular}
-
-}
-
-
-\frame{\frametitle{Applications of Continuum Models}
-  \textbf{can possibly include this slide, but I think its best to move on.}
 
 }
 
@@ -193,12 +187,6 @@
 }
 
 
-\frame{\frametitle{The }
-
-
-}
-
-
 
 
 % Existing Plasma Models
@@ -206,12 +194,17 @@
 \section{Existing Plasma Models}
 
 
+% Continuum models
+% ################
+\subsection{Continuum Models}
+
+
 \frame{\frametitle{Continuum Models}
   As is the case with the modeling of gases, continuum models have become the default approach.
 
   \vspace{0.5\baselineskip}
 
-  The most common of these models is Magntohydrodynamics (MHD). The derivation of MHD assumes~\cite{brunetti_basics_of_MHD}\dots
+  The most common of these models is Magntohydrodynamics (MHD). The derivation of Ideal MHD assumes~\cite{brunetti_basics_of_MHD}\dots
   \begin{itemize}
     \item perfectly conducting plasma
     \item isotropic pressure
@@ -219,48 +212,269 @@
     \item local thermodynamic equilibrium
   \end{itemize}
 
+  \vspace{0.5\baselineskip}
+
+  There are also extensions of MHD that attempt to account for its modeling limitations.
 }
 
 
-\frame{\frametitle{Magnetohydrodynamic Equations}
 
-  The MHD equations are 
+% \frame{\frametitle{The Ideal Magnetohydrodynamic Equations}
+%   \begin{subequations}\label{eq:ideal_mhd}
+%     \begin{align}
+%       \frac{\partial \rho}{\partial t}
+%       +\frac{\partial}{\partial x_j}(\rho u_j)
+%       &= 0,
+%       \\[6pt]
+%       \frac{\partial(\rho u_i)}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       \left[
+%         \rho u_i u_j
+%         -\frac{B_i B_j}{\mu_0}
+%         +\left(p+\frac{B_k B_k}{2\mu_0}\right)\delta_{ij}
+%       \right]
+%       &= 0,
+%       \\[6pt]
+%       \frac{\partial B_i}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       (B_i u_j-u_i B_j)
+%       &= 0,
+%       \\[6pt]
+%       \frac{\partial e}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       \left[
+%         u_j\left(e+p+\frac{B_k B_k}{2\mu_0}\right)
+%         -\frac{B_j u_k B_k}{\mu_0}
+%       \right]
+%       &= 0.
+%     \end{align}
+%   \end{subequations}
 
-  \begin{align}
-    \frac{\partial \rho}{\partial t}
-    +\nabla\cdot(\rho\vec{u}) &= 0,
-    \\[6pt]
-    \frac{\partial(\rho\vec{u})}{\partial t}
-    +\nabla\cdot\left[
-    \rho\vec{u}\vec{u}
-    -\frac{\vec{B}\vec{B}}{\mu_0}
-    +\left(p+\frac{|\vec{B}|^2}{2\mu_0}\right)\mathbf{I}
-    \right]
-    &=0,
-    \\[6pt]
-    \frac{\partial\vec{B}}{\partial t}
-    +\nabla\cdot(\vec{B}\vec{u}-\vec{u}\vec{B})
-    &=0,
-    \\[6pt]
-    \frac{\partial e}{\partial t}
-    +\nabla\cdot\left[
-    \vec{u}\left(e+p+\frac{|\vec{B}|^2}{2\mu_0}\right)
-    -\frac{\vec{B}(\vec{u}\cdot\vec{B})}{\mu_0}
-    \right]
-    &=0.
-  \end{align}
+% }
+
+% \frame{\frametitle{The Resistive Magnetohydrodynamic Equations}
+%   \begin{subequations}\label{eq:resistive_mhd}
+%     \begin{align}
+%       \frac{\partial \rho}{\partial t}
+%       +\frac{\partial}{\partial x_j}(\rho u_j)
+%       = 0&,
+%       \\[6pt]
+%       \frac{\partial(\rho u_i)}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       \left[
+%         \rho u_i u_j
+%         -\frac{B_i B_j}{\mu_0}
+%         +\left(p+\frac{B_k B_k}{2\mu_0}\right)\delta_{ij}
+%       \right]
+%       = 0&,
+%       \\[6pt]
+%       \frac{\partial B_i}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       (B_i u_j-u_i B_j)
+%       =
+%       \underbrace{
+%       \frac{\eta}{\mu_0}
+%       \frac{\partial^2 B_i}{\partial x_j\partial x_j}
+%       }_{\text{Resistive diffusion}}&,
+%       \\[6pt]
+%       \frac{\partial e}{\partial t}
+%       +\frac{\partial}{\partial x_j}
+%       \left[
+%         u_j\left(e+p+\frac{B_k B_k}{2\mu_0}\right)
+%         -\frac{B_j u_k B_k}{\mu_0}
+%       \right]
+%       = 0&.
+%     \end{align}
+%   \end{subequations}
+% }
+
+
+\frame{\frametitle{The Magnetohydrodynamic Equations}
+  \begin{subequations}\label{eq:mhd}
+    \begin{align}
+      \frac{\partial \rho}{\partial t}
+      +\frac{\partial}{\partial x_j}(\rho u_j)
+      = 0&,
+      \\[6pt]
+      \frac{\partial(\rho u_i)}{\partial t}
+      +\frac{\partial}{\partial x_j}
+      \left[
+        \rho u_i u_j
+        -\frac{B_i B_j}{\mu_0}
+        +\left(p+\frac{B_k B_k}{2\mu_0}\right)\delta_{ij}
+      \right]
+      = 0&,
+      \\[6pt]
+      \begin{aligned}
+        \frac{\partial B_i}{\partial t}
+        +\frac{\partial}{\partial x_j}(B_i u_j-u_i B_j)
+        &= \\[6pt]
+        \quad
+        \underbrace{
+          \frac{1}{\mu_0 ne}
+          \frac{\partial}{\partial x_j}
+          (B_i J_j-J_i B_j)
+        }_{\text{Hall term}}
+        &+
+        \underbrace{
+          \frac{\eta}{\mu_0}
+          \frac{\partial^2 B_i}{\partial x_j\partial x_j}
+        }_{\text{Resistive diffusion}}\,,
+      \end{aligned}
+      \\[6pt]
+      \frac{\partial e}{\partial t}
+      +\frac{\partial}{\partial x_j}
+      \left[
+        u_j\left(e+p+\frac{B_k B_k}{2\mu_0}\right)
+        -\frac{B_j u_k B_k}{\mu_0}
+      \right]
+      = 0&.
+    \end{align}
+  \end{subequations}
+}
+
+\frame{\frametitle{Defficiencies of Continuum Models}
+  Many plasmas that we wish to simulate are so called \textit{weakly collisional plasmas}~\cite{schekochihin_weakly_collisional_plasmas}.
+  
+  \vspace{0.5\baselineskip}
+  \begin{itemize}
+    \item Astrophysical plasmas
+    \begin{itemize}
+      \item Solar wind~\cite{gombosi_solar_wind}
+      \item Intracluster medium~\cite{schekochihin_weakly_collisional_plasmas}
+      \item Planetary and stellar magnetospheres~\cite{borovsky_magnetosphere}
+    \end{itemize}
+    \item Fusion plasmas
+    \begin{itemize}
+      \item Tokamak and stellarator core regions~\cite{brunetti_basics_of_MHD}
+      \item Energetic alpha particles formed from the D-T fusion process
+    \end{itemize}
+  \end{itemize}
+
+  \vspace{0.5\baselineskip}
+  To properly resolve these phenomena, we need to simulate non-LTE effects.
+
+}
+
+% Kinetic models
+% ##############
+\subsection{Kinetic Models}
+
+
+\frame{\frametitle{Kinetic Models}
+  Kinetic models are different approaches for modeling the evolution of the number density function (NDF) $\mathcal{F}(\vec{x},\vec{v},t)$.
+
+  \begin{equation}\label{eq:vlasov}
+    \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\underbrace{\frac{\delta \mathcal{F}_s}{\delta t}}_{\text{collisional term}}
+  \end{equation}
+
+  Equation~(\ref{eq:vlasov}) is Vlasov's equation is a generalized form with a collision term included.
+  
+  \vspace{\baselineskip}
+  Typically $\delta \mathcal{F}_s/\delta t = 0$ in Vlasov's equation.
+}
+
+
+\frame{\frametitle{Particle in Cell Models}
+  Particle in cell methods discretize the NDF in $\vec{x}$, $\vec{v}$, $t$ space by tracking a set of representative particles~\cite{Verboncoeur_particle_simulation_review,alves_non_equilibrium_plasmas}. The algorithm proceeds in the following stages:
+
+  \vspace{0.5\baselineskip}
+  \begin{enumerate}
+    \item Particles are seeded throughout the domain
+    \item Electric and magnetic fields are calculated on a grid based on the particles' distributions in $\vec{v}$, $\vec{x}$
+    \item The particles are moved forward one step in time based on the imposed electric and magnetic fields
+    \item The system state is recalculated before the next timestep
+    \begin{itemize}
+      \item Electric and magnetic fields are recalculated
+      \item Collisions are assigned as in a Direct Simulation Monte Carlo approach if $\delta \mathcal{F} / \delta t \neq 0$
+    \end{itemize}
+    \item Repeat steps 3 and 4 until the simulation is complete.
+  \end{enumerate}
+
 
 }
 
 
-\frame{\frametitle{}
+\frame{\frametitle{The Drawback of Particle in Cell Methods}
+  The drawback of particle in cell methods is computational cost.
 
+  \vspace{0.5\baselineskip}
+  Provided there are enough representative particles for a proper statistical representation, we can capture effectively all of the physics that drives the evolution of macroscopic quantities.
+
+  \vspace{0.5\baselineskip}
+  In exchange for that level of physical resolution, we have been required to discretize our problem in 7-D phase space rather than 4-D phase space.
+
+  \vspace{0.5\baselineskip}
+  Moment methods provide a framework for reducing the dimensionalty of kinetic approaches back to a 4-D phase space, while allowing us to choose exactly which macroscopic moments drive the evolution of our system.
+}
+
+
+% Scope of Thesis Project
+% #########################################################
+\section{Scope}
+
+
+\frame{\frametitle{Scope of This Thesis Project}
+  This thesis will develop an adjoint-based data assimilation (DA) algorithm for parameter estimation in multi-moment, multi-fluid plasma models.
+  
+  \vspace{0.25\baselineskip}
+  \begin{itemize}
+    \item A 10-moment or 5-moment model will describe each plasma species (electrons and ions)
+    \item A Godunov-type finite-volume scheme will be used to solve the resulting hyperbolic moment equations
+    \item In place of the typical assumption of zero heat flux, the heat flux tensor will be approximated using a fluid like heat flux closure
+    \begin{itemize}
+      \item Landau-fluid closure~\cite{lautenbach_landau_type_closure_parameters}
+      \item Padé-based closure approximations~\cite{Hunana_pade_landau_closures}
+    \end{itemize}
+  \end{itemize}
+
+  \vspace{0.25\baselineskip}
+  DA will be used to estimate the parameters of these closure terms.
+}
+
+
+\frame{\frametitle{Novel Aspects of the Thesis Project}
+  The specific way in which DA is going to be applied is novel in multiple ways.
+
+  \vspace{\baselineskip}
+  \begin{enumerate}
+    \item Adjoint-based DA has not been applied to the estimation of closure parameters in moment hierarchies.
+    \begin{itemize}
+      \item Direct estimation of moment parameters
+      \item Sequential modification of the solution state through the use of forcing terms~\cite{lu_moment_recovery_with_da}
+    \end{itemize}
+    
+    \vspace{\baselineskip}
+    \item 
+  \end{enumerate}
 
 }
+
+% Data Assimilation
+% #########################################################
+\section{Data Assimilation}
+
+\frame{\frametitle{Data Assimilation for the Estimation of Initial Conditions}
+  \begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figs/4dvar_initial_condition_variation.png}
+  \end{figure}
+}
+
+\frame{\frametitle{Data Assimilation for the Estimation of Parameters}
+  \begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figs/4dvar_parameter_variation.png}
+  \end{figure}
+}
+
 
 \frame{\frametitle{\textbf{OVERFLOW}}
-
+First, to the best of the author's knowledge, adjoint-based DA has not previously been applied to the estimation of closure parameters in moment hierarchies. The application of DA to moment hierarchies has been limited to direct estimation of moment parameters or sequential modification of solution states through forcing terms~\cite{lu_moment_recovery_with_da}.
 }
+
+
+
 
 
 
@@ -292,57 +506,39 @@
 
 
 
+\section{Preliminary Study of Data Assimilation}
+
 % Viscous Burgers Equation
 % ########################
-\subsection{Viscous Burgers Equation}
+\subsection{Viscous Burgers Equation IBVP}
 
 \frame{\frametitle{Viscous Burgers Equation}
 
   Viscous Burgers equation (VBE) is a non-linear PDE.
   \vspace{\baselineskip}
-  \begin{equation}\label{eq:intro:viscous_burgers}
+  \begin{equation}\label{eq:viscous_burgers}
     \frac{\partial}{\partial t}u + \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)=S(u,x,t;\mathbf{k})
   \end{equation}
-  \vspace{\baselineskip}
 
+  \vspace{0.5\baselineskip}
+  The specific IBVP of Equation~(\ref{eq:viscous_burgers}) which will be studied is\dots
   \begin{itemize}
-    \item VBE has been written above in its most general form
-    \item This form includes a source term $S$
-    \item It is explicitly stated that $S$ is parametrized in terms of some set of variables represented by the vector $\mathbf{k}$
-  \end{itemize}
-
-}
-
-% IBVP of Interest
-% ########################
-\subsection{IBVP of Interest}
-
-\frame{\frametitle{Initial and Boundary Value Problem}
-  The initial and boundary value problem (IBVP) is the following case of equation \ref{eq:intro:viscous_burgers}.
-  
-  \vspace{\baselineskip}
-  \begin{itemize}
-    \item the PDE is defined on the interval $(a,b)$
+    \item defined on the interval $(a,b)$
     \item constant dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
     \item an initial condition $u(x,0)=u_0(x)$ is imposed on $x\in[a,b]$
   \end{itemize}
 
-  
-
 }
 
 
-% Numerical Solver
-% #########################################################
-\section{Numerical Solver}
 
 % High Level Solver Overview
 % ##########################
 \subsection{High Level Solver Overview}
 
 \frame{\frametitle{Solver Overview}
-  Equation \ref{eq:intro:viscous_burgers} can be rewritten as
-  \begin{equation}\label{eq:numerical_solver:burgers_rearranged}
+  Equation~\ref{eq:viscous_burgers} can be rewritten as
+  \begin{equation}\label{eq:burgers_rearranged}
         \frac{\partial u}{\partial t} = S(u,x,t;\mathbf{k}) - \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)
   \end{equation}
 
@@ -436,10 +632,6 @@
 
 % }
 
-
-% Data Assimilation
-% #########################################################
-\section{Data Assimilation}
 
 
 % Cost Function
@@ -743,6 +935,93 @@
   \end{figure}
 
 }
+
+
+% Thesis Planning and Timeline
+% #########################################################
+\section{Thesis Planning}\label{app:prog_summary}
+
+
+% Progress to date
+% ################
+\subsection{Progress to Date}\label{app:prog_summary:done}
+
+\frame{\frametitle{Progress to Date}
+
+  \begin{tabular}{|p{0.14\textwidth}|p{0.86\textwidth}|}
+    \hline
+    Date & Task Completed \\
+    \hline\hline
+    Nov. 2026 & Detailed read of Jose Arnal's PhD thesis (variational DA applied to MHD). \\
+    \hline
+    Dec. 2026 & AER1301: Moment Methods and Kinetic Theory completed. \\
+    \hline
+    Dec. 2026 & PHY2506: Data Assimilation completed. \\
+    \hline
+    Dec. 2026 & Implemented and designed an adjoint based parameter optimization scheme for a simple nonlinear PDE (viscous Burgers equation). \\
+    \hline
+    Ongoing & Review of existing literature, specifically in relation to the closure of moment methods for plasmas. \\
+
+    \hline
+  \end{tabular}
+}
+
+
+% Future Work
+% ###########
+\subsection{Future Work}\label{app:prog_summary:future_work}
+
+
+\frame{\frametitle{Future Work}
+  \begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+    \hline
+    Date & Task to be Completed\\
+    \hline\hline
+    Jan. 2027 & Software plan for 1-D multi-moment code with DA. \\
+    \hline
+    Feb. 2027 & Implemented 1-D solver and adjoint calculation. \\
+    \hline
+    Mar. 2027 & Benchmarked 1-D solver and variational DA against PIC cases (2-stream instability, Landau damping, bump-on-tail instability). \\
+    \hline
+    Apr. 2027 & AER1319: Finite Volume Methods for CFD completed. \\
+    \hline
+    Apr. 2027 & AER1415: Optimization completed. \\
+    \hline
+    Apr. 2027 & AER1418: Variational Methods for Partial Differential Equations completed. \\
+    \hline
+  \end{tabular}
+}
+
+\frame{\frametitle{Future Work}
+  \begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+    \hline
+    Date & Task to be Completed\\
+    \hline\hline
+    Jun. 2027 & Fully coupled 2-D moment models implemented in CFFC. \\
+    \hline
+    Sep. 2027 & Adjoint completed and fully benchmarked for at least one closure formulation. \\
+    \hline
+    Jan. 2028 & Adjoints completed and benchmarked for all closure formulations. \\
+    \hline
+    Mar. 2028 & Development finished, closure comparison cases running and writing beginning. \\
+    \hline
+    May. 2028 & DMS and thesis submission. \\
+    \hline
+    Jun. 2028 & Overflow time, along with Jul.\ and Aug.\ to ensure that there is a buffer of additional time to finish by Sep. 2028 when some piece of the process takes longer than expected. \\
+    
+    \hline
+  \end{tabular}
+}
+
+
+\frame{\frametitle{Conclusion}
+  \textbf{WRITE CONCLUSION!}
+}
+
+
+% References
+% #########################################################
+\section*{References}
 
 \begin{frame}[allowframebreaks]{References}
 
