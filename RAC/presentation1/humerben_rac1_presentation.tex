@@ -440,25 +440,98 @@
   \begin{enumerate}
     \item Adjoint-based DA has not been applied to the estimation of closure parameters in moment hierarchies.
     \begin{itemize}
-      \item Direct estimation of moment parameters
+      \item Direct estimation of moment parameters~\cite{lu_moment_recovery_with_da}
       \item Sequential modification of the solution state through the use of forcing terms~\cite{lu_moment_recovery_with_da}
     \end{itemize}
     
-    \vspace{\baselineskip}
-    \item 
+    \vspace{0.5\baselineskip}
+    \item Parameter estimation in plasma simulations have been posed in a bayesian framework~\cite{stefano_bayesian_MAP_of_turbulence}
+    \begin{itemize}
+      \item The related cost function has never been minimized using an adjoint-based DA approach
+      \item One exception is the design of stellarators, where machine design variables are optimized using adjoint-based methods
+    \end{itemize}
   \end{enumerate}
 
 }
 
+% Theory
+% #########################################################
+\section{Theory}
+
+\frame{\frametitle{The Modeling of Plasmas}
+  The evolution of a system involving plasma is strongly influenced by the electromagnetic fields $E_i$ and $B_i$.
+
+  \vspace{0.5\baselineskip}
+  As a result, our plasma models need to contain the following\dots
+  \begin{enumerate}
+    \item Equations for relating the macroscopic quantities of interest to each other
+    \begin{itemize}
+      \item Continuity, momentum, and energy equations (MHD)
+      \item Vlasov's equation for the NDF (Kinetic)
+      \item Moment equations (Moment)
+    \end{itemize}
+    \item Equations that take the macroscopic quantities and then generate the electromagnetic fields
+    \begin{itemize}
+      \item In a self-consistent way with the equations for macroscopic quantities
+    \end{itemize}
+    \item Some way of enforcing $\partial B_i / \partial x_i = 0$.
+  \end{enumerate}
+}
+
+
+% Moment methods
+% ##############
+\subsection{Moment Methods}
+
+\frame{\frametitle{Moment Methods for Plasmas}
+  By multiplying Equation~(\ref{eq:vlasov}) by some weight function $V(c_i)$ and then integrating over velocity space, we can derive the following\dots
+
+  \vspace{\baselineskip}
+  \begin{equation}\label{eq:theory:moment:vlasov_moment_n}
+    \begin{aligned}
+      \frac{\partial}{\partial t}m_s\left<V(v_i)\mathcal{F}_s\right> +
+      \frac{\partial}{\partial x_i} m_s\left<v_{s,i} V(v_{j}) \mathcal{F}_s\right> -& \\
+      \left<m_s\mathcal{F}_s \frac{\partial}{\partial v_i}\left[V(v_l)\left(\frac{q_s}{m_s}E_i + \epsilon_{ijk}v_{s,j} B_k\right)\right]\right>
+      =& m_s\left<V(v_i)\frac{\delta \mathcal{F}_s}{\delta t}\right>
+    \end{aligned}
+  \end{equation}
+}
+
+% Coupling of the Moment Descriptions to Electromagnetics
+% #######################################################
+\subsection{Coupling of the Moment Descriptions to Electromagnetics}
+
+
+
+
+
+\frame{\frametitle{\textbf{OVERFLOW}}
+
+}
+
+
+
+
+
+
+
+
+
 % Data Assimilation
 % #########################################################
 \section{Data Assimilation}
+
+
 
 \frame{\frametitle{Data Assimilation for the Estimation of Initial Conditions}
   \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{figs/4dvar_initial_condition_variation.png}
   \end{figure}
+}
+
+\frame{\frametitle{The Bayesian Interpretation of Data Assimilation}
+
 }
 
 \frame{\frametitle{Data Assimilation for the Estimation of Parameters}
@@ -469,9 +542,9 @@
 }
 
 
-\frame{\frametitle{\textbf{OVERFLOW}}
-First, to the best of the author's knowledge, adjoint-based DA has not previously been applied to the estimation of closure parameters in moment hierarchies. The application of DA to moment hierarchies has been limited to direct estimation of moment parameters or sequential modification of solution states through forcing terms~\cite{lu_moment_recovery_with_da}.
-}
+
+
+
 
 
 

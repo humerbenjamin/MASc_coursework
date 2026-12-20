@@ -31,4 +31,7 @@ Hunana, P., Tenerani, A., Zank, G.~P., Goldstein, M.~L., Webb, G.~M., Khomenko, 
 \bibitem{lu_moment_recovery_with_da}
 Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation for hydrodynamics: Consistent discretization and application to moment recovery,} {\em Journal of Computational Physics\/}, Vol.~538, 2025, pp.~114199.
 
+\bibitem{stefano_bayesian_MAP_of_turbulence}
+Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
+
 \end{thebibliography}
