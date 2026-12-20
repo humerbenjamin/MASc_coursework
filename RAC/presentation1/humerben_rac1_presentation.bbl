@@ -34,4 +34,7 @@ Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation 
 \bibitem{stefano_bayesian_MAP_of_turbulence}
 Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
 
+\bibitem{quasi_neutral_field_formulations}
+Crestetto, A., Deluzet, F., and Doyen, D., \enquote{Bridging kinetic plasma descriptions and single-fluid models,} {\em Journal of Plasma Physics\/}, Vol.~86, No.~5, 2020, pp.~825860501.
+
 \end{thebibliography}

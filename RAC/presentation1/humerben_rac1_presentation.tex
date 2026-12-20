@@ -75,6 +75,7 @@
 % include packages
 \usepackage{multicol}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{epsfig}
 \usepackage{graphicx}
 \usepackage[all,knot]{xy}
@@ -89,6 +90,8 @@
 \usepackage{wrapfig}
 \usepackage{array}
 \usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{bm}
 
 \title[RAC Presentation 1\hspace{2em}\insertframenumber/\inserttotalframenumber]{Development of an Adjoint-Based Data Assimilation Approach for Parameter Estimation in Multi-Fluid Multi-Moment Plasma Models}
 \subtitle{Research Assessment Committee Presentation 1}
@@ -191,12 +194,12 @@
 
 % Existing Plasma Models
 % #########################################################
-\section{Existing Plasma Models}
+\section{Existing Models}
 
 
 % Continuum models
 % ################
-\subsection{Continuum Models}
+\subsection{Continuum Models for Plasmas}
 
 
 \frame{\frametitle{Continuum Models}
@@ -358,7 +361,7 @@
 
 % Kinetic models
 % ##############
-\subsection{Kinetic Models}
+\subsection{Kinetic Models for Plasmas}
 
 
 \frame{\frametitle{Kinetic Models}
@@ -484,32 +487,234 @@
 \subsection{Moment Methods}
 
 \frame{\frametitle{Moment Methods for Plasmas}
-  By multiplying Equation~(\ref{eq:vlasov}) by some weight function $V(c_i)$ and then integrating over velocity space, we can derive the following\dots
+  By multiplying Equation~(\ref{eq:vlasov}) by some weight function $V_s(v_i)$ and then integrating over velocity space, one can derive
 
-  \vspace{\baselineskip}
-  \begin{equation}\label{eq:theory:moment:vlasov_moment_n}
+  \begin{equation}\label{eq:vlasov_moment_n}
     \begin{aligned}
-      \frac{\partial}{\partial t}m_s\left<V(v_i)\mathcal{F}_s\right> +
-      \frac{\partial}{\partial x_i} m_s\left<v_{s,i} V(v_{j}) \mathcal{F}_s\right> -& \\
-      \left<m_s\mathcal{F}_s \frac{\partial}{\partial v_i}\left[V(v_l)\left(\frac{q_s}{m_s}E_i + \epsilon_{ijk}v_{s,j} B_k\right)\right]\right>
-      =& m_s\left<V(v_i)\frac{\delta \mathcal{F}_s}{\delta t}\right>
+      &\frac{\partial}{\partial t}
+      \underbrace{m_s\left\langle V_s(v_i)\mathcal{F}_s\right\rangle}_{\text{$n^\text{th}$ moment}}
+      +\frac{\partial}{\partial x_i}
+      \underbrace{m_s\left\langle v_{s,i}V_s(v_j)\mathcal{F}_s\right\rangle}_{\text{$n^\text{th}$ moment flux}}
+      \\[4pt]
+      &\quad -
+      \underbrace{m_s\left\langle
+        \mathcal{F}_s\frac{\partial}{\partial v_i}
+        \left[
+          V_s(v_l)\left(
+            \frac{q_s}{m_s}E_i+\epsilon_{ijk}v_{s,j}B_k
+          \right)
+        \right]
+      \right\rangle}_{\text{electromagnetic forcing}}
+      \\[4pt]
+      &\quad =
+      \underbrace{m_s\left\langle
+        V_s(v_i)\frac{\delta\mathcal{F}_s}{\delta t}
+      \right\rangle}_{\text{collisional integral}}\,.
     \end{aligned}
   \end{equation}
+
+  These are the moment equations, so one just needs to specify some set of moments $V_s(v_i)=[\dots]^\mathsf{T}$.
 }
+
+
+\frame{\frametitle{10-Moment Model for Plasmas}
+  To obtain a 10-moment plasma model, one selects the set of monomial weights
+  \begin{equation}\label{eq:10-mom_weights}
+    V_s(v_i) = \left[
+      \underbrace{1\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)},
+      \underbrace{v_{s,i}\vphantom{m_s v_{s,i}v_{s,j}}}_{(3)},
+      \underbrace{v_{s,i}v_{s,j}}_{(6)}
+    \right]\,.
+  \end{equation}
+
+  \vspace{\baselineskip}
+  \begin{itemize}
+    \item 10 moments refers to the number of moments in a 3-D model
+    \item in an equivalent 2-D model, this reduces to 6 moments
+    \item in an equivalent 1-D model, this reduces to 3 moments
+  \end{itemize}
+  
+}
+
+\frame{\frametitle{Adressing the Problem of Closure in a 10-Moment Model}
+  By substituting $V_s = m_s v_{s,i} v_{s,j}$ into Equation~\ref{eq:vlasov_moment_n}, the first two terms become
+  \begin{equation*}
+    \frac{\partial}{\partial t}\underbrace{m_s\left\langle v_{s,i} v_{s,j} \mathcal{F}_s\right\rangle}_{\text{$2^\text{nd}$ order moment quantity}} + 
+    \frac{\partial}{\partial x_i}\underbrace{m_s\left\langle v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right\rangle}_{\text{$3^\text{rd}$ order moment quantity}} + \dots\
+  \end{equation*}
+
+  \vspace{0.5\baselineskip}
+  There is no term in our closure set that relates the quantity
+  \begin{equation}\label{eq:Qijk}
+    Q_{s,ijk}(v_{s,i},v_{s,j},v_{s,k}) = m_s\left\langle v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right\rangle
+  \end{equation}
+  back to the rest of the moments. Typically in a 10-moment model, this quantity is constrained by setting the heat flux tensor $Q_{\text{o},s,ijk}(c_{s,i},c_{s,j},c_{s,k})=0$.
+
+}
+
+\frame{\frametitle{5-Moment Model for Plasmas}
+  To obtain a 5-moment plasma model, one selects the set of monomial weights
+  \begin{equation}\label{eq:5-mom_weights}
+    V_s(v_i) = \left[
+      \underbrace{1\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)},
+      \underbrace{v_{s,i}\vphantom{m_s v_{s,i}v_{s,j}}}_{(3)},
+      \underbrace{v_s^2\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)}
+    \right]\,.
+  \end{equation}
+
+  \vspace{\baselineskip}
+  \begin{itemize}
+    \item 5 moments refers to the number of moments in a 3-D model
+    \item in an equivalent 2-D model, this reduces to 4 moments
+    \item in an equivalent 1-D model, this reduces to 3 moments
+  \end{itemize}
+  
+}
+
+\frame{\frametitle{Adressing the Problem of Closure in a 5-Moment Model}
+  By substituting $V_s = m_s v_s^2$ into Equation~\ref{eq:vlasov_moment_n}, the first two terms become
+  \begin{equation*}
+    \frac{\partial}{\partial t}\underbrace{m_s\left\langle v_s^2\mathcal{F}_s\right\rangle}_{\text{$2^\text{nd}$ order moment quantity}} + 
+    \frac{\partial}{\partial x_i}\underbrace{m_s\left\langle v_{s,i} v_s^2\mathcal{F}_s\right\rangle}_{\text{$3^\text{rd}$ order moment quantity}} + \dots\
+  \end{equation*}
+  
+  \vspace{0.5\baselineskip}
+  There is no term in our closure set that relates the quantity
+  \begin{equation}\label{eq:qi}
+    q_{s,i}(v_{s,i},v_s^2) = m_s\left\langle v_{s,i}v_s^2\mathcal{F}_s\right\rangle
+  \end{equation}
+  back to the rest of the moments. Typically in a 5-moment model, this quantity is constrained by setting the heat flux tensor $q_{\text{o},s,i}(c_{s,i},c_s^2)=0$.
+
+}
+
+% Closing expression for heat flux
+% #######################################################
+\subsection{Description of the Heat Flux Closure}
+
+\frame{\frametitle{The Non-Zero Heat Flux Closure Term}
+  To enable the model to resolve a non-zero heat flux, some non-zero closure for $Q_{\text{o},ijk}$ must be specified.
+
+  \vspace{\baselineskip}
+  The form
+  \begin{equation}\label{eq:landau_closure}
+    \frac{\partial Q_{\mathrm{o},ijk}}{\partial x_k}
+    \approx
+    -\frac{\chi}{k_{s,0}} n_s v_{\mathrm{th},s}
+    \frac{\partial^2 T_{s,ij}}{\partial x_k\partial x_k}
+  \end{equation}
+  will be used as a starting point.
+  
+  \vspace{\baselineskip}
+  Equation~(\ref{eq:vlasov_moment_n}) was formulated using the total velocity, $v_{s,i}$, rather than the random velocity, $c_{s,i}$, \textbf{COMPLETE LATER}.
+
+
+
+}
+
 
 % Coupling of the Moment Descriptions to Electromagnetics
 % #######################################################
 \subsection{Coupling of the Moment Descriptions to Electromagnetics}
 
+\frame{\frametitle{Coupling the Moment Descriptions to Electromagnetics}
+  From the moment transport equations above, one can obtain values for $\rho_s$, $u_{s,i}$, and $P_{ij}$.
 
+  \vspace{0.25\baselineskip}
+  This allows for the calculation of charge and current densities, $\rho_c$, and $J_i$ respectively.
 
+  \vspace{0.25\baselineskip}
+  Why not just use Maxwell's equations? They make the solver slow.
+  \begin{itemize}
+    \item The Debye length $\lambda_{D,e}=\sqrt{\epsilon_0 k_B T_e/n_e e^2}$ must be resolved
+    \begin{itemize}
+      \item $\Delta x \lesssim C \lambda_{D,e}$ restricts the grid spacing
+    \end{itemize}
+    \item The electron plasma oscillations $\omega_{pe}=\sqrt{n_e e^2/\epsilon_0 m_e}$ must be resolved
+    \begin{itemize}
+      \item $\Delta t\lesssim C/\omega_{pe}$ restricts the timestep
+    \end{itemize}
+  \end{itemize}
 
+}
 
-\frame{\frametitle{\textbf{OVERFLOW}}
+\frame{\frametitle{Quasi-Neutral Approximation}
+  Instead, assume quasi-neutrality ($n_e\approx n_i$ in a singly ionized plasma) and neglect the displacement current in Ampère's law~\cite{quasi_neutral_field_formulations}.
+
+  \vspace{0.25\baselineskip}
+  \begin{equation}\label{eq:quasi_neutral_J}
+    J_i = \frac{1}{\mu_0}\epsilon_{ijk} \frac{\partial B_k}{\partial x_j} = e n_i(u_{i,i}-u_{e,i}).
+  \end{equation}
+
+  \vspace{0.25\baselineskip}
+  \begin{equation}\label{eq:quasi_neutral_dBdt}
+    \frac{\partial B_i}{\partial t} = -\epsilon_{ijk}\frac{\partial E_k}{\partial x_j}
+  \end{equation}
+
+  \vspace{0.25\baselineskip}
+  \begin{equation}\label{eq:theory:moment:quasi_neutral_E}
+    E_i =-\epsilon_{ijk}u_{e,j}B_k-\frac{1}{e n_e}\frac{\partial P_{e,ij}}{\partial x_j}-\frac{m_e}{e}
+    \left(\frac{\partial u_{e,i}}{\partial t}+u_{e,j}\frac{\partial u_{e,i}}{\partial x_j}\right)
+  \end{equation}
 
 }
 
 
+\frame{\frametitle{Phenomena to be Modeled}
+
+    \begin{table}
+        \centering
+        \small
+        \renewcommand{\arraystretch}{1.5}
+        \setlength{\tabcolsep}{4pt}
+        \setlength{\arrayrulewidth}{0.8pt}
+        \arrayrulecolor{myblue}
+
+        \newcommand{\yes}{\textcolor{darkgreen}{\ensuremath{\checkmark}}}
+        \newcommand{\partialyes}{\textcolor{orange}{\ensuremath{\triangle}}}
+        \newcommand{\no}{\textcolor{darkred}{\ensuremath{\times}}}
+
+        \begin{tabularx}{\textwidth}{
+            l|*{3}{>{\centering\arraybackslash}X}
+        }
+
+            \textcolor{myblue}{\textbf{Model}}
+            &
+            \textcolor{myblue}{\textbf{Magnetic Reconnection}}
+            &
+            \textcolor{myblue}{\textbf{Kinetic-Scale Turbulence}}
+            &
+            \textcolor{myblue}{\textbf{Landau Damping}}
+            \\ \hline
+
+            Ideal MHD
+            & \no & \no & \no \\
+
+            Hall MHD
+            & \partialyes & \partialyes & \no \\
+
+            5-Moment
+            & \partialyes & \partialyes & \no \\
+
+            10-Moment
+            & \yes & \partialyes & \no \\
+
+            10-Moment + HF
+            & \yes & \yes$^*$ & \yes$^*$ \\
+
+        \end{tabularx}
+
+        \vspace{0.3cm}
+
+        {\footnotesize
+            \yes~Captured \qquad
+            \partialyes~Partially captured \qquad
+            \no~Not captured
+            \\[3pt]
+            $^*$Dependent on the heat-flux closure.
+        }
+
+    \end{table}
+}
 
 
 
@@ -522,6 +727,27 @@
 \section{Data Assimilation}
 
 
+\frame{\frametitle{Adjoint-Based Data Assimilation}
+  Typically, DA is thought to be asking the question:
+  \textit{How do we make our simulation best agree with some set of observations?}
+    \begin{itemize}
+      \item minimization of error for some \textit{analysis}
+    \end{itemize}
+
+  \vspace{0.5\baselineskip}
+  I would describe adjoint-based DA as asking the question:
+  \textit{What is the optimal well-posed problem given the restrictions one faces for existance and uniqueness of solutions to an initial and boundary value problem?}
+    \begin{itemize}
+      \item some decided upon deterministic model $\mathcal{M}$
+      \item a set of observations $\mathbf{d}$
+      \item and sets of variables, $\mathbf{U}_0$, $\mathbf{U}_\Gamma$, and $\mathbf{k}$, which we will group together under one variable $\bm{\mathcal{U}}$, that are responsible for the unique solution
+    \end{itemize}
+}
+
+
+% Data Assimilation for the Estimation of Initial Conditions
+% ##########################################################
+\subsection{Data Assimilation for the Estimation of Initial Conditions}
 
 \frame{\frametitle{Data Assimilation for the Estimation of Initial Conditions}
   \begin{figure}
@@ -531,8 +757,27 @@
 }
 
 \frame{\frametitle{The Bayesian Interpretation of Data Assimilation}
+  Start with a deterministic model where
+  \begin{equation}
+    \mathbf{U}^{n+1}=\mathcal{M}(\mathbf{U}^n) = \mathcal{M}(\mathcal{M}(\mathbf{U}^{n-1}))\,.
+  \end{equation}
 
+  Then we can say that $\mathbf{U}^{n+1}$ is fully determined by the values of $\bm{\mathcal{U}}$ which are imposed in the model.
+
+  \vspace{0.25\baselineskip}
+  We want to know the probability that we have the optimal values for $\bm{\mathcal{U}}$ given our set of observations $\mathbf{d}$. 
+
+  \vspace{0.25\baselineskip}
+  This formulation is not obviously calculable, but we can use Bayes theorem to invert the problem into
+  \begin{equation}\label{eq:bayes_formulation}
+    f(\bm{\mathcal{U}}|\mathbf{d}) \propto f(\mathbf{d}|\bm{\mathcal{U}}) f(\bm{\mathcal{U}})
+  \end{equation}
 }
+
+
+% Data Assimilation for the Estimation of Parameters
+% ##################################################
+\subsection{Data Assimilation for the Estimation of Parameters}
 
 \frame{\frametitle{Data Assimilation for the Estimation of Parameters}
   \begin{figure}
@@ -542,6 +787,85 @@
 }
 
 
+\frame{\frametitle{Bayesian Formulation for Parameter Estimation}
+  In this case, the change in the model trajectory through phase space can be described solely by the change of model parameters $\mathbf{k}$. The bayesian formulation is now
+  \begin{equation}\label{eq:bayes_params}
+    f(\mathbf{k}|\mathbf{d}) \propto f(\mathbf{d}|\mathbf{k}) f(\mathbf{k})\;.
+  \end{equation}
+
+  \vspace{0.5\baselineskip}
+  This formulation is associated with a cost function
+  \begin{equation}\label{eq:parameter_cost_fcn}
+    J(\mathbf{U}, \mathbf{k}) = \frac{1}{2}\sum_{n=1}^{N}\left\|\mathcal{H}(\mathbf{U}^n)-\mathbf{d}^n\right\|_{\Sigma_d^{-1}}^2 + \frac{1}{2}\left\|\mathbf{k}-\tilde{\mathbf{k}}\right\|_{\Sigma_{k}^{-1}}^2\,.
+  \end{equation}
+
+  \vspace{0.5\baselineskip}
+  Additionally, we define the unsteady residual
+  \begin{equation}\label{eq:unsteady_residual}
+    \mathbf{R}^{n+1}=\mathbf{U}^{n+1}-\mathcal{M}(\mathbf{U}^n;\mathbf{k})=\mathbf{0}\,.
+  \end{equation}
+}
+
+
+\frame{\frametitle{Formulation of the Adjoint Equations}
+  We wish to solve the constrained optimization problem
+  \begin{subequations}\label{eq:optimization_problem}
+    \begin{align}
+      \underset{\mathbf{k}}{\arg\min} \quad
+      & J(\mathbf{U},\mathbf{k}) \\
+      \text{subject to} \quad
+      & \mathbf{R} = \mathbf{0},
+    \end{align}
+  \end{subequations}
+
+  Which we can cast into an unconstrained optimization problem using Lagrange multipliers
+  \begin{equation}\label{eq:DA:adjoint:lagrangian}
+    \mathcal{L}(\mathbf{U},\boldsymbol{\lambda};\mathbf{k}) = J(\mathbf{U}) + \sum_{n=0}^{N-1}(\boldsymbol{\lambda}^{n+1})^\mathsf{T} \mathbf{R}^{n+1}(\mathbf{U}^{n+1},\mathbf{U}^n,\mathbf{K})\,.
+  \end{equation}
+}
+
+
+\frame{\frametitle{System of Equations for Adjoint Calculation}
+  By imposing that the Jacobians with respect to the adjoint variables are zero, we can derive the system of equations
+  \begin{subequations}\label{eq:adjoint_system}
+    \begin{align}
+      \mathbf{R}(\mathbf{U}^n,\mathbf{U}^{n-1},\mathbf{k})
+      = \mathbf{0},&
+      \notag \\
+      \forall n \in \{1,\ldots,N\},&
+      \label{eq:adjoint_system:a}
+      \\[6pt]
+      \boldsymbol{\lambda}^N
+      = -\left(\frac{\partial \mathcal{H}^N}
+      {\partial \mathbf{U}^N}\right)^{\mathsf{T}}
+      \left(\boldsymbol{\Sigma}_d^N\right)^{-1}
+      \left(\mathcal{H}^N(\mathbf{U}^N)-\mathbf{d}^N\right),&
+      \label{eq:adjoint_system:b}
+      \\[6pt]
+      \boldsymbol{\lambda}^n
+      = \left(\frac{\partial \mathbf{M}^n}
+      {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+      \boldsymbol{\lambda}^{n+1}
+      - \left(\frac{\partial \mathcal{H}^n}
+      {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+      \left(\boldsymbol{\Sigma}_d^n\right)^{-1}
+      \left(\mathcal{H}^n(\mathbf{U}^n)-\mathbf{d}^n\right),&
+      \notag \\
+      \forall n \in \{1,\ldots,N-1\}\,.&
+      \label{eq:adjoint_system:c}
+    \end{align}
+  \end{subequations}
+}
+
+
+\frame{\frametitle{Calculating the Model Gradient}
+  The system of Equations,~(\ref{eq:adjoint_system:a}),~(\ref{eq:adjoint_system:b}),~(\ref{eq:adjoint_system:c}) can be used to calculate the adjoint variables, and these can be used to calculate the model gradient with
+  \begin{equation}\label{eq:cost_gradient_k}
+    \nabla_\mathbf{k}\mathcal{L}=\nabla_\mathbf{k} J = \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}}) + \sum_{n=0}^{N-1}\left(\frac{\partial \mathcal{M}}{\partial \mathbf{k}}\right)^\mathsf{T}\boldsymbol{\lambda}^{n+1}\,.
+  \end{equation}
+
+  We can then use a numerical optimization approach to minimize the cost function.
+}
 
 
 
@@ -562,15 +886,23 @@
 
 
 
+% Finite Volume Solution Method
+% #########################################################
+\section{Finite Volume Solution Method}
 
+\frame{\frametitle{Finite Volume Solution Method}
+  Equation~(\ref{eq:vlasov_moment_n}) can be written in the form
+  \begin{equation}\label{eq:fv:cons_form_moment_transport}
+    \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,.
+  \end{equation}
+  \begin{itemize}
+    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
+    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
+  \end{itemize}
 
+  \vspace{0.5\baselineskip}
 
-
-
-
-
-
-
+}
 
 
 
@@ -578,8 +910,15 @@
 \section{OLD CONTENT}
 
 
+% Preliminary Study of DA
+% #########################################################
+\section{Preliminary Study of DA}
 
-\section{Preliminary Study of Data Assimilation}
+\frame{\frametitle{}
+
+}
+
+
 
 % Viscous Burgers Equation
 % ########################
