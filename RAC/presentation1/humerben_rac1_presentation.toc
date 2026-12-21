@@ -1,26 +1,8 @@
 \beamer@sectionintoc {2}{Introduction}{3}{0}{1}
-\beamer@sectionintoc {3}{Existing Models}{6}{0}{2}
-\beamer@subsectionintoc {3}{1}{Continuum Models for Plasmas}{6}{0}{2}
-\beamer@subsectionintoc {3}{2}{Kinetic Models for Plasmas}{9}{0}{2}
-\beamer@sectionintoc {4}{Scope}{12}{0}{3}
-\beamer@sectionintoc {5}{Theory}{14}{0}{4}
-\beamer@subsectionintoc {5}{1}{Moment Methods}{15}{0}{4}
-\beamer@subsectionintoc {5}{2}{Description of the Heat Flux Closure}{20}{0}{4}
-\beamer@subsectionintoc {5}{3}{Coupling of the Moment Descriptions to Electromagnetics}{21}{0}{4}
-\beamer@sectionintoc {6}{Data Assimilation}{24}{0}{5}
-\beamer@subsectionintoc {6}{1}{Data Assimilation for the Estimation of Initial Conditions}{25}{0}{5}
-\beamer@subsectionintoc {6}{2}{Data Assimilation for the Estimation of Parameters}{27}{0}{5}
-\beamer@sectionintoc {7}{Finite Volume Solution Method}{32}{0}{6}
-\beamer@sectionintoc {8}{OLD CONTENT}{33}{0}{7}
-\beamer@sectionintoc {9}{Preliminary Study of DA}{33}{0}{8}
-\beamer@subsectionintoc {9}{1}{Viscous Burgers Equation IBVP}{34}{0}{8}
-\beamer@subsectionintoc {9}{2}{High Level Solver Overview}{35}{0}{8}
-\beamer@subsectionintoc {9}{3}{Semi-Discrete Model}{36}{0}{8}
-\beamer@subsectionintoc {9}{4}{Cost Function}{37}{0}{8}
-\beamer@subsectionintoc {9}{5}{Method of Lagrange Multipliers}{39}{0}{8}
-\beamer@sectionintoc {10}{Results}{40}{0}{9}
-\beamer@subsectionintoc {10}{1}{Data Assimilation with a Known Source Term}{41}{0}{9}
-\beamer@subsectionintoc {10}{2}{Data Assimilation with an Unknown Source Term}{44}{0}{9}
-\beamer@sectionintoc {11}{Thesis Planning}{49}{0}{10}
-\beamer@subsectionintoc {11}{1}{Progress to Date}{49}{0}{10}
-\beamer@subsectionintoc {11}{2}{Future Work}{50}{0}{10}
+\beamer@sectionintoc {3}{Existing Plasma Models}{5}{0}{2}
+\beamer@sectionintoc {4}{Scope of this MASc Thesis}{8}{0}{3}
+\beamer@sectionintoc {5}{Plasma Physics Theory}{10}{0}{4}
+\beamer@sectionintoc {6}{Adjoint-Based Data Assimilation}{20}{0}{5}
+\beamer@sectionintoc {7}{Finite Volume Solution Method}{28}{0}{6}
+\beamer@sectionintoc {8}{Preliminary Study of Date Assimilation}{29}{0}{7}
+\beamer@sectionintoc {9}{Thesis Planning and Conclusion}{37}{0}{8}

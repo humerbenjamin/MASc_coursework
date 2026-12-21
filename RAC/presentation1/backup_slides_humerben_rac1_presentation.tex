@@ -1,0 +1,589 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 26/05/2010
+% edited by Bill Lampos
+%
+% Feel free to use (copy) the structure (latex formatting source code)
+% but not the content of this document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[compress,blue]{beamer}
+\usepackage{etex}
+\mode<presentation>
+\beamertemplatenavigationsymbolsempty
+\usetheme{Berlin} % was warsaw
+% other themes: AnnArbor, Antibes, Bergen, Berkeley, Berlin, Boadilla, boxes, CambridgeUS, Copenhagen, Darmstadt, default, Dresden, Frankfurt, Goettingen,
+% Hannover, Ilmenau, JuanLesPins, Luebeck, Madrid, Maloe, Marburg, Montpellier, PaloAlto, Pittsburg, Rochester, Singapore, Szeged, classic
+
+%\usecolortheme{lily}
+% color themes: albatross, beaver, beetle, crane, default, dolphin, dov, fly, lily, orchid, rose, seagull, seahorse, sidebartab, structure, whale, wolverine
+
+% \usefonttheme{serif}
+% font themes: default, professionalfonts, serif, structurebold, structureitalicserif, structuresmallcapsserif
+
+% pdf is displayed in full screen mode automatically
+%\hypersetup{pdfpagemode=FullScreen}
+
+% define your own colours:
+\definecolor{Red}{rgb}{1,0,0}
+\definecolor{Blue}{rgb}{0,0,1}
+\definecolor{Green}{rgb}{0,1,0}
+\definecolor{magenta}{rgb}{1,0,.6}
+\definecolor{lightblue}{rgb}{0,.5,1}
+\definecolor{lightpurple}{rgb}{.6,.4,1}
+\definecolor{gold}{rgb}{.6,.5,0}
+\definecolor{orange}{rgb}{1,0.4,0}
+\definecolor{hotpink}{rgb}{1,0,0.5}
+\definecolor{newcolor2}{rgb}{.5,.3,.5}
+\definecolor{newcolor}{rgb}{0,.3,1}
+\definecolor{newcolor3}{rgb}{1,0,.35}
+\definecolor{darkgreen1}{rgb}{0, .35, 0}
+\definecolor{darkgreen}{rgb}{0, .6, 0}
+\definecolor{darkred}{rgb}{.75,0,0}
+
+\xdefinecolor{olive}{cmyk}{0.64,0,0.95,0.4}
+\xdefinecolor{purpleish}{cmyk}{0.75,0.75,0,0}
+
+% Define custom colours
+% \definecolor{myblue}{RGB}{40,80,130}
+\definecolor{myblue}{RGB}{7,38,93}
+\definecolor{secondaryBlue}{RGB}{124,150,186}
+% \definecolor{mypink}{RGB}{227, 170, 214}
+
+% Set the main presentation colours
+\setbeamercolor{structure}{fg=myblue}
+\setbeamercolor{palette primary}{bg=myblue, fg=white}
+\setbeamercolor{palette secondary}{bg=myblue, fg=white}
+\setbeamercolor{palette tertiary}{bg=myblue, fg=white}
+% \setbeamercolor{palette quaternary}{bg=myblue!55, fg=white}
+
+\setbeamercolor{frametitle}{bg=myblue, fg=white}
+\setbeamercolor{title}{bg=myblue, fg=white}
+
+
+% \usepackage{beamerinnertheme_______}
+% inner themes include circles, default, inmargin, rectangles, rounded
+
+%\usepackage{beamerouterthemesmoothbars}
+% outer themes include default, infolines, miniframes, shadow, sidebar, smoothbars, smoothtree, split, tree
+
+\useoutertheme[subsection=false]{smoothbars}
+
+% to have the same footer on all slides
+%\setbeamertemplate{footline}[text line]{xxx xxx xxx}
+%\setbeamertemplate{footline}[text line]{} % or empty footer
+
+% include packages
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage[all,knot]{xy}
+\xyoption{arc}
+\usepackage{url}
+\usepackage{multimedia}
+\usepackage{hyperref}
+\usepackage[labelformat=empty]{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{bm}
+
+\title[RAC Presentation 1\hspace{2em}\insertframenumber/\inserttotalframenumber]{BCCKUP SLIDES}
+\subtitle{Research Assessment Committee Presentation 1}
+\author{Benjamin Humer}
+\institute{{\tiny Advised by}\\ \vspace{.10cm}Professor Clinton P.T. Groth}
+\date{
+\includegraphics[height=1.2cm]{figs/utias-logo-new.jpg}\\
+\vspace{.15cm}
+{\scriptsize Dec 22, 2026}
+}
+
+
+% Begin Document
+% #########################################################
+\begin{document}
+
+\frame{
+	\titlepage
+}
+
+
+\section{Backup Slides}
+
+\frame{\frametitle{The Magnetohydrodynamic Equations}
+  \begin{subequations}\label{eq:mhd}
+    \begin{align}
+      \frac{\partial \rho}{\partial t}
+      +\frac{\partial}{\partial x_j}(\rho u_j)
+      = 0&,
+      \\[6pt]
+      \frac{\partial(\rho u_i)}{\partial t}
+      +\frac{\partial}{\partial x_j}
+      \left[
+        \rho u_i u_j
+        -\frac{B_i B_j}{\mu_0}
+        +\left(p+\frac{B_k B_k}{2\mu_0}\right)\delta_{ij}
+      \right]
+      = 0&,
+      \\[6pt]
+      \begin{aligned}
+        \frac{\partial B_i}{\partial t}
+        +\frac{\partial}{\partial x_j}(B_i u_j-u_i B_j)
+        &= \\[6pt]
+        \quad
+        \underbrace{
+          \frac{1}{\mu_0 ne}
+          \frac{\partial}{\partial x_j}
+          (B_i J_j-J_i B_j)
+        }_{\text{Hall term}}
+        &+
+        \underbrace{
+          \frac{\eta}{\mu_0}
+          \frac{\partial^2 B_i}{\partial x_j\partial x_j}
+        }_{\text{Resistive diffusion}}\,,
+      \end{aligned}
+      \\[6pt]
+      \frac{\partial e}{\partial t}
+      +\frac{\partial}{\partial x_j}
+      \left[
+        u_j\left(e+p+\frac{B_k B_k}{2\mu_0}\right)
+        -\frac{B_j u_k B_k}{\mu_0}
+      \right]
+      = 0&.
+    \end{align}
+  \end{subequations}
+}
+
+
+\frame{\frametitle{Particle in Cell Models}
+  Particle in cell methods discretize the NDF in $\vec{x}$, $\vec{v}$, $t$ space by tracking a set of representative particles~\cite{Verboncoeur_particle_simulation_review,alves_non_equilibrium_plasmas}. The algorithm proceeds in the following stages:
+
+  \vspace{0.5\baselineskip}
+  \begin{enumerate}
+    \item Particles are seeded throughout the domain
+    \item Electric and magnetic fields are calculated on a grid based on the particles' distributions in $\vec{v}$, $\vec{x}$
+    \item The particles are moved forward one step in time based on the imposed electric and magnetic fields
+    \item The system state is recalculated before the next timestep
+    \begin{itemize}
+      \item Electric and magnetic fields are recalculated
+      \item Collisions are assigned as in a Direct Simulation Monte Carlo approach if $\delta \mathcal{F} / \delta t \neq 0$
+    \end{itemize}
+    \item Repeat steps 3 and 4 until the simulation is complete.
+  \end{enumerate}
+
+
+}
+
+
+\frame{\frametitle{The Drawback of Particle in Cell Methods}
+  The drawback of particle in cell methods is computational cost.
+
+  \vspace{0.5\baselineskip}
+  Provided there are enough representative particles for a proper statistical representation, we can capture effectively all of the physics that drives the evolution of macroscopic quantities.
+
+  \vspace{0.5\baselineskip}
+  In exchange for that level of physical resolution, we have been required to discretize our problem in 7-D phase space rather than 4-D phase space.
+
+  \vspace{0.5\baselineskip}
+  Moment methods provide a framework for reducing the dimensionalty of kinetic approaches back to a 4-D phase space, while allowing us to choose exactly which macroscopic moments drive the evolution of our system.
+}
+
+
+
+% Theory
+% #########################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Finite Volume Solution Method
+% #########################################################
+
+\frame{\frametitle{Finite Volume Solution Method}
+  Equation~(\ref{eq:vlasov_moment_n}) can be written in the form
+  \begin{equation}\label{eq:cons_form_moment_transport}
+    \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,.
+  \end{equation}
+  \begin{itemize}
+    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
+    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
+  \end{itemize}
+
+  \vspace{0.5\baselineskip}
+  The form of Equation~(\ref{eq:cons_form_moment_transport}) lends itself to a Godunov-type finite volume scheme.
+
+  \vspace{0.5\baselineskip}
+  This is a common choice for the moment transport equations~\cite{hakim_godunov_moment_methods,mcdonald_gaussian_moment_closure}.
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Semi-Discrete Model
+% ###################
+\subsection{Semi-Discrete Model}
+
+\frame{\frametitle{Semi-Discrete Model}
+  If we impose that the viscosity is constant in space and time, then a natural discretization of equation \ref{eq:burgers_rearranged} is
+  \begin{equation}
+    L(\mathbf{u},\mathbf{x},t;\mathbf{k}) = S(\mathbf{u},\mathbf{x},t;\mathbf{k}) - (L_\text{conv}(\mathbf{u},\mathbf{x},t) - L_\text{visc}(\mathbf{u},\mathbf{x},t))\,,
+  \end{equation}
+  
+  \begin{itemize}
+    \item $L_\text{conv}$ represents the contribution of the flux term $\frac{\partial}{\partial x} (u^2/2)$
+    \begin{itemize}
+      \item This will be approximated using a Godunov-type finite volume solver.
+    \end{itemize}
+    \item $L_\text{visc}$ represents the contribution of the diffusive term $\nu\frac{\partial^2}{\partial x^2}(u)$
+    \begin{itemize}
+      \item This will be approximated using a second order finite difference approximation.
+    \end{itemize}
+  \end{itemize}
+
+  This is written explicitly because we can see that the only term dependent on our parameters $\mathbf{k}$ is the source term $S(\mathbf{u},\mathbf{x},t;\mathbf{k})$.
+
+}
+
+\frame{\frametitle{Numerical Treatment of the Convective Flux}
+  The convective flux term $\frac{\partial}{\partial x} (u^2/2)$ will be approximated using a Godunov-type finite volume solver.
+
+  \vspace{\baselineskip}
+
+  At cell $i$, we can write the output of our operator $L_i$ as
+  \begin{equation}\label{eq:sdm:Lconv}
+    L_{\text{conv},i}(u_{i-1},u_i,u_{i+1}) = -\frac{F_G(u_i,u_{i+1})-F_G(u_{i-1},u_i)}{\Delta x}
+  \end{equation}
+
+
+  Where $F_G$ denotes the Godunov flux.
+}
+
+\frame{\frametitle{Numerical Treatment of Viscous Diffusion}
+  The viscous diffusion term $\nu\frac{\partial^2u}{\partial x^2}$ will be approximated using a second order finite difference approximation.
+
+  \vspace{\baselineskip}
+
+  At cell $i$, we can write the output of our operator $L_{\text{visc},i}$ as
+    \begin{equation}\label{eq:sdm:Lvisc}
+    L_{\text{visc},i}(u_{i-1},u_i,u_{i+1}) = \nu\frac{u_{i+1} - 2u_i + u_{i-1}}{\Delta x^2}
+  \end{equation}
+
+}
+
+
+
+
+\frame{\frametitle{Explicit Time Marching Algorithm}
+  Now that we have an expression for 
+
+  For the resolution of shocks, the strong-stability-preserving Runge-Kutte 2 (SSP-RK2) algorithm will be used.
+  \vspace{\baselineskip}
+  \begin{equation}
+    \begin{aligned}
+      \tilde{u} &= u^n+\Delta t\,L(u^n,t^n)\\
+      u^{n+1} &= \frac{1}{2}u^n+\frac{1}{2}
+      \left[\tilde{u}+\Delta t\,L(\tilde{u},t^n+\Delta t)\right]
+    \end{aligned}
+  \end{equation}
+
+  \vspace{\baselineskip}
+
+  This is just important to note because the jacobians \textbf{CONTINUE}
+  
+
+}
+
+
+
+\frame{\frametitle{Cost Function}
+  The cost function that will be used in the VDA algorithm will be
+
+  \begin{equation}\label{eq:DA:cost_function}
+    J = \sum_{n=1}^{N}\left[(\mathbf{d} - \mathbf{H} \mathbf{u})^\mathsf{T} \Sigma_d^{-1}(\mathbf{d} - \mathbf{H} \mathbf{u})\right] + (\mathbf{k}-\tilde{\mathbf{k}})^\mathsf{T} \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}})
+  \end{equation}
+
+  \vspace{\baselineskip}
+  Where the left term is the cost of the gap between the observation and the simulated state, and the right term is a regularization to the initial estimate of the parameters $\tilde{\mathbf{k}}$.
+}
+
+\frame{\frametitle{Constraining the Optimization to the Model Dynamics}
+  The model dynamics must also be a part of the optimization process, so we define the unsteady residual
+  \begin{equation}\label{eq:DA:unsteady_residual}
+    \mathbf{R} = \mathbf{u}^{n+1} - \mathcal{M}(\mathbf{u}^{n}) = \mathbf{0}
+  \end{equation}
+  Where $\mathcal{M}$ represents the forward model step provided by the explicit time marching algorithm (SSP-RK2 in this case).
+
+}
+
+
+% % Method of Lagrange Multipliers
+
+
+
+% Results of the Adjoint-Based Parameter Estimation Model
+% #########################################################
+\subsection{Results of the Adjoint-Based Parameter Estimation Model}
+
+
+
+
+
+
+% Data Assimilation with an Unknown Source Term
+% #############################################
+\subsection{Data Assimilation with an Unknown Source Term}
+
+\frame{\frametitle{Expanding the Source Term in a Polynomial Basis}
+  What if we don't know the form of the source term?
+
+  We can approximate the source term using Legendre polynomials
+  \begin{equation}
+    S(\mathbf{u},\mathbf{x},t;\mathbf{k}) \approx \mathbf{u} \sum_{n=0}^{N} k_n P_n(\mathbf{x})\,,
+  \end{equation}
+  with Rodrigues' formula
+  \begin{equation}
+    P_n(x) = \frac{1}{2^n n!}\frac{d^n}{dx^n}\left[(x^2-1)^n\right]
+  \end{equation}
+  providing the form for $P_n(x)$. Legendre polynomials have the inner product
+  \begin{equation}
+    \int_{-1}^{1} P_n(x)P_m(x)\,dx
+    = \frac{2}{2n+1}\delta_{nm}
+  \end{equation}
+  and are thus orthogonal on the interval $[-1,1]$.
+}
+
+
+\frame{\frametitle{Error Convergence for the Polynomial Approximation of the Gaussian Source Term}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{figs/rms_error_poly_basis.png}
+  \end{figure}
+}
+
+\frame{\frametitle{Total RMS Error after 20 VDA Iterations For Different Values of SNR and Number of Observations}
+
+  \begin{figure}[htbp]
+      \centering
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/SNR_parameter_sweep.png}
+          \caption{Parameter sweep of different signal to noise ratios with total cumulative error over the assimilation window shown.}
+          \label{fig:snr_sweep}
+      \end{subfigure}
+      \hfill
+      \begin{subfigure}{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth]{figs/num_obs_parameter_sweep.png}
+          \caption{Parameter sweep of different numbers of observations with total cumulative error over the assimilation window shown.}
+          \label{fig:num_obs_sweep}
+      \end{subfigure}
+      \label{fig:parameter_sweeps}
+  \end{figure}
+
+}
+
+
+\begin{frame}{State Vector}
+
+  \begin{equation*}
+    \mathbf{U}_s =
+    \begin{bmatrix}
+      \rho_s \\
+      \rho_s u_{s,i} \\
+      \mathcal{P}_{s,ij}
+    \end{bmatrix}
+    \in \mathbb{R}^{10},
+    \qquad
+    \mathcal{P}_{s,ij}
+    = P_{s,ij} + \rho_s u_{s,i}u_{s,j}
+  \end{equation*}
+
+  \begin{equation*}
+    \mathbf{U} =
+    \begin{bmatrix}
+      \mathbf{U}_i \\
+      \mathbf{U}_e \\
+      \mathbf{B} \\
+      \mathbf{E}
+    \end{bmatrix}
+    \in \mathbb{R}^{26}
+  \end{equation*}
+
+  \begin{equation*}
+    \underbrace{10+10}_{\text{Moment transport}}
+    +\underbrace{3}_{\text{Magnetic field}}
+    +\underbrace{3}_{\text{Electric field}}
+    =26
+  \end{equation*}
+
+\end{frame}
+
+
+\begin{frame}{Characteristic Structure}
+
+  \begin{equation*}
+    u_{s,n}=u_{s,i}n_i,
+    \qquad
+    c_{s,n}=\sqrt{\frac{P_{s,ij}n_i n_j}{\rho_s}}
+  \end{equation*}
+
+  \begin{equation*}
+    \begin{array}{ccc}
+      \textbf{Eigenvalue} &
+      \textbf{Multiplicity} &
+      \textbf{Field} \\[6pt]
+      u_{s,n}-\sqrt{3}c_{s,n} & 1 & \text{Acoustic} \\
+      u_{s,n}-c_{s,n}         & 2 & \text{Shear} \\
+      u_{s,n}                 & 4 & \text{Advective} \\
+      u_{s,n}+c_{s,n}         & 2 & \text{Shear} \\
+      u_{s,n}+\sqrt{3}c_{s,n} & 1 & \text{Acoustic}
+    \end{array}
+  \end{equation*}
+
+  \begin{equation*}
+    \rho_s>0,\quad \mathbf{P}_s\succ0
+    \quad\Longrightarrow\quad
+    \begin{cases}
+      \text{Symmetrizable hyperbolic} \\
+      \text{Not strictly hyperbolic}
+    \end{cases}
+  \end{equation*}
+
+  \begin{center}
+    \footnotesize Homogeneous moment transport subsystem
+  \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Spatial Operator Decomposition}
+
+  \begin{equation*}
+    \mathbf{V} =
+    \begin{bmatrix}
+      \mathbf{U}_i \\
+      \mathbf{U}_e \\
+      \mathbf{B}
+    \end{bmatrix}
+    \in \mathbb{R}^{23}
+  \end{equation*}
+
+  \begin{equation*}
+    \begin{aligned}
+      \frac{d\mathbf{V}}{dt}
+      ={}&
+      \underbrace{\mathcal{L}_{\mathrm{conv}}(\mathbf{V})}
+      _{\text{Hyperbolic transport}}
+      +
+      \underbrace{\mathcal{L}_{\mathrm{heat}}(\mathbf{V})}
+      _{\text{Thermal diffusion}}
+      \\[12pt]
+      &+
+      \underbrace{\mathcal{L}_{\mathrm{EM}}(\mathbf{V},\mathbf{E})}
+      _{\text{Electromagnetic coupling}}
+      +
+      \underbrace{\mathcal{S}_{\mathrm{coll}}(\mathbf{V})}
+      _{\text{Collisional relaxation}}
+    \end{aligned}
+  \end{equation*}
+
+  \begin{equation*}
+    \underbrace{\mathcal{G}_{\mathrm{EM}}(\mathbf{V},\mathbf{E})=0}
+    _{\text{Electric field constraint}}
+  \end{equation*}
+
+\end{frame}
+
+
+\begin{frame}{Hyperbolic Transport and Thermal Diffusion}
+
+  \begin{equation*}
+    \frac{\partial Q_{s,ijk}}{\partial x_k}
+    =
+    -\underbrace{
+      \frac{\chi v_{\mathrm{th},s}}{k_{s,0}}
+    }_{D_s}
+    n_s\nabla^2 T_{s,ij},
+    \qquad
+    \chi=\sqrt{\frac{8}{\pi}}
+  \end{equation*}
+
+  \begin{equation*}
+    \begin{aligned}
+      \mathcal{L}_{\mathrm{conv}}
+      &\sim O(a_s|\mathbf{k}|)
+      &&\text{Hyperbolic transport}
+      \\[6pt]
+      \mathcal{L}_{\mathrm{heat}}
+      &\sim O(D_s|\mathbf{k}|^2)
+      &&\text{Thermal diffusion}
+    \end{aligned}
+  \end{equation*}
+
+  \begin{equation*}
+    \mathrm{Pe}_s=\frac{a_s L}{D_s},
+    \qquad
+    a_s=|u_{s,n}|+\sqrt{3}c_{s,n}
+  \end{equation*}
+
+  \begin{equation*}
+    \begin{cases}
+      \mathrm{Pe}_s\gg 1
+      & \text{Transport dominated} \\
+      \mathrm{Pe}_s\sim 1
+      & \text{Balanced regime} \\
+      \mathrm{Pe}_s\ll 1
+      & \text{Diffusion dominated}
+    \end{cases}
+  \end{equation*}
+
+\end{frame}
+
+
+% References
+% #########################################################
+\section*{References}
+
+\begin{frame}[allowframebreaks]{References}
+
+  \footnotesize
+
+  \bibliographystyle{aiaa}
+  \bibliography{Ref_RAC1.bib}
+
+\end{frame}
+
+
+\end{document} 

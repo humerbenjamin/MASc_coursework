@@ -37,4 +37,10 @@ Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelm
 \bibitem{quasi_neutral_field_formulations}
 Crestetto, A., Deluzet, F., and Doyen, D., \enquote{Bridging kinetic plasma descriptions and single-fluid models,} {\em Journal of Plasma Physics\/}, Vol.~86, No.~5, 2020, pp.~825860501.
 
+\bibitem{hakim_godunov_moment_methods}
+Hakim, A. and Shumlak, U., \enquote{Gudonov methods for solution of full ten-moment plasma model,} {\em The 33rd IEEE International Conference on Plasma Science, 2006. ICOPS 2006. IEEE Conference Record - Abstracts.\/}, 2006, pp. 425--425.
+
+\bibitem{mcdonald_gaussian_moment_closure}
+McDonald, J.~G., Sachdev, J.~S., and Groth, C. P.~T., \enquote{Application of Gaussian Moment Closure to Microscale Flows with Moving Embedded Boundaries,} {\em AIAA Journal\/}, Vol.~52, No.~9, 2014, pp.~1839--1857.
+
 \end{thebibliography}

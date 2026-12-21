@@ -1,0 +1,11 @@
+\beamer@slide {eq:mhd}{2}
+\beamer@slide {eq:cons_form_moment_transport}{5}
+\beamer@slide {eq:sdm:Lconv}{7}
+\beamer@slide {eq:sdm:Lvisc}{8}
+\beamer@slide {eq:DA:cost_function}{10}
+\beamer@slide {eq:DA:unsteady_residual}{11}
+\beamer@slide {fig:snr_sweep}{14}
+\beamer@slide {sub@fig:snr_sweep}{14}
+\beamer@slide {fig:num_obs_sweep}{14}
+\beamer@slide {sub@fig:num_obs_sweep}{14}
+\beamer@slide {fig:parameter_sweeps}{14}

@@ -1,0 +1,16 @@
+\begin{thebibliography}{1}
+\newcommand{\enquote}[1]{``#1''}
+
+\bibitem{Verboncoeur_particle_simulation_review}
+Verboncoeur, J.~P., \enquote{Particle simulation of plasmas: review and advances,} {\em Plasma Physics and Controlled Fusion\/}, Vol.~47, No.~5A, apr 2005, pp.~A231.
+
+\bibitem{alves_non_equilibrium_plasmas}
+Alves, L.~L., Bogaerts, A., Guerra, V., and Turner, M.~M., \enquote{Foundations of modelling of nonequilibrium low-temperature plasmas,} {\em Plasma Sources Science and Technology\/}, Vol.~27, No.~2, feb 2018, pp.~023002.
+
+\bibitem{hakim_godunov_moment_methods}
+Hakim, A. and Shumlak, U., \enquote{Gudonov methods for solution of full ten-moment plasma model,} {\em The 33rd IEEE International Conference on Plasma Science, 2006. ICOPS 2006. IEEE Conference Record - Abstracts.\/}, 2006, pp. 425--425.
+
+\bibitem{mcdonald_gaussian_moment_closure}
+McDonald, J.~G., Sachdev, J.~S., and Groth, C. P.~T., \enquote{Application of Gaussian Moment Closure to Microscale Flows with Moving Embedded Boundaries,} {\em AIAA Journal\/}, Vol.~52, No.~9, 2014, pp.~1839--1857.
+
+\end{thebibliography}
