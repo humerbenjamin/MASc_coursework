@@ -1,46 +1,46 @@
-This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
+This is BibTeX, Version 0.99d (TeX Live 2024)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: humerben_rac1_presentation.aux
-The style file: aiaa.bst
+The style file: plainnat.bst
 Database file #1: Ref_RAC1.bib
 You've used 14 entries,
-            2292 wiz_defined-function locations,
-            675 strings with 7672 characters,
-and the built_in function-call counts, 3448 in all, are:
-= -- 243
-> -- 172
-< -- 12
-+ -- 63
-- -- 49
-* -- 405
-:= -- 518
-add.period$ -- 28
+            2773 wiz_defined-function locations,
+            715 strings with 8758 characters,
+and the built_in function-call counts, 7423 in all, are:
+= -- 671
+> -- 477
+< -- 7
++ -- 161
+- -- 147
+* -- 684
+:= -- 1190
+add.period$ -- 66
 call.type$ -- 14
-change.case$ -- 1
-chr.to.int$ -- 0
-cite$ -- 14
-duplicate$ -- 157
-empty$ -- 339
-format.name$ -- 49
-if$ -- 726
-int.to.chr$ -- 0
-int.to.str$ -- 14
+change.case$ -- 92
+chr.to.int$ -- 14
+cite$ -- 28
+duplicate$ -- 292
+empty$ -- 538
+format.name$ -- 165
+if$ -- 1527
+int.to.chr$ -- 1
+int.to.str$ -- 1
 missing$ -- 12
-newline$ -- 46
-num.names$ -- 14
-pop$ -- 21
+newline$ -- 102
+num.names$ -- 56
+pop$ -- 136
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 77
 quote$ -- 0
-skip$ -- 50
+skip$ -- 227
 stack$ -- 0
-substring$ -- 247
-swap$ -- 68
-text.length$ -- 12
+substring$ -- 261
+swap$ -- 27
+text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 0
+type$ -- 154
 warning$ -- 0
-while$ -- 28
-width$ -- 16
-write$ -- 129
+while$ -- 56
+width$ -- 0
+write$ -- 237

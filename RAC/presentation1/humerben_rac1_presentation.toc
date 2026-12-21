@@ -4,5 +4,5 @@
 \beamer@sectionintoc {5}{Plasma Physics Theory}{10}{0}{4}
 \beamer@sectionintoc {6}{Adjoint-Based Data Assimilation}{20}{0}{5}
 \beamer@sectionintoc {7}{Finite Volume Solution Method}{28}{0}{6}
-\beamer@sectionintoc {8}{Preliminary Study of Date Assimilation}{29}{0}{7}
+\beamer@sectionintoc {8}{Preliminary Study of Data Assimilation}{29}{0}{7}
 \beamer@sectionintoc {9}{Thesis Planning and Conclusion}{37}{0}{8}

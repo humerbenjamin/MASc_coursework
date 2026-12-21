@@ -1,46 +1,102 @@
-\begin{thebibliography}{10}
-\newcommand{\enquote}[1]{``#1''}
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem{Verboncoeur_particle_simulation_review}
-Verboncoeur, J.~P., \enquote{Particle simulation of plasmas: review and advances,} {\em Plasma Physics and Controlled Fusion\/}, Vol.~47, No.~5A, apr 2005, pp.~A231.
+\bibitem[Alves et~al.(2018)Alves, Bogaerts, Guerra, and Turner]{alves_non_equilibrium_plasmas}
+L~L Alves, A~Bogaerts, V~Guerra, and M~M Turner.
+\newblock Foundations of modelling of nonequilibrium low-temperature plasmas.
+\newblock \emph{Plasma Sources Science and Technology}, 27\penalty0 (2):\penalty0 023002, feb 2018.
+\newblock \doi{10.1088/1361-6595/aaa86d}.
+\newblock URL \url{https://doi.org/10.1088/1361-6595/aaa86d}.
 
-\bibitem{hain_1-5d_MHD}
-Hain, K., \enquote{NUMERICAL SOLUTION FOR 1.5-DIMENSIONAL, TIME-DEPENDENT MAGNETOHYDRODYNAMIC PROBLEMS.} Tech. rep., National Aeronautics and Space Administration, Greenbelt, Md. Goddard Space Flight Center, 10 1967.
+\bibitem[Borovsky and Valdivia(2018)]{borovsky_magnetosphere}
+Joseph~E. Borovsky and Juan~Alejandro Valdivia.
+\newblock The earth's magnetosphere: A systems science overview and assessment.
+\newblock \emph{Surveys in Geophysics}, 39\penalty0 (5):\penalty0 817--859, 2018.
+\newblock ISSN 1573-0956.
+\newblock \doi{10.1007/s10712-018-9487-x}.
+\newblock URL \url{https://doi.org/10.1007/s10712-018-9487-x}.
 
-\bibitem{alves_non_equilibrium_plasmas}
-Alves, L.~L., Bogaerts, A., Guerra, V., and Turner, M.~M., \enquote{Foundations of modelling of nonequilibrium low-temperature plasmas,} {\em Plasma Sources Science and Technology\/}, Vol.~27, No.~2, feb 2018, pp.~023002.
+\bibitem[Brunetti(2025)]{brunetti_basics_of_MHD}
+Daniele Brunetti.
+\newblock Basics of mhd in tokamaks.
+\newblock Technical Report UKAEA-CCFE-RE(25)03, United Kingdom Atomic Energy Authority, 2025.
 
-\bibitem{brunetti_basics_of_MHD}
-Brunetti, D., \enquote{Basics of MHD in Tokamaks,} Tech. Rep. UKAEA-CCFE-RE(25)03, United Kingdom Atomic Energy Authority, 2025.
+\bibitem[Carli et~al.(2022)Carli, Dekeyser, Blommaert, Coosemans, Van~Uytven, and Baelmans]{stefano_bayesian_MAP_of_turbulence}
+Stefano Carli, Wouter Dekeyser, Maarten Blommaert, Reinart Coosemans, Wim Van~Uytven, and Martine Baelmans.
+\newblock Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in solps-iter.
+\newblock \emph{Contributions to Plasma Physics}, 62\penalty0 (5-6):\penalty0 e202100184, 2022.
+\newblock \doi{https://doi.org/10.1002/ctpp.202100184}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1002/ctpp.202100184}.
 
-\bibitem{schekochihin_weakly_collisional_plasmas}
-Schekochihin, A.~A., Cowley, S.~C., and Dorland, W., \enquote{Interplanetary and interstellar plasma turbulence,} {\em Plasma Physics and Controlled Fusion\/}, Vol.~49, No.~5A, mar 2007, pp.~A195.
+\bibitem[Crestetto et~al.(2020)Crestetto, Deluzet, and Doyen]{quasi_neutral_field_formulations}
+A.~Crestetto, F.~Deluzet, and D.~Doyen.
+\newblock Bridging kinetic plasma descriptions and single-fluid models.
+\newblock \emph{Journal of Plasma Physics}, 86\penalty0 (5):\penalty0 825860501, 2020.
+\newblock \doi{10.1017/S0022377820000884}.
 
-\bibitem{gombosi_solar_wind}
-Gombosi, T.~I., van~der Holst, B., Manchester, W.~B., and Sokolov, I.~V., \enquote{Extended MHD modeling of the steady solar corona and the solar wind,} {\em Living Reviews in Solar Physics\/}, Vol.~15, No.~1, 2018, pp.~4.
+\bibitem[Gombosi et~al.(2018)Gombosi, van~der Holst, Manchester, and Sokolov]{gombosi_solar_wind}
+Tamas~I. Gombosi, Bart van~der Holst, Ward~B. Manchester, and Igor~V. Sokolov.
+\newblock Extended mhd modeling of the steady solar corona and the solar wind.
+\newblock \emph{Living Reviews in Solar Physics}, 15\penalty0 (1):\penalty0 4, 2018.
+\newblock ISSN 1614-4961.
+\newblock \doi{10.1007/s41116-018-0014-4}.
+\newblock URL \url{https://doi.org/10.1007/s41116-018-0014-4}.
 
-\bibitem{borovsky_magnetosphere}
-Borovsky, J.~E. and Valdivia, J.~A., \enquote{The Earth's Magnetosphere: A Systems Science Overview and Assessment,} {\em Surveys in Geophysics\/}, Vol.~39, No.~5, 2018, pp.~817--859.
+\bibitem[Hain(1967)]{hain_1-5d_MHD}
+K~Hain.
+\newblock Numerical solution for 1.5-dimensional, time-dependent magnetohydrodynamic problems.
+\newblock Technical report, National Aeronautics and Space Administration, Greenbelt, Md. Goddard Space Flight Center, 10 1967.
+\newblock URL \url{https://www.osti.gov/biblio/4195986}.
 
-\bibitem{lautenbach_landau_type_closure_parameters}
-Lautenbach, S., Lübke, J., Innocenti, M.~E., Kormann, K., and Grauer, R., \enquote{Optimal Landau-type closure parameters for two-fluid simulations of plasma turbulence at kinetic scales,} {\em Journal of Plasma Physics\/}, Vol.~92, No.~1, 2026, pp.~E8.
+\bibitem[Hakim and Shumlak(2006)]{hakim_godunov_moment_methods}
+A.~Hakim and U.~Shumlak.
+\newblock Gudonov methods for solution of full ten-moment plasma model.
+\newblock In \emph{The 33rd IEEE International Conference on Plasma Science, 2006. ICOPS 2006. IEEE Conference Record - Abstracts.}, pages 425--425, 2006.
+\newblock \doi{10.1109/PLASMA.2006.1707298}.
 
-\bibitem{Hunana_pade_landau_closures}
-Hunana, P., Tenerani, A., Zank, G.~P., Goldstein, M.~L., Webb, G.~M., Khomenko, E., Collados, M., Cally, P.~S., Adhikari, L., and Velli, M., \enquote{An introductory guide to fluid models with anisotropic temperatures. Part 2. Kinetic theory, Padé approximants and Landau fluid closures,} {\em Journal of Plasma Physics\/}, Vol.~85, No.~6, 2019, pp.~205850603.
+\bibitem[Hunana et~al.(2019)Hunana, Tenerani, Zank, Goldstein, Webb, Khomenko, Collados, Cally, Adhikari, and Velli]{Hunana_pade_landau_closures}
+P.~Hunana, A.~Tenerani, G.~P. Zank, M.~L. Goldstein, G.~M. Webb, E.~Khomenko, M.~Collados, P.~S. Cally, L.~Adhikari, and M.~Velli.
+\newblock An introductory guide to fluid models with anisotropic temperatures. part 2. kinetic theory, padé approximants and landau fluid closures.
+\newblock \emph{Journal of Plasma Physics}, 85\penalty0 (6):\penalty0 205850603, 2019.
+\newblock \doi{10.1017/S0022377819000850}.
 
-\bibitem{lu_moment_recovery_with_da}
-Lu, J., Qi, K., Wang, L., and Calder, J., \enquote{Continuous data assimilation for hydrodynamics: Consistent discretization and application to moment recovery,} {\em Journal of Computational Physics\/}, Vol.~538, 2025, pp.~114199.
+\bibitem[Lautenbach et~al.(2026)Lautenbach, Lübke, Innocenti, Kormann, and Grauer]{lautenbach_landau_type_closure_parameters}
+Simon Lautenbach, Jeremiah Lübke, Maria~Elena Innocenti, Katharina Kormann, and Rainer Grauer.
+\newblock Optimal landau-type closure parameters for two-fluid simulations of plasma turbulence at kinetic scales.
+\newblock \emph{Journal of Plasma Physics}, 92\penalty0 (1):\penalty0 E8, 2026.
+\newblock \doi{10.1017/S0022377825101190}.
 
-\bibitem{stefano_bayesian_MAP_of_turbulence}
-Carli, S., Dekeyser, W., Blommaert, M., Coosemans, R., Van~Uytven, W., and Baelmans, M., \enquote{Bayesian maximum a posteriori-estimation of $\kappa$ turbulence model parameters using algorithmic differentiation in SOLPS-ITER,} {\em Contributions to Plasma Physics\/}, Vol.~62, No. 5-6, 2022, pp.~e202100184.
+\bibitem[Lu et~al.(2025)Lu, Qi, Wang, and Calder]{lu_moment_recovery_with_da}
+Jingcheng Lu, Kunlun Qi, Li~Wang, and Jeff Calder.
+\newblock Continuous data assimilation for hydrodynamics: Consistent discretization and application to moment recovery.
+\newblock \emph{Journal of Computational Physics}, 538:\penalty0 114199, 2025.
+\newblock ISSN 0021-9991.
+\newblock \doi{https://doi.org/10.1016/j.jcp.2025.114199}.
+\newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0021999125004826}.
 
-\bibitem{quasi_neutral_field_formulations}
-Crestetto, A., Deluzet, F., and Doyen, D., \enquote{Bridging kinetic plasma descriptions and single-fluid models,} {\em Journal of Plasma Physics\/}, Vol.~86, No.~5, 2020, pp.~825860501.
+\bibitem[McDonald et~al.(2014)McDonald, Sachdev, and Groth]{mcdonald_gaussian_moment_closure}
+J.~G. McDonald, J.~S. Sachdev, and C.~P.~T. Groth.
+\newblock Application of gaussian moment closure to microscale flows with moving embedded boundaries.
+\newblock \emph{AIAA Journal}, 52\penalty0 (9):\penalty0 1839--1857, 2014.
+\newblock \doi{10.2514/1.J052576}.
+\newblock URL \url{https://doi.org/10.2514/1.J052576}.
 
-\bibitem{hakim_godunov_moment_methods}
-Hakim, A. and Shumlak, U., \enquote{Gudonov methods for solution of full ten-moment plasma model,} {\em The 33rd IEEE International Conference on Plasma Science, 2006. ICOPS 2006. IEEE Conference Record - Abstracts.\/}, 2006, pp. 425--425.
+\bibitem[Schekochihin et~al.(2007)Schekochihin, Cowley, and Dorland]{schekochihin_weakly_collisional_plasmas}
+A~A Schekochihin, S~C Cowley, and W~Dorland.
+\newblock Interplanetary and interstellar plasma turbulence.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 49\penalty0 (5A):\penalty0 A195, mar 2007.
+\newblock \doi{10.1088/0741-3335/49/5A/S16}.
+\newblock URL \url{https://doi.org/10.1088/0741-3335/49/5A/S16}.
 
-\bibitem{mcdonald_gaussian_moment_closure}
-McDonald, J.~G., Sachdev, J.~S., and Groth, C. P.~T., \enquote{Application of Gaussian Moment Closure to Microscale Flows with Moving Embedded Boundaries,} {\em AIAA Journal\/}, Vol.~52, No.~9, 2014, pp.~1839--1857.
+\bibitem[Verboncoeur(2005)]{Verboncoeur_particle_simulation_review}
+J~P Verboncoeur.
+\newblock Particle simulation of plasmas: review and advances.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 47\penalty0 (5A):\penalty0 A231, apr 2005.
+\newblock \doi{10.1088/0741-3335/47/5A/017}.
+\newblock URL \url{https://doi.org/10.1088/0741-3335/47/5A/017}.
 
 \end{thebibliography}

@@ -93,6 +93,10 @@
 \usepackage{colortbl}
 \usepackage{tabularx}
 \usepackage{bm}
+\usepackage[round,authoryear]{natbib}
+
+\setbeamertemplate{bibliography item}[text]
+\setbeamercolor{bibliography item}{fg=myblue}
 % \usepackage{pgfpages}
 % \setbeameroption{show notes on second screen=right}
 
@@ -125,10 +129,10 @@
 \section[Intro]{Introduction}
 
 \frame{\frametitle{Introduction}
-  Computational simulation has been an important tool for investigating physical systems involving plasmas since the late 1960s~\cite{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}.
+  Computational simulation has been an important tool for investigating physical systems involving plasmas since the late 1960s~\citep{Verboncoeur_particle_simulation_review,hain_1-5d_MHD}
 
   \vspace{\baselineskip}
-  Since then\dots
+  Since then:
   \begin{itemize}
     \item We have drastically increased our computational capabilities
     \item This increased computation has led to increasingly complex models
@@ -141,7 +145,7 @@
 
 
 \frame{\frametitle{Approaches to Plasma Modeling}
-  The simulation of plasma phenomena now typically falls into two categories~\cite{alves_non_equilibrium_plasmas}.
+  The simulation of plasma phenomena now typically falls into two categories~\citep{alves_non_equilibrium_plasmas}
 
   \vspace{0.25\baselineskip}
 
@@ -155,21 +159,21 @@
 
     \arrayrulecolor{myblue}\hline
 
-    Resolved in $\vec{x}$,$t$ space.
+    Resolved in $\vec{x}$,$t$ space
     &
-    Resolved in $\vec{x}$,$\vec{v}$,$t$ space. \\[4pt]
+    Resolved in $\vec{x}$,$\vec{v}$,$t$ space \\[4pt]
 
-    Local thermodynamic equilibrium is assumed.
+    Local thermodynamic equilibrium is assumed
     &
-    Non-equilibrium distributions are able to be represented. \\[4pt]
+    Non-equilibrium distributions are able to be represented \\[4pt]
 
-    Typically used for physically large problems, or problems that evolve over long periods of time.
+    Typically used for physically large problems, or problems that evolve over long periods of time
     &
-    Typically used for problems with extremely small spatial and/or temporal domains.\\
+    Typically used for problems with extremely small spatial and/or temporal domains\\
   
   \end{tabular}
 
-  \note{The challenge in plasmas is that kinetic effects drive macroscopic evolution more than in neutral gases.}
+  \note{The challenge in plasmas is that kinetic effects drive macroscopic evolution more than in neutral gases}
 
 }
 
@@ -191,7 +195,7 @@
 
   \vspace{0.5\baselineskip}
 
-  The most common of these models is Magntohydrodynamics (MHD). The derivation of Ideal MHD assumes~\cite{brunetti_basics_of_MHD}\dots
+  The most common of these models is Magnetohydrodynamics (MHD). The derivation of Ideal MHD assumes~\citep{brunetti_basics_of_MHD}:
   \begin{itemize}
     \item perfectly conducting plasma
     \item isotropic pressure
@@ -201,7 +205,7 @@
 
   \vspace{0.5\baselineskip}
 
-  There are also extensions of MHD that attempt to account for its modeling limitations.
+  There are also extensions of MHD that attempt to account for its modeling limitations
 }
 
 
@@ -255,25 +259,26 @@
 
 
 \frame{\frametitle{Defficiencies of Continuum Models}
-  Many plasmas that we wish to simulate are so called \textit{weakly collisional plasmas}~\cite{schekochihin_weakly_collisional_plasmas}.
+  Many plasmas that we wish to simulate are so called \textit{weakly collisional plasmas}~\citep{schekochihin_weakly_collisional_plasmas}
   
   \vspace{0.5\baselineskip}
   \begin{itemize}
     \item Astrophysical plasmas
     \begin{itemize}
-      \item Solar wind~\cite{gombosi_solar_wind}
-      \item Intracluster medium~\cite{schekochihin_weakly_collisional_plasmas}
-      \item Planetary and stellar magnetospheres~\cite{borovsky_magnetosphere}
+      \item Solar wind~\citep{gombosi_solar_wind}
+      \item Intracluster medium~\citep{schekochihin_weakly_collisional_plasmas}
+      \item Planetary and stellar magnetospheres~\citep{borovsky_magnetosphere}
     \end{itemize}
     \item Fusion plasmas
     \begin{itemize}
-      \item Tokamak and stellarator core regions~\cite{brunetti_basics_of_MHD}
+      \item Tokamak and stellarator core regions~\citep{brunetti_basics_of_MHD}
       \item Energetic alpha particles formed from the D-T fusion process
     \end{itemize}
+    \item Ion thrusters
   \end{itemize}
 
   \vspace{0.5\baselineskip}
-  To properly resolve these phenomena, we need to simulate non-LTE effects.
+  To properly resolve these phenomena, we need to simulate non-LTE effects
 
 }
 
@@ -283,52 +288,20 @@
 
 
 \frame{\frametitle{Kinetic Models}
-  Kinetic models are different approaches for modeling the evolution of the number density function (NDF) $\mathcal{F}(\vec{x},\vec{v},t)$.
+  Kinetic models are different approaches for modeling the evolution of the number density function (NDF) $\mathcal{F}(\vec{x},\vec{v},t)$
 
-  \begin{equation}\label{eq:vlasov}
+  \begin{equation*}\label{eq:vlasov}
     \frac{\partial \mathcal{F}_s}{\partial t} + v_{s,i} \frac{\partial \mathcal{F}_s}{\partial x_i} + \frac{q_s}{m_s}(E_i+\epsilon_{ijk}v_{s,j}B_{k})\frac{\partial \mathcal{F}_s}{\partial v_{s,i}}=\underbrace{\frac{\delta \mathcal{F}_s}{\delta t}}_{\text{collisional term}}
-  \end{equation}
+  \end{equation*}
 
-  Equation~(\ref{eq:vlasov}) is Vlasov's equation is a generalized form with a collision term included.
+  This is Vlasov's equation in a generalized form with a collision term included
   
   \vspace{\baselineskip}
-  Typically $\delta \mathcal{F}_s/\delta t = 0$ in Vlasov's equation.
+  Typically $\delta \mathcal{F}_s/\delta t = 0$ in Vlasov's equation
 }
 
 
-% \frame{\frametitle{Particle in Cell Models}
-%   Particle in cell methods discretize the NDF in $\vec{x}$, $\vec{v}$, $t$ space by tracking a set of representative particles~\cite{Verboncoeur_particle_simulation_review,alves_non_equilibrium_plasmas}. The algorithm proceeds in the following stages:
 
-%   \vspace{0.5\baselineskip}
-%   \begin{enumerate}
-%     \item Particles are seeded throughout the domain
-%     \item Electric and magnetic fields are calculated on a grid based on the particles' distributions in $\vec{v}$, $\vec{x}$
-%     \item The particles are moved forward one step in time based on the imposed electric and magnetic fields
-%     \item The system state is recalculated before the next timestep
-%     \begin{itemize}
-%       \item Electric and magnetic fields are recalculated
-%       \item Collisions are assigned as in a Direct Simulation Monte Carlo approach if $\delta \mathcal{F} / \delta t \neq 0$
-%     \end{itemize}
-%     \item Repeat steps 3 and 4 until the simulation is complete.
-%   \end{enumerate}
-
-%   \note{the drawback of particle in cell methods is their computational cost. 7-D phase space rather than 4-D.}
-
-% }
-
-
-% \frame{\frametitle{The Drawback of Particle in Cell Methods}
-%   The drawback of particle in cell methods is computational cost.
-
-%   \vspace{0.5\baselineskip}
-%   Provided there are enough representative particles for a proper statistical representation, we can capture effectively all of the physics that drives the evolution of macroscopic quantities.
-
-%   \vspace{0.5\baselineskip}
-%   In exchange for that level of physical resolution, we have been required to discretize our problem in 7-D phase space rather than 4-D phase space.
-
-%   \vspace{0.5\baselineskip}
-%   Moment methods provide a framework for reducing the dimensionalty of kinetic approaches back to a 4-D phase space, while allowing us to choose exactly which macroscopic moments drive the evolution of our system.
-% }
 
 
 % Scope of Thesis Project
@@ -337,7 +310,7 @@
 
 
 \frame{\frametitle{Scope of This Thesis Project}
-  This thesis will develop an adjoint-based data assimilation (DA) algorithm for parameter estimation in multi-moment, multi-fluid plasma models.
+  This thesis will develop an adjoint-based data assimilation (DA) algorithm for parameter estimation in multi-moment, multi-fluid plasma models
   
   \vspace{0.25\baselineskip}
   \begin{itemize}
@@ -345,29 +318,29 @@
     \item A Godunov-type finite-volume scheme will be used to solve the resulting hyperbolic moment equations
     \item In place of the typical assumption of zero heat flux, the heat flux tensor will be approximated using a fluid like heat flux closure
     \begin{itemize}
-      \item Landau-fluid closure~\cite{lautenbach_landau_type_closure_parameters}
-      \item Padé-based closure approximations~\cite{Hunana_pade_landau_closures}
+      \item Landau-fluid closure~\citep{lautenbach_landau_type_closure_parameters}
+      \item Padé-based closure approximations~\citep{Hunana_pade_landau_closures}
     \end{itemize}
   \end{itemize}
 
   \vspace{0.25\baselineskip}
-  DA will be used to estimate the parameters of these closure terms.
+  DA will be used to estimate the parameters of these closure terms
 }
 
 
 \frame{\frametitle{Novel Aspects of the Thesis Project}
-  The specific way in which DA is going to be applied is novel in multiple ways.
+  The specific way in which DA is going to be applied is novel in multiple ways
 
   \vspace{\baselineskip}
   \begin{enumerate}
-    \item Adjoint-based DA has not been applied to the estimation of closure parameters in moment hierarchies.
+    \item Adjoint-based DA has not been applied to the estimation of closure parameters in moment hierarchies
     \begin{itemize}
-      \item Direct estimation of moment parameters~\cite{lu_moment_recovery_with_da}
-      \item Sequential modification of the solution state through the use of forcing terms~\cite{lu_moment_recovery_with_da}
+      \item Direct estimation of moment quantities~\citep{lu_moment_recovery_with_da}
+      \item Sequential modification of the solution state through the use of forcing terms~\citep{lu_moment_recovery_with_da}
     \end{itemize}
     
     \vspace{0.5\baselineskip}
-    \item Parameter estimation in plasma simulations have been posed in a bayesian framework~\cite{stefano_bayesian_MAP_of_turbulence}
+    \item Parameter estimation in plasma simulations has been posed in a Bayesian framework~\citep{stefano_bayesian_MAP_of_turbulence}
     \begin{itemize}
       \item The related cost function has never been minimized using an adjoint-based DA approach
       \item One exception is the design of stellarators, where machine design variables are optimized using adjoint-based methods
@@ -381,10 +354,10 @@
 \section[Theory]{Plasma Physics Theory}
 
 \frame{\frametitle{The Modeling of Plasmas}
-  The evolution of a system involving plasma is strongly influenced by the electromagnetic fields $E_i$ and $B_i$.
+  The evolution of a system involving plasma is strongly influenced by the electromagnetic fields $E_i$ and $B_i$
 
   \vspace{0.5\baselineskip}
-  As a result, our plasma models need to contain the following\dots
+  As a result, our plasma models need to contain the following:
   \begin{enumerate}
     \item Equations for relating the macroscopic quantities of interest to each other
     \begin{itemize}
@@ -396,7 +369,7 @@
     \begin{itemize}
       \item In a self-consistent way with the equations for macroscopic quantities
     \end{itemize}
-    \item Some way of enforcing $\partial B_i / \partial x_i = 0$.
+    \item Some way of enforcing $\partial B_i / \partial x_i = 0$
   \end{enumerate}
 }
 
@@ -406,9 +379,9 @@
 % \subsection{Moment Methods}
 
 \frame{\frametitle{Moment Methods for Plasmas}
-  By multiplying Equation~(\ref{eq:vlasov}) by some weight function $V_s(v_i)$ and then integrating over velocity space, one can derive
+  By multiplying Vlasov's equation by some weight function $V_s(v_i)$ and then integrating over velocity space, one can derive
 
-  \begin{equation}\label{eq:vlasov_moment_n}
+  \begin{equation*}\label{eq:vlasov_moment_n}
     \begin{aligned}
       &\frac{\partial}{\partial t}
       \underbrace{m_s\left\langle V_s(v_i)\mathcal{F}_s\right\rangle}_{\text{$n^\text{th}$ moment}}
@@ -428,35 +401,35 @@
       &\quad =
       \underbrace{m_s\left\langle
         V_s(v_i)\frac{\delta\mathcal{F}_s}{\delta t}
-      \right\rangle}_{\text{collisional integral}}\,.
+      \right\rangle}_{\text{collisional integral}}\,
     \end{aligned}
-  \end{equation}
+  \end{equation*}
 
-  These are the moment equations, so one just needs to specify some set of moments $V_s(v_i)=[\dots]^\mathsf{T}$.
+  These are the moment equations, so one just needs to specify some set of moments $V_s(v_i)=[\dots]^\mathsf{T}$
 }
 
 
 \frame{\frametitle{10-Moment Model for Plasmas}
   To obtain a 10-moment plasma model, one selects the set of monomial weights
-  \begin{equation}\label{eq:10-mom_weights}
+  \begin{equation*}\label{eq:10-mom_weights}
     V_s(v_i) = \left[
       \underbrace{1\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)},
       \underbrace{v_{s,i}\vphantom{m_s v_{s,i}v_{s,j}}}_{(3)},
       \underbrace{v_{s,i}v_{s,j}}_{(6)}
-    \right]\,.
-  \end{equation}
+    \right]\,
+  \end{equation*}
 
   \vspace{\baselineskip}
   \begin{itemize}
     \item 10 moments refers to the number of moments in a 3-D model
-    \item in an equivalent 2-D model, this reduces to 6 moments
-    \item in an equivalent 1-D model, this reduces to 3 moments
+    \item in an equivalent 2-D model, this reduces to 7 moments
+    \item in an equivalent 1-D model, this reduces to 4 moments
   \end{itemize}
   
 }
 
 \frame{\frametitle{Adressing the Problem of Closure in a 10-Moment Model}
-  By substituting $V_s = m_s v_{s,i} v_{s,j}$ into Equation~\ref{eq:vlasov_moment_n}, the first two terms become
+  By substituting $V_s = m_s v_{s,i} v_{s,j}$ into the moment equation, the first two terms become
   \begin{equation*}
     \frac{\partial}{\partial t}\underbrace{m_s\left\langle v_{s,i} v_{s,j} \mathcal{F}_s\right\rangle}_{\text{$2^\text{nd}$ order moment quantity}} + 
     \frac{\partial}{\partial x_i}\underbrace{m_s\left\langle v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right\rangle}_{\text{$3^\text{rd}$ order moment quantity}} + \dots\
@@ -464,22 +437,22 @@
 
   \vspace{0.5\baselineskip}
   There is no term in our closure set that relates the quantity
-  \begin{equation}\label{eq:Qijk}
+  \begin{equation*}\label{eq:Qijk}
     Q_{s,ijk}(v_{s,i},v_{s,j},v_{s,k}) = m_s\left\langle v_{s,i}v_{s,j}v_{s,k}\mathcal{F}_s\right\rangle
-  \end{equation}
+  \end{equation*}
   back to the rest of the moments. Typically in a 10-moment model, this quantity is constrained by setting the heat flux tensor $Q_{\text{o},s,ijk}(c_{s,i},c_{s,j},c_{s,k})=0$.
 
 }
 
 \frame{\frametitle{5-Moment Model for Plasmas}
   To obtain a 5-moment plasma model, one selects the set of monomial weights
-  \begin{equation}\label{eq:5-mom_weights}
+  \begin{equation*}\label{eq:5-mom_weights}
     V_s(v_i) = \left[
       \underbrace{1\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)},
       \underbrace{v_{s,i}\vphantom{m_s v_{s,i}v_{s,j}}}_{(3)},
       \underbrace{v_s^2\vphantom{m_s v_{s,i}v_{s,j}}}_{(1)}
-    \right]\,.
-  \end{equation}
+    \right]\,
+  \end{equation*}
 
   \vspace{\baselineskip}
   \begin{itemize}
@@ -491,7 +464,7 @@
 }
 
 \frame{\frametitle{Adressing the Problem of Closure in a 5-Moment Model}
-  By substituting $V_s = m_s v_s^2$ into Equation~\ref{eq:vlasov_moment_n}, the first two terms become
+  By substituting $V_s = m_s v_s^2$ into the moment equation, the first two terms become
   \begin{equation*}
     \frac{\partial}{\partial t}\underbrace{m_s\left\langle v_s^2\mathcal{F}_s\right\rangle}_{\text{$2^\text{nd}$ order moment quantity}} + 
     \frac{\partial}{\partial x_i}\underbrace{m_s\left\langle v_{s,i} v_s^2\mathcal{F}_s\right\rangle}_{\text{$3^\text{rd}$ order moment quantity}} + \dots\
@@ -499,9 +472,9 @@
   
   \vspace{0.5\baselineskip}
   There is no term in our closure set that relates the quantity
-  \begin{equation}\label{eq:qi}
+  \begin{equation*}\label{eq:qi}
     q_{s,i}(v_{s,i},v_s^2) = m_s\left\langle v_{s,i}v_s^2\mathcal{F}_s\right\rangle
-  \end{equation}
+  \end{equation*}
   back to the rest of the moments. Typically in a 5-moment model, this quantity is constrained by setting the heat flux vector $q_{\text{o},s,i}(c_{s,i},c_s^2)=0$.
 
 }
@@ -511,22 +484,20 @@
 % \subsection{Description of the Heat Flux Closure}
 
 \frame{\frametitle{The Non-Zero Heat Flux Closure Term}
-  To enable the model to resolve a non-zero heat flux, some non-zero closure for $Q_{\text{o},ijk}$ must be specified.
+  To enable the model to resolve a non-zero heat flux, some non-zero closure for $Q_{\text{o},ijk}$ must be specified
 
   \vspace{\baselineskip}
   The form
-  \begin{equation}\label{eq:landau_closure}
+  \begin{equation*}\label{eq:landau_closure}
     \frac{\partial Q_{\mathrm{o},ijk}}{\partial x_k}
     \approx
     -\frac{\chi}{k_{s,0}} n_s v_{\mathrm{th},s}
     \frac{\partial^2 T_{s,ij}}{\partial x_k\partial x_k}
-  \end{equation}
-  will be used as a starting point.
+  \end{equation*}
+  will be used as a starting point
   
   \vspace{\baselineskip}
-  Equation~(\ref{eq:vlasov_moment_n}) was formulated using the total velocity, $v_{s,i}$, rather than the random velocity, $c_{s,i}$, because it keeps the expression smaller.
-
-
+  The moment equations were formulated using the total velocity, $v_{s,i}$, rather than the random velocity, $c_{s,i}$, because it keeps the expression more compact
 
 }
 
@@ -536,13 +507,13 @@
 % \subsection{Coupling of the Moment Descriptions to Electromagnetics}
 
 \frame{\frametitle{Coupling the Moment Descriptions to Electromagnetics}
-  From the moment transport equations above, one can obtain values for $\rho_s$, $u_{s,i}$, and $P_{ij}$.
+  From the moment transport equations above, one can obtain values for $\rho_s$, $u_{s,i}$, and $P_{ij}$
 
   \vspace{0.25\baselineskip}
-  This allows for the calculation of charge and current densities, $\rho_c$, and $J_i$ respectively.
+  This allows for the calculation of charge and current densities, $\rho_c$, and $J_i$ respectively
 
   \vspace{0.25\baselineskip}
-  Why not just use Maxwell's equations? They make the solver slow.
+  Why not just use Maxwell's equations? They make the solver slow
   \begin{itemize}
     \item The Debye length $\lambda_{D,e}=\sqrt{\epsilon_0 k_B T_e/n_e e^2}$ must be resolved
     \begin{itemize}
@@ -558,23 +529,23 @@
 }
 
 \frame{\frametitle{Quasi-Neutral Approximation}
-  Instead, assume quasi-neutrality ($n_e\approx n_i$ in a singly ionized plasma) and neglect the displacement current in Ampère's law~\cite{quasi_neutral_field_formulations}.
+  Instead, assume quasi-neutrality ($n_e\approx n_i$ in a singly ionized plasma) and neglect the displacement current in Ampère's law~\citep{quasi_neutral_field_formulations}
 
   \vspace{0.25\baselineskip}
-  \begin{equation}\label{eq:quasi_neutral_J}
-    J_i = \frac{1}{\mu_0}\epsilon_{ijk} \frac{\partial B_k}{\partial x_j} = e n_i(u_{i,i}-u_{e,i}).
-  \end{equation}
+  \begin{equation*}\label{eq:quasi_neutral_J}
+    J_i = \frac{1}{\mu_0}\epsilon_{ijk} \frac{\partial B_k}{\partial x_j} = e n_i(u_{i,i}-u_{e,i})
+  \end{equation*}
 
   \vspace{0.25\baselineskip}
-  \begin{equation}\label{eq:quasi_neutral_dBdt}
+  \begin{equation*}\label{eq:quasi_neutral_dBdt}
     \frac{\partial B_i}{\partial t} = -\epsilon_{ijk}\frac{\partial E_k}{\partial x_j}
-  \end{equation}
+  \end{equation*}
 
   \vspace{0.25\baselineskip}
-  \begin{equation}\label{eq:theory:moment:quasi_neutral_E}
+  \begin{equation*}\label{eq:theory:moment:quasi_neutral_E}
     E_i =-\epsilon_{ijk}u_{e,j}B_k-\frac{1}{e n_e}\frac{\partial P_{e,ij}}{\partial x_j}-\frac{m_e}{e}
     \left(\frac{\partial u_{e,i}}{\partial t}+u_{e,j}\frac{\partial u_{e,i}}{\partial x_j}\right)
-  \end{equation}
+  \end{equation*}
 
 }
 
@@ -676,20 +647,20 @@
 
 \frame{\frametitle{The Bayesian Interpretation of Data Assimilation}
   Start with a deterministic model where
-  \begin{equation}
-    \mathbf{U}^{n+1}=\mathcal{M}(\mathbf{U}^n) = \mathcal{M}(\mathcal{M}(\mathbf{U}^{n-1}))\,.
-  \end{equation}
+  \begin{equation*}
+    \mathbf{U}^{n+1}=\mathcal{M}(\mathbf{U}^n) = \mathcal{M}(\mathcal{M}(\mathbf{U}^{n-1}))\,
+  \end{equation*}
 
-  Then we can say that $\mathbf{U}^{n+1}$ is fully determined by the values of $\bm{\mathcal{U}}$ which are imposed in the model.
+  Then we can say that $\mathbf{U}^{n+1}$ is fully determined by the values of $\bm{\mathcal{U}}$ which are imposed in the model
 
   \vspace{0.25\baselineskip}
-  We want to know the probability that we have the optimal values for $\bm{\mathcal{U}}$ given our set of observations $\mathbf{d}$. 
+  We want to know the probability that we have the optimal values for $\bm{\mathcal{U}}$ given our set of observations $\mathbf{d}$ 
 
   \vspace{0.25\baselineskip}
   This formulation is not obviously calculable, but we can use Bayes theorem to invert the problem into
-  \begin{equation}\label{eq:bayes_formulation}
+  \begin{equation*}\label{eq:bayes_formulation}
     f(\bm{\mathcal{U}}|\mathbf{d}) \propto f(\mathbf{d}|\bm{\mathcal{U}}) f(\bm{\mathcal{U}})
-  \end{equation}
+  \end{equation*}
 }
 
 
@@ -706,22 +677,22 @@
 
 
 \frame{\frametitle{Bayesian Formulation for Parameter Estimation}
-  In this case, the change in the model trajectory through phase space can be described solely by the change of model parameters $\mathbf{k}$. The bayesian formulation is now
-  \begin{equation}\label{eq:bayes_params}
-    f(\mathbf{k}|\mathbf{d}) \propto f(\mathbf{d}|\mathbf{k}) f(\mathbf{k})\;.
-  \end{equation}
+  In this case, the change in the model trajectory through phase space can be described solely by the change of model parameters $\mathbf{k}$. The Bayesian formulation is now
+  \begin{equation*}\label{eq:bayes_params}
+    f(\mathbf{k}|\mathbf{d}) \propto f(\mathbf{d}|\mathbf{k}) f(\mathbf{k})\propto \text{exp}(-J)
+  \end{equation*}
 
   \vspace{0.5\baselineskip}
   This formulation is associated with a cost function
-  \begin{equation}\label{eq:parameter_cost_fcn}
-    J(\mathbf{U}, \mathbf{k}) = \frac{1}{2}\sum_{n=1}^{N}\left\|\mathcal{H}(\mathbf{U}^n)-\mathbf{d}^n\right\|_{\Sigma_d^{-1}}^2 + \frac{1}{2}\left\|\mathbf{k}-\tilde{\mathbf{k}}\right\|_{\Sigma_{k}^{-1}}^2\,.
-  \end{equation}
+  \begin{equation*}\label{eq:parameter_cost_fcn}
+    J(\mathbf{U}, \mathbf{k}) = \frac{1}{2}\sum_{n=1}^{N}\left\|\mathcal{H}(\mathbf{U}^n)-\mathbf{d}^n\right\|_{\Sigma_d^{-1}}^2 + \frac{1}{2}\left\|\mathbf{k}-\tilde{\mathbf{k}}\right\|_{\Sigma_{k}^{-1}}^2\,
+  \end{equation*}
 
   \vspace{0.5\baselineskip}
   Additionally, we define the unsteady residual
-  \begin{equation}\label{eq:unsteady_residual}
-    \mathbf{R}^{n+1}=\mathbf{U}^{n+1}-\mathcal{M}(\mathbf{U}^n;\mathbf{k})=\mathbf{0}\,.
-  \end{equation}
+  \begin{equation*}\label{eq:unsteady_residual}
+    \mathbf{R}^{n+1}=\mathbf{U}^{n+1}-\mathcal{M}(\mathbf{U}^n;\mathbf{k})=\mathbf{0}\,
+  \end{equation*}
 }
 
 
@@ -737,9 +708,9 @@
   \end{subequations}
 
   Which we can cast into an unconstrained optimization problem using Lagrange multipliers
-  \begin{equation}\label{eq:DA:adjoint:lagrangian}
-    \mathcal{L}(\mathbf{U},\boldsymbol{\lambda};\mathbf{k}) = J(\mathbf{U}) + \sum_{n=0}^{N-1}(\boldsymbol{\lambda}^{n+1})^\mathsf{T} \mathbf{R}^{n+1}(\mathbf{U}^{n+1},\mathbf{U}^n,\mathbf{K})\,.
-  \end{equation}
+  \begin{equation*}\label{eq:DA:adjoint:lagrangian}
+    \mathcal{L}(\mathbf{U},\boldsymbol{\lambda};\mathbf{k}) = J(\mathbf{U}) + \sum_{n=0}^{N-1}(\boldsymbol{\lambda}^{n+1})^\mathsf{T} \mathbf{R}^{n+1}(\mathbf{U}^{n+1},\mathbf{U}^n,\mathbf{K})\,
+  \end{equation*}
 }
 
 
@@ -769,7 +740,7 @@
       \left(\boldsymbol{\Sigma}_d^n\right)^{-1}
       \left(\mathcal{H}^n(\mathbf{U}^n)-\mathbf{d}^n\right),&
       \notag \\
-      \forall n \in \{1,\ldots,N-1\}\,.&
+      \forall n \in \{1,\ldots,N-1\}\,&
       \label{eq:adjoint_system:c}
     \end{align}
   \end{subequations}
@@ -777,28 +748,13 @@
 
 
 \frame{\frametitle{Calculating the Gradient of the Cost Function}
-  The system of Equations,~(\ref{eq:adjoint_system:a}),~(\ref{eq:adjoint_system:b}),~(\ref{eq:adjoint_system:c}) can be used to calculate the adjoint variables, and these can be used to calculate the gradient of the cost function
-  \begin{equation}\label{eq:cost_gradient_k}
-    \nabla_\mathbf{k}\mathcal{L}=\nabla_\mathbf{k} J = \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}}) + \sum_{n=0}^{N-1}\left(\frac{\partial \mathcal{M}}{\partial \mathbf{k}}\right)^\mathsf{T}\boldsymbol{\lambda}^{n+1}\,.
-  \end{equation}
+  The system of equations from the previous slide can be used to calculate the adjoint variables, and these can be used to calculate the gradient of the cost function
+  \begin{equation*}\label{eq:cost_gradient_k}
+    \nabla_\mathbf{k}\mathcal{L}=\nabla_\mathbf{k} J = \Sigma_k^{-1} (\mathbf{k}-\tilde{\mathbf{k}}) + \sum_{n=0}^{N-1}\left(\frac{\partial \mathcal{M}}{\partial \mathbf{k}}\right)^\mathsf{T}\boldsymbol{\lambda}^{n+1}\,
+  \end{equation*}
 
-  We can then use a numerical optimization approach to minimize the cost function.
+  We can then use a numerical optimization approach to minimize the cost function
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -809,42 +765,38 @@
 \section[FV]{Finite Volume Solution Method}
 
 \frame{\frametitle{Finite Volume Solution Method}
-  Equation~(\ref{eq:vlasov_moment_n}) can be written in the form
-  \begin{equation}\label{eq:cons_form_moment_transport}
-    \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,.
-  \end{equation}
+  The moment equations can be written in the form
+  \begin{equation*}\label{eq:cons_form_moment_transport}
+    \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,
+  \end{equation*}
   \begin{itemize}
-    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
-    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in Equation~(\ref{eq:vlasov_moment_n})
+    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in the moment equations
+    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in the moment equations
   \end{itemize}
 
   \vspace{0.5\baselineskip}
-  The form of Equation~(\ref{eq:cons_form_moment_transport}) lends itself to a Godunov-type finite volume scheme.
+  The form of the moment equations which is written above lends itself to a Godunov-type finite volume scheme
 
   \vspace{0.5\baselineskip}
-  This is a common choice for the moment transport equations~\cite{hakim_godunov_moment_methods,mcdonald_gaussian_moment_closure}.
+  This is a common choice for the moment transport equations~\citep{hakim_godunov_moment_methods,mcdonald_gaussian_moment_closure}
 }
-
-
-
-
 
 
 
 % Preliminary Study of DA
 % #########################################################
-\section[DA Study]{Preliminary Study of Date Assimilation}
+\section[DA Study]{Preliminary Study of Data Assimilation}
 
 \frame{\frametitle{Preliminary Study of Data Assimilation}
   \begin{enumerate}
     \item Learning how the current MHD DA code works in CFFC
     \begin{itemize}
       \item Compiled and ran CFFC cases without DA
-      \item Ran a DA Case on the 
+      \item Ran a DA Case on the solar wind background
     \end{itemize}
 
     \vspace{\baselineskip}
-    \item Developed an adjoint-based DA algorithm for viscous Burgers equation
+    \item Developed an adjoint-based DA algorithm for parameter estimation in viscous Burgers equation
     \begin{itemize}
       \item This project is the focus of this section
     \end{itemize}
@@ -855,66 +807,24 @@
 
 \frame{\frametitle{Viscous Burgers Equation}
 
-  Viscous Burgers equation (VBE) is a non-linear PDE.
+  Viscous Burgers equation (VBE) is a non-linear scalar PDE, which is defined in 1-D here
   \vspace{\baselineskip}
-  \begin{equation}\label{eq:viscous_burgers}
+  \begin{equation*}\label{eq:viscous_burgers}
     \frac{\partial}{\partial t}u + \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)=S(u,x,t;\mathbf{k})
-  \end{equation}
+  \end{equation*}
 
   \vspace{0.5\baselineskip}
-  The specific IBVP of Equation~(\ref{eq:viscous_burgers}) which will be studied is\dots
+  The specific IBVP of Burgers equation which will be studied is:
   \begin{itemize}
     \item defined on the interval $(a,b)$
-    \item constant dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
+    \item constant Dirichlet BCs $u(a,t)=u_L$, $u(b,t)=u_R$ are imposed for $t>0$
     \item an initial condition $u(x,0)=u_0(x)$ is imposed on $x\in[a,b]$
   \end{itemize}
 
   \vspace{0.25\baselineskip}
-  Note that the only term dependent on $\mathbf{k}$ is $S$.
+  Note that the only term dependent on $\mathbf{k}$ is $S$
 
 }
-
-
-% \frame{\frametitle{Solver Overview}
-%   Equation~\ref{eq:viscous_burgers} can be rewritten as
-%   \begin{equation}\label{eq:burgers_rearranged}
-%         \frac{\partial u}{\partial t} = S(u,x,t;\mathbf{k}) - \frac{\partial}{\partial x} \left(\frac{u^2}{2} - \nu \frac{\partial u}{\partial x}\right)
-%   \end{equation}
-
-%   \vspace{0.5\baselineskip}
-%   \begin{itemize}
-%     \item we want a numerical approximation of the right hand side of equation \ref{eq:burgers_rearranged} in a discretized space
-%     \item then we can apply some timestepping algorithm to that approximation
-%   \end{itemize}
-
-%   \vspace{0.5\baselineskip}
-%   The approximation can be written as some operator $L$, where
-%   \begin{equation}
-%     \frac{d\mathbf{u}}{dt} \approx L(\mathbf{u},\mathbf{x},t;\mathbf{k})
-%   \end{equation}
-% }
-
-
-% \frame{\frametitle{Semi-Discrete Model}
-%   If we impose that the viscosity is constant in space and time, then a natural discretization of equation \ref{eq:burgers_rearranged} is
-%   \begin{equation}
-%     L(\mathbf{u},\mathbf{x},t;\mathbf{k}) = S(\mathbf{u},\mathbf{x},t;\mathbf{k}) - (L_\text{conv}(\mathbf{u},\mathbf{x},t) - L_\text{visc}(\mathbf{u},\mathbf{x},t))\,,
-%   \end{equation}
-  
-%   % \begin{itemize}
-%   %   \item $L_\text{conv}$ represents the contribution of the flux term $\frac{\partial}{\partial x} (u^2/2)$
-%   %   \begin{itemize}
-%   %     \item This will be approximated using a Godunov-type finite volume solver.
-%   %   \end{itemize}
-%   %   \item $L_\text{visc}$ represents the contribution of the diffusive term $\nu\frac{\partial^2}{\partial x^2}(u)$
-%   %   \begin{itemize}
-%   %     \item This will be approximated using a second order finite difference approximation.
-%   %   \end{itemize}
-%   % \end{itemize}
-%   \vspace{\baselineskip}
-%   This is written explicitly because we can see that the only term dependent on our parameters $\mathbf{k}$ is the source term $S(\mathbf{u},\mathbf{x},t;\mathbf{k})$, and we can use the same DA method as was previously described to choose the parameters $\mathbf{k}$.
-
-% }
 
 
 
@@ -958,11 +868,11 @@
     \end{minipage}
   \end{figure}
 
-  For our DA runs, we will be using the case of a stationary shock with some source term $S$.
+  For our DA runs, we will be using the case of a stationary shock with some source term $S$
 }
 
 \frame{\frametitle{Inviscid Shock With a Gaussian Source Term}
-  Consider an inviscid shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$.
+  Consider an inviscid shock with a source term which is linear in $\mathbf{u}$ and Gaussian in $\mathbf{x}$
   \begin{figure}[ht]
     \centering
     \begin{minipage}{0.5\textwidth}
@@ -999,9 +909,9 @@
 
 \frame{\frametitle{Synthetic Observations}
   For our DA algorithm, synthetic data is generated at equally spaced points in both time and space at some specified signal to noise ratio
-  \begin{equation}
-    \text{SNR} = \max_{x_i} \mathbf{u}(x_i,t) / \sigma(\mathbf{u};k)\,.
-  \end{equation}
+  \begin{equation*}
+    \text{SNR} = \max_{x_i} \mathbf{u}(x_i,t) / \sigma(\mathbf{u};k)\,
+  \end{equation*}
 
   \begin{figure}[ht]
     \centering
@@ -1010,21 +920,21 @@
 }
 
 \frame{\frametitle{Results for the Gaussian Source Term Case}
-  The initial parameters chosen were $\mathbf{k}=[-1.5,0.4,0.25]$, the SNR was $10$, there were 20 observations throughout the domain, and data was assimilated every $0.1$s.
+  The initial parameters chosen were $\mathbf{k}=[-1.5,0.4,0.25]$, the SNR was $10$, there were 20 observations throughout the domain, and data was assimilated every $0.1$s
 
   \begin{figure}[htbp]
       \centering
       \begin{subfigure}{0.48\textwidth}
           \centering
           \includegraphics[width=\textwidth]{figs/source_evolution_gaussian.png}
-          \caption{Evolution of the Gaussian source term over multiple VDA iterations.}
+          \caption{Evolution of the Gaussian source term over discretized VDA iterations}
           \label{fig:gaussian_source_evolution}
       \end{subfigure}
       \hfill
       \begin{subfigure}{0.48\textwidth}
           \centering
           \includegraphics[width=\textwidth]{figs/parameter_evolution_gaussian.png}
-          \caption{Evolution of individual parameters within the Gaussian Source term.}
+          \caption{Evolution of individual parameters within the Gaussian Source term}
           \label{fig:gaussian_parameter_evolution}
       \end{subfigure}
       \label{fig:gaussian_source_and_parameter_evolution}
@@ -1034,37 +944,37 @@
 
 \frame{\frametitle{Defining the NewParameter Estimation Problem}
   If we don't know the form of $S$, we can approximate it using an orthogonal basis (such as Legendre polynomials)
-  \begin{equation}
+  \begin{equation*}
     S(\mathbf{u},\mathbf{x},t;\mathbf{k}) \approx \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k}) = \mathbf{u} \sum_{n=0}^{N} k_n P_n(\mathbf{x})\,,
-  \end{equation}
-  we need to optimally choose a set of coefficients for $k_n$.
+  \end{equation*}
+  we need to optimally choose a set of coefficients for $k_n$
   
   \vspace{\baselineskip}
   This approximation for $S$ was chosen because of ease of differentiability, as
-  \begin{equation}
-    \frac{\partial \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k})}{\partial k_n} = \mathbf{u} P_n(x)\,.
-  \end{equation}
+  \begin{equation*}
+    \frac{\partial \tilde{S}(\mathbf{u},\mathbf{x},t;\mathbf{k})}{\partial k_n} = \mathbf{u} P_n(x)\,
+  \end{equation*}
 
-  We can use the same adjoint method on this new source $\tilde{S}$.
+  We can use the same adjoint method on this new source $\tilde{S}$
   
 }
 
 \frame{\frametitle{Results for the Polynomial Approximation of the Gaussian Source Term}
-  The case is initialized with the coefficients for the Legendre polynomials of the same initial estimate as was used in the previous case.
+  The case is initialized with the coefficients for the Legendre polynomials of the same initial estimate as was used in the previous case
 
   \begin{figure}[htbp]
       \centering
       \begin{subfigure}{0.48\textwidth}
           \centering
           \includegraphics[width=\textwidth]{figs/source_evolution_poly_basis.png}
-          \caption{Evolution of the approximated source term by VDA iteration.}
+          \caption{Evolution of the approximated source term by VDA iteration}
           \label{fig:polynomial_gaussian_source_evolution}
       \end{subfigure}
       \hfill
       \begin{subfigure}{0.48\textwidth}
           \centering
           \includegraphics[width=\textwidth]{figs/parameter_evolution_poly_basis.png}
-          \caption{Evolution of individual parameters within the approximated source term.}
+          \caption{Evolution of individual parameters within the approximated source term}
           \label{fig:polynomial_gaussian_parameter_evolution}
       \end{subfigure}
       \label{fig:polynomial_source_and_parameter_evolution}
@@ -1080,7 +990,7 @@
 
 \frame{\frametitle{Progress to Date}
 
-  \begin{tabular}{|p{0.14\textwidth}|p{0.86\textwidth}|}
+  \begin{tabular}{|p{0.14\textwidth}|p{0.8\textwidth}|}
     \hline
     Date & Task Completed \\
     \hline\hline
@@ -1100,7 +1010,7 @@
 
 
 \frame{\frametitle{Future Work}
-  \begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+  \begin{tabular}{|p{0.11\textwidth}|p{0.83\textwidth}|}
     \hline
     Date & Task to be Completed\\
     \hline\hline
@@ -1120,7 +1030,7 @@
 }
 
 \frame{\frametitle{Future Work}
-  \begin{tabular}{|p{0.11\textwidth}|p{0.89\textwidth}|}
+  \begin{tabular}{|p{0.11\textwidth}|p{0.83\textwidth}|}
     \hline
     Date & Task to be Completed\\
     \hline\hline
@@ -1134,7 +1044,7 @@
     \hline
     May. 2028 & DMS and thesis submission. \\
     \hline
-    Jun. 2028 & Overflow time, along with Jul.\ and Aug.\ to ensure that there is a buffer of additional time to finish by Sep. 2028 when some piece of the process takes longer than expected. \\
+    Jun. 2028 & Overflow time, along with Jul.\ and Aug.\ to ensure that there is a buffer of additional time to finish by Sep. 2028. \\
     
     \hline
   \end{tabular}
@@ -1142,31 +1052,29 @@
 
 
 \frame{\frametitle{Conclusion}
-  This thesis will use adjoint-based DA to estimate closure parameters for moment methods.
+  This thesis will use adjoint-based DA to estimate closure parameters for moment methods
   
   \vspace{\baselineskip}
-  The foundational coursework is mostly complete.
+  The foundational coursework is mostly complete
 
   \vspace{\baselineskip}
-  A non-linear PDE has been modeled as a simple parameter estimation problem.
+  A non-linear PDE has been modeled as a simple parameter estimation problem
 
   \vspace{\baselineskip}
-  A 1-D moment model with DA will be formulated and implemented in the coming months.
+  A 1-D moment model with DA will be formulated and implemented in the coming months
 }
 
 
-% References
-% #########################################################
-\section*{References}
 
-\begin{frame}[allowframebreaks]{References}
 
-  \footnotesize
+\begin{frame}[allowframebreaks,noframenumbering]{References}
 
-  \bibliographystyle{aiaa}
-  \bibliography{Ref_RAC1.bib}
+    \footnotesize
+
+    \bibliographystyle{plainnat}
+    \bibliography{Ref_RAC1.bib}
 
 \end{frame}
 
 
-\end{document} 
+\end{document}

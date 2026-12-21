@@ -77,7 +77,7 @@
 \headcommand {\beamer@framepages {28}{28}}
 \headcommand {\beamer@sectionpages {28}{28}}
 \headcommand {\beamer@subsectionpages {28}{28}}
-\headcommand {\sectionentry {8}{DA Study}{29}{Preliminary Study of Date Assimilation}{0}}
+\headcommand {\sectionentry {8}{DA Study}{29}{Preliminary Study of Data Assimilation}{0}}
 \headcommand {\slideentry {8}{0}{1}{29/29}{}{0}}
 \headcommand {\beamer@framepages {29}{29}}
 \headcommand {\slideentry {8}{0}{2}{30/30}{}{0}}
@@ -107,17 +107,17 @@
 \headcommand {\beamer@framepages {40}{40}}
 \headcommand {\beamer@sectionpages {37}{40}}
 \headcommand {\beamer@subsectionpages {37}{40}}
-\headcommand {\sectionentry {10}{References}{41}{References}{0}}
-\headcommand {\slideentry {10}{0}{1}{41/41}{}{0}}
+\headcommand {\sectionentry {10}{\translate {References}}{41}{\translate {References}}{0}}
+\headcommand {\slideentry {10}{0}{0}{41/41}{}{0}}
 \headcommand {\beamer@framepages {41}{41}}
-\headcommand {\slideentry {10}{0}{1}{41/42}{}{0}}
+\headcommand {\slideentry {10}{0}{0}{41/42}{}{0}}
 \headcommand {\beamer@framepages {41}{42}}
-\headcommand {\slideentry {10}{0}{1}{41/43}{}{0}}
+\headcommand {\slideentry {10}{0}{0}{41/43}{}{0}}
 \headcommand {\beamer@framepages {41}{43}}
-\headcommand {\slideentry {10}{0}{1}{41/44}{}{0}}
+\headcommand {\slideentry {10}{0}{0}{41/44}{}{0}}
 \headcommand {\beamer@framepages {41}{44}}
 \headcommand {\beamer@partpages {1}{44}}
-\headcommand {\beamer@subsectionpages {41}{44}}
-\headcommand {\beamer@sectionpages {41}{44}}
+\headcommand {\beamer@subsectionpages {37}{44}}
+\headcommand {\beamer@sectionpages {37}{44}}
 \headcommand {\beamer@documentpages {44}}
-\headcommand {\gdef \inserttotalframenumber {44}}
+\headcommand {\gdef \inserttotalframenumber {40}}
