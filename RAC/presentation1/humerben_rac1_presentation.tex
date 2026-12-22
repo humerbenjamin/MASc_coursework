@@ -699,12 +699,12 @@
 \frame{\frametitle{Formulation of the Adjoint Equations}
   We wish to solve the constrained optimization problem
   \begin{subequations}\label{eq:optimization_problem}
-    \begin{align}
+    \begin{align*}
       \underset{\mathbf{k}}{\arg\min} \quad
       & J(\mathbf{U},\mathbf{k}) \\
       \text{subject to} \quad
       & \mathbf{R} = \mathbf{0},
-    \end{align}
+    \end{align*}
   \end{subequations}
 
   Which we can cast into an unconstrained optimization problem using Lagrange multipliers
@@ -716,34 +716,29 @@
 
 \frame{\frametitle{System of Equations for Adjoint Calculation}
   By imposing that the Jacobians with respect to the adjoint variables are zero, we can derive the system of equations
-  \begin{subequations}\label{eq:adjoint_system}
-    \begin{align}
-      \mathbf{R}(\mathbf{U}^n,\mathbf{U}^{n-1},\mathbf{k})
-      = \mathbf{0},&
-      \notag \\
-      \forall n \in \{1,\ldots,N\},&
-      \label{eq:adjoint_system:a}
-      \\[6pt]
-      \boldsymbol{\lambda}^N
-      = -\left(\frac{\partial \mathcal{H}^N}
-      {\partial \mathbf{U}^N}\right)^{\mathsf{T}}
-      \left(\boldsymbol{\Sigma}_d^N\right)^{-1}
-      \left(\mathcal{H}^N(\mathbf{U}^N)-\mathbf{d}^N\right),&
-      \label{eq:adjoint_system:b}
-      \\[6pt]
-      \boldsymbol{\lambda}^n
-      = \left(\frac{\partial \mathbf{M}^n}
-      {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
-      \boldsymbol{\lambda}^{n+1}
-      - \left(\frac{\partial \mathcal{H}^n}
-      {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
-      \left(\boldsymbol{\Sigma}_d^n\right)^{-1}
-      \left(\mathcal{H}^n(\mathbf{U}^n)-\mathbf{d}^n\right),&
-      \notag \\
-      \forall n \in \{1,\ldots,N-1\}\,&
-      \label{eq:adjoint_system:c}
-    \end{align}
-  \end{subequations}
+  \begin{align*}
+    \mathbf{R}(\mathbf{U}^n,\mathbf{U}^{n-1},\mathbf{k})
+    = \mathbf{0},&
+    \\
+    \forall n \in \{1,\ldots,N\},&
+    \\[6pt]
+    \boldsymbol{\lambda}^N
+    = -\left(\frac{\partial \mathcal{H}^N}
+    {\partial \mathbf{U}^N}\right)^{\mathsf{T}}
+    \left(\boldsymbol{\Sigma}_d^N\right)^{-1}
+    \left(\mathcal{H}^N(\mathbf{U}^N)-\mathbf{d}^N\right),&
+    \\[6pt]
+    \boldsymbol{\lambda}^n
+    = \left(\frac{\partial \mathbf{M}^n}
+    {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+    \boldsymbol{\lambda}^{n+1}
+    - \left(\frac{\partial \mathcal{H}^n}
+    {\partial \mathbf{U}^n}\right)^{\mathsf{T}}
+    \left(\boldsymbol{\Sigma}_d^n\right)^{-1}
+    \left(\mathcal{H}^n(\mathbf{U}^n)-\mathbf{d}^n\right),&
+    \\
+    \forall n \in \{1,\ldots,N-1\}\,&
+  \end{align*}
 }
 
 
@@ -770,8 +765,8 @@
     \frac{\partial \mathbf{U}_s}{\partial t} + \frac{\partial \mathbf{F}_{s,i}}{\partial x_i} = \mathbf{S}_\text{collision} + \mathbf{S}_\text{electromagnetic}\,
   \end{equation*}
   \begin{itemize}
-    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the inequality in the moment equations
-    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the inequality in the moment equations
+    \item $\mathbf{S}_\text{collision}$ represents the term on the right side of the equality in the moment equations
+    \item $\mathbf{S}_\text{electromagnetic}$ represents the third term on the left side of the equality in the moment equations
   \end{itemize}
 
   \vspace{0.5\baselineskip}

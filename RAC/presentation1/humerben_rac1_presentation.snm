@@ -14,10 +14,6 @@
 \beamer@slide {eq:unsteady_residual}{24}
 \beamer@slide {eq:optimization_problem}{25}
 \beamer@slide {eq:DA:adjoint:lagrangian}{25}
-\beamer@slide {eq:adjoint_system}{26}
-\beamer@slide {eq:adjoint_system:a}{26}
-\beamer@slide {eq:adjoint_system:b}{26}
-\beamer@slide {eq:adjoint_system:c}{26}
 \beamer@slide {eq:cost_gradient_k}{27}
 \beamer@slide {eq:cons_form_moment_transport}{28}
 \beamer@slide {eq:viscous_burgers}{30}

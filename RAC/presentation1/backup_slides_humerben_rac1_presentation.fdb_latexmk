@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex backup_slides_humerben_rac1_presentation"] 1797865061.67385 "backup_slides_humerben_rac1_presentation.aux" "backup_slides_humerben_rac1_presentation.bbl" "backup_slides_humerben_rac1_presentation" 1797865064.11726 0
+["bibtex backup_slides_humerben_rac1_presentation"] 1797865061.67385 "backup_slides_humerben_rac1_presentation.aux" "backup_slides_humerben_rac1_presentation.bbl" "backup_slides_humerben_rac1_presentation" 1797961092.52279 0
   "./Ref_RAC1.bib" 1797727547.00193 33260 42e57958914240c421a1f41f00ee10df ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/aiaa/aiaa.bst" 1136766823 23433 f05457f784eefb18597c18f2095322b3 ""
-  "backup_slides_humerben_rac1_presentation.aux" 1797865063.87964 7203 e28706c820d91f06f6df4fb2867f9d8f "pdflatex"
+  "backup_slides_humerben_rac1_presentation.aux" 1797961092.29942 7203 e28706c820d91f06f6df4fb2867f9d8f "pdflatex"
   (generated)
   "backup_slides_humerben_rac1_presentation.bbl"
   "backup_slides_humerben_rac1_presentation.blg"
   (rewritten before read)
-["pdflatex"] 1797865061.77487 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/presentation1/backup_slides_humerben_rac1_presentation.tex" "backup_slides_humerben_rac1_presentation.pdf" "backup_slides_humerben_rac1_presentation" 1797865064.11741 0
+["pdflatex"] 1797961090.15056 "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/presentation1/backup_slides_humerben_rac1_presentation.tex" "backup_slides_humerben_rac1_presentation.pdf" "backup_slides_humerben_rac1_presentation" 1797961092.52295 0
   "/etc/texmf/web2c/texmf.cnf" 1787685634.36855 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/presentation1/backup_slides_humerben_rac1_presentation.tex" 1797865059.29021 17630 fb809d67199582fca832a7ac9956bbf8 ""
+  "/home/humerben/Documents/uoft_MASc/coursework/MASc_coursework/RAC/presentation1/backup_slides_humerben_rac1_presentation.tex" 1797961089.95168 17626 3b23535f5ab6d28f1420d9ff37cc45bb ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1246382020 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
@@ -285,11 +285,11 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1787685883 5541477 3118940318599480888143717dd32d64 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1787685952 3639385 b7fe3544fc85410eebc86917ea32c7e1 ""
-  "backup_slides_humerben_rac1_presentation.aux" 1797865063.87964 7203 e28706c820d91f06f6df4fb2867f9d8f "pdflatex"
+  "backup_slides_humerben_rac1_presentation.aux" 1797961092.29942 7203 e28706c820d91f06f6df4fb2867f9d8f "pdflatex"
   "backup_slides_humerben_rac1_presentation.bbl" 1797865061.7691 1102 31e96724ad36007cfc19b3e7a65f9e5d "bibtex backup_slides_humerben_rac1_presentation"
-  "backup_slides_humerben_rac1_presentation.nav" 1797865063.88013 3105 170981b12bfd565e3699fc324c125fcd "pdflatex"
-  "backup_slides_humerben_rac1_presentation.out" 1797865063.88013 1011 41cf4f561799f20c47a901378c95db7d "pdflatex"
-  "backup_slides_humerben_rac1_presentation.tex" 1797865059.29021 17630 fb809d67199582fca832a7ac9956bbf8 ""
+  "backup_slides_humerben_rac1_presentation.nav" 1797961092.30046 3105 170981b12bfd565e3699fc324c125fcd "pdflatex"
+  "backup_slides_humerben_rac1_presentation.out" 1797961092.29967 1011 41cf4f561799f20c47a901378c95db7d "pdflatex"
+  "backup_slides_humerben_rac1_presentation.tex" 1797961089.95168 17626 3b23535f5ab6d28f1420d9ff37cc45bb ""
   "figs/SNR_parameter_sweep.png" 1797609604.46199 54489 57001d1d2143a4e574a4db3963091706 ""
   "figs/num_obs_parameter_sweep.png" 1797609604.45515 53419 7de4f86231c6d78c17feb636aa48d3c9 ""
   "figs/rms_error_poly_basis.png" 1797609604.46166 166788 0bbc69374ba557f17b3bba3c82f95833 ""
